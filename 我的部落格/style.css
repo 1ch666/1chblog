@@ -76,6 +76,25 @@ a {
   animation: splash-caret-blink 0.9s steps(1) infinite;
 }
 
+.intro-splash-skip {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  border: 1px solid #111111;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--article-font);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.intro-splash-skip:hover,
+.intro-splash-skip:focus-visible {
+  background: #111111;
+  color: #ffffff;
+}
+
 .site-header {
   display: flex;
   gap: 24px;
@@ -244,6 +263,52 @@ a {
   color: #666666;
   font-family: var(--article-font);
   font-size: 11px;
+  line-height: 1.8;
+}
+
+.book-index {
+  margin-top: 24px;
+}
+
+.book-index h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+}
+
+.book-chapters {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.book-chapter {
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.book-chapter a {
+  display: block;
+  padding: 16px 18px;
+  text-decoration: none;
+}
+
+.book-chapter a:hover,
+.book-chapter a:focus-visible {
+  background: #f0f5ff;
+}
+
+.book-chapter-number {
+  display: block;
+  color: #666666;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.book-chapter-title {
+  display: block;
+  color: #111111;
+  font-size: 14px;
   line-height: 1.8;
 }
 

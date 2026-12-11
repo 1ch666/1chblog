@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" href="../1ch.png">
+  <title>Flask網站開發 - 1ch&#30340;&#37096;&#33853;&#26684;</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header"><img src="../1ch.png" alt="1ch &#38957;&#20687;" class="avatar"><div class="hero-copy"><h1 class="site-title">Flask網站開發</h1></div></header>
+    <nav class="site-nav" aria-label="&#20027;&#35201;&#23566;&#35261;"><a href="../index.html">&#39318;&#38913;</a><a href="index.html">&#25991;&#31456;</a><a href="../about.html">&#38364;&#26044;</a><a href="../contact.html">&#32879;&#32097;</a></nav>
+    <main class="layout"><article class="post-card"><p class="post-date">2026-08-11</p><div class="post-body"><div id="doc" class="markdown-body container-fluid no-highlight-all comment-enabled" data-hard-breaks="true" lang="zh-TW"><h2 class="part in-view" data-startline="7" data-endline="7" id="目錄" data-id="目錄"><a class="anchor hidden-xs" href="#目錄" title="目錄"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="48" data-size="2">目錄</span></h2><ul class="part in-view" data-startline="8" data-endline="13" data-position="51" data-size="0">
+<li class="raw" data-startline="8" data-endline="13" data-position="53" data-size="0"><a href="https://hackmd.io/@1ch/rJyCmUSGGx" target="_blank" rel="noopener noreferrer"><span data-position="54" data-size="3">總入口</span></a>
+<ul data-position="96" data-size="0">
+<li class="raw" data-startline="9" data-endline="9" data-position="98" data-size="0"><a href="#%E5%89%8D%E8%A8%80:%E7%B6%B2%E7%AB%99%E6%98%AF%E6%80%8E%E9%BA%BC%E9%81%8B%E4%BD%9C%E7%9A%84"><span data-position="99" data-size="10">前言:網站怎麼運作的</span></a></li>
+<li class="raw" data-startline="10" data-endline="10" data-position="129" data-size="0"><a href="#%E5%BF%AB%E9%80%9F%E9%96%8B%E5%A7%8B%E5%AE%89%E8%A3%9D%E7%92%B0%E5%A2%83"><span data-position="130" data-size="9">快速開始，安裝環境</span></a></li>
+<li class="raw" data-startline="11" data-endline="11" data-position="156" data-size="0"><a href="#%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span data-position="157" data-size="5">範例程式碼</span></a></li>
+<li class="raw" data-startline="12" data-endline="12" data-position="176" data-size="0"><a href="#%E7%94%A8Render%E9%83%A8%E7%BD%B2"><span data-position="177" data-size="9">用Render部署</span></a></li>
+<li class="raw" data-startline="13" data-endline="13" data-position="204" data-size="0"><a href="#%E5%89%8D%E5%BE%8C%E7%AB%AF%E5%B7%AE%E7%95%B0"><span data-position="205" data-size="5">前後端差異</span></a></li>
+</ul>
+</li>
+</ul><h1 class="part in-view" data-startline="14" data-endline="14" id="–––––Flask網站開發–––––" data-id="–––––Flask網站開發–––––"><a class="anchor hidden-xs" href="#–––––Flask網站開發–––––" title="–––––Flask網站開發–––––"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span class="smartypants" data-position="222" data-size="2">–</span><span class="smartypants" data-position="224" data-size="2">–</span><span class="smartypants" data-position="226" data-size="2">–</span><span class="smartypants" data-position="228" data-size="2">–</span><span class="smartypants" data-position="230" data-size="2">–</span><span data-position="232" data-size="9">Flask網站開發</span><span class="smartypants" data-position="241" data-size="2">–</span><span class="smartypants" data-position="243" data-size="2">–</span><span class="smartypants" data-position="245" data-size="2">–</span><span class="smartypants" data-position="247" data-size="2">–</span><span class="smartypants" data-position="249" data-size="2">–</span></h1><h2 class="part in-view" data-startline="15" data-endline="15" id="前言網站是怎麼運作的" data-id="前言網站是怎麼運作的"><a class="anchor hidden-xs" href="#前言網站是怎麼運作的" title="前言網站是怎麼運作的"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="255" data-size="11">前言:網站是怎麼運作的</span></h2><p class="part in-view" data-startline="16" data-endline="16" data-position="267" data-size="0"><img src="assets/flask-web/H151i-FEzl.png" alt="image" class="offline-handled error-handled" data-position="267" data-size="51" loading="lazy"></p><h2 class="part in-view" data-startline="17" data-endline="17" id="快速開始，安裝環境" data-id="快速開始，安裝環境"><a class="anchor hidden-xs" href="#快速開始，安裝環境" title="快速開始，安裝環境"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="322" data-size="9">快速開始，安裝環境</span></h2><p class="part in-view" data-startline="18" data-endline="22" data-position="332" data-size="0"><span data-position="332" data-size="7">1.建立資料夾</span><br>
+<span data-position="340" data-size="11">2.打開vs code</span><br>
+<span data-position="352" data-size="7">3.打開終端機</span><br>
+<span data-position="360" data-size="4">4.輸入</span><code data-position="365" data-size="17">pip install Flask</code><span data-position="383" data-size="8">安裝好Flask</span><br>
+<span data-position="392" data-size="37">5.在資料夾建立一個名叫app.py的檔案(理論上你換其他名稱都是可以的)</span></p><h2 class="part in-view" data-startline="23" data-endline="23" id="範例程式碼" data-id="範例程式碼"><a class="anchor hidden-xs" href="#範例程式碼" title="範例程式碼"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="433" data-size="5">範例程式碼</span></h2><div class="part code-block-wrapper in-view" data-startline="24" data-endline="33" data-infoprefix-length="6" data-position="439">
+        <pre><code class="python hljs raw">from flask import Flask#載入Flask
+app=Flask(__name__)#建立application物件
+#建立網站首頁的回應方式
+@app.route("/")#裡面的 `route` 是 `app` 這個 Flask 物件裡面已經定義好的方法
+def index():#用來回應網站首頁的函式
+    return "hellow flask"#回傳網站首頁的內容
+#啟動網站伺服器
+app.run()#會啟動 Flask 內建的開發伺服器，主要用於本機開發與測試
+</code></pre>
+      </div><h3 class="part" data-startline="34" data-endline="34" id="套件裡程式碼概念上像這樣" data-id="套件裡程式碼概念上像這樣"><a class="anchor hidden-xs" href="#套件裡程式碼概念上像這樣" title="套件裡程式碼概念上像這樣"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="707" data-size="12">套件裡程式碼概念上像這樣</span></h3><div class="part code-block-wrapper" data-startline="36" data-endline="46" data-infoprefix-length="6" data-position="721">
+        <pre><code class="python hljs raw">class Flask:
+
+    def route(self, url):
+
+        def decorator(callback):
+            # 把 url 和 callback 記錄起來
+            return callback
+
+        return decorator
+</code></pre>
+      </div><p class="part" data-startline="48" data-endline="48" data-position="900" data-size="0"><span data-position="900" data-size="7">所以這裡有兩層</span></p><div class="part code-block-wrapper" data-startline="50" data-endline="56" data-infoprefix-length="4" data-position="909">
+        <pre><code class="text hljs raw">Flask class
+↓
+route() 方法
+↓
+decorator() 裝飾器函式
+</code></pre>
+      </div><p class="part" data-startline="58" data-endline="58" data-position="967" data-size="0"><span data-position="967" data-size="7">然後你建立物件</span></p><div class="part code-block-wrapper" data-startline="60" data-endline="62" data-infoprefix-length="6" data-position="976">
+        <pre><code class="python hljs raw">app = Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="64" data-endline="64" data-position="1013" data-size="0"><span data-position="1013" data-size="4">之後呼叫</span></p><div class="part code-block-wrapper" data-startline="66" data-endline="68" data-infoprefix-length="6" data-position="1019">
+        <pre><code class="python hljs raw">app.route("/")
+</code></pre>
+      </div><p class="part" data-startline="70" data-endline="70" data-position="1049" data-size="0"><span data-position="1049" data-size="6">就是在呼叫 </span><code data-position="1056" data-size="5">Flask</code><span data-position="1062" data-size="10"> class 裡的 </span><code data-position="1073" data-size="7">route()</code><span data-position="1081" data-size="3"> 方法</span></p><p class="part" data-startline="72" data-endline="72" data-position="1086" data-size="0"><span data-position="1086" data-size="2">而 </span><code data-position="1089" data-size="7">route()</code><span data-position="1097" data-size="4"> 又會：</span></p><div class="part code-block-wrapper" data-startline="74" data-endline="78" data-infoprefix-length="4" data-position="1103">
+        <pre><code class="text hljs raw">建立 decorator
+↓
+return decorator
+</code></pre>
+      </div><p class="part" data-startline="80" data-endline="80" data-position="1148" data-size="0"><span data-position="1148" data-size="2">所以</span></p><div class="part code-block-wrapper" data-startline="82" data-endline="84" data-infoprefix-length="6" data-position="1152">
+        <pre><code class="python hljs raw">app.route("/")
+</code></pre>
+      </div><p class="part" data-startline="86" data-endline="86" data-position="1182" data-size="0"><span data-position="1182" data-size="11">最後拿到的是一個裝飾器</span></p><p class="part" data-startline="88" data-endline="88" data-position="1195" data-size="0"><span data-position="1195" data-size="5">因此才能寫</span></p><div class="part code-block-wrapper" data-startline="90" data-endline="94" data-infoprefix-length="6" data-position="1202">
+        <pre><code class="python hljs raw">@app.route("/")
+def index():
+    return "hello flask"
+</code></pre>
+      </div><p class="part" data-startline="96" data-endline="96" data-position="1271" data-size="0"><span data-position="1271" data-size="4">可以拆成</span></p><div class="part code-block-wrapper" data-startline="98" data-endline="110" data-infoprefix-length="4" data-position="1277">
+        <pre><code class="text hljs raw">app.route("/")
+↓
+呼叫 route 方法
+
+route()
+↓
+回傳 decorator
+
+decorator
+↓
+裝飾 index
+</code></pre>
+      </div><p class="part" data-startline="112" data-endline="112" data-position="1365" data-size="0"><span data-position="1365" data-size="9">所以最準確的說法是</span></p><div class="part code-block-wrapper" data-startline="114" data-endline="118" data-infoprefix-length="4" data-position="1376">
+        <pre><code class="text hljs raw">Flask 把 route() 定義在 class 裡
+
+而 route() 裡面又建立並回傳一個裝飾器
+</code></pre>
+      </div><p class="part" data-startline="120" data-endline="120" data-position="1442" data-size="0"><span data-position="1442" data-size="4">不是單純</span></p><div class="part code-block-wrapper" data-startline="122" data-endline="124" data-infoprefix-length="4" data-position="1448">
+        <pre><code class="text hljs raw">把裝飾器寫在 class 裡
+</code></pre>
+      </div><p class="part" data-startline="126" data-endline="126" data-position="1476" data-size="0"><span data-position="1476" data-size="2">而是</span></p><div class="part code-block-wrapper" data-startline="128" data-endline="131" data-infoprefix-length="4" data-position="1480">
+        <pre><code class="text hljs raw">class 裡有 route 方法
+route 方法會產生裝飾器
+</code></pre>
+      </div><p class="part" data-startline="133" data-endline="133" data-position="1526" data-size="0"><span data-position="1526" data-size="24">這個結構其實就是你之前學的「函式裡面再定義函式」</span></p><p class="part" data-startline="135" data-endline="135" data-position="1552" data-size="0"><span data-position="1552" data-size="16">只是現在外面再多一層 class</span></p><h3 class="part" data-startline="136" data-endline="136" id="__name__-在-Flask-裡怎麼理解" data-id="__name__-在-Flask-裡怎麼理解"><a class="anchor hidden-xs" href="#__name__-在-Flask-裡怎麼理解" title="__name__-在-Flask-裡怎麼理解"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><code data-position="1574" data-size="8">__name__</code><span data-position="1583" data-size="14"> 在 Flask 裡怎麼理解</span></h3><div class="part code-block-wrapper" data-startline="138" data-endline="140" data-infoprefix-length="6" data-position="1599">
+        <pre><code class="python hljs raw">app = Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="142" data-endline="142" data-position="1636" data-size="0"><span data-position="1636" data-size="4">這裡的 </span><code data-position="1641" data-size="8">__name__</code><span data-position="1650" data-size="1"> </span><strong data-position="1651" data-size="2"><span data-position="1653" data-size="18">不是 Flask 套件裡面定義的東西</span></strong></p><p class="part" data-startline="144" data-endline="144" data-position="1675" data-size="0"><code data-position="1676" data-size="8">__name__</code><span data-position="1685" data-size="27"> 是 Python 自動幫「每一個模組」建立的特殊變數</span></p><p class="part" data-startline="146" data-endline="146" data-position="1714" data-size="0"><span data-position="1714" data-size="26">也就是只要是一個 Python 檔案，就會有自己的 </span><code data-position="1741" data-size="8">__name__</code></p><hr><p class="part" data-startline="150" data-endline="150" data-position="1757" data-size="0"><span data-position="1757" data-size="7">假設你的檔案叫</span></p><div class="part code-block-wrapper" data-startline="152" data-endline="154" data-infoprefix-length="4" data-position="1766">
+        <pre><code class="text hljs raw">app.py
+</code></pre>
+      </div><p class="part" data-startline="156" data-endline="156" data-position="1786" data-size="0"><span data-position="1786" data-size="3">裡面寫</span></p><div class="part code-block-wrapper" data-startline="158" data-endline="162" data-infoprefix-length="6" data-position="1791">
+        <pre><code class="python hljs raw">from flask import Flask
+
+app = Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="164" data-endline="164" data-position="1853" data-size="0"><span data-position="1853" data-size="3">這時 </span><code data-position="1857" data-size="8">__name__</code><span data-position="1866" data-size="9"> 是屬於你自己的 </span><code data-position="1876" data-size="6">app.py</code></p><p class="part" data-startline="166" data-endline="166" data-position="1885" data-size="0"><span data-position="1885" data-size="10">不是屬於 Flask</span></p><p class="part" data-startline="168" data-endline="168" data-position="1897" data-size="0"><span data-position="1897" data-size="5">可以理解成</span></p><div class="part code-block-wrapper" data-startline="170" data-endline="178" data-infoprefix-length="4" data-position="1904">
+        <pre><code class="text hljs raw">app.py
+│
+├── Python 自動提供 __name__
+│
+└── Flask(__name__)
+        ↑
+        把 app.py 的 __name__ 傳進 Flask
+</code></pre>
+      </div><hr><h3 class="part" data-startline="182" data-endline="182" id="為什麼可以把-__name__-傳進-Flask" data-id="為什麼可以把-__name__-傳進-Flask"><a class="anchor hidden-xs" href="#為什麼可以把-__name__-傳進-Flask" title="為什麼可以把-__name__-傳進-Flask"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="2029" data-size="7">為什麼可以把 </span><code data-position="2037" data-size="8">__name__</code><span data-position="2046" data-size="9"> 傳進 Flask</span></h3><p class="part" data-startline="184" data-endline="184" data-position="2057" data-size="0"><span data-position="2057" data-size="3">因為 </span><code data-position="2061" data-size="7">Flask()</code><span data-position="2069" data-size="12"> 建立物件時需要一個參數</span></p><p class="part" data-startline="186" data-endline="186" data-position="2083" data-size="0"><span data-position="2083" data-size="24">概念上 Flask 套件裡面有一個類似這樣的類別</span></p><div class="part code-block-wrapper" data-startline="188" data-endline="193" data-infoprefix-length="6" data-position="2109">
+        <pre><code class="python hljs raw">class Flask:
+
+    def __init__(self, import_name):
+        self.import_name = import_name
+</code></pre>
+      </div><p class="part" data-startline="195" data-endline="195" data-position="2214" data-size="0"><span data-position="2214" data-size="5">所以我們寫</span></p><div class="part code-block-wrapper" data-startline="197" data-endline="199" data-infoprefix-length="6" data-position="2221">
+        <pre><code class="python hljs raw">app = Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="201" data-endline="201" data-position="2258" data-size="0"><span data-position="2258" data-size="5">就相當於把</span></p><div class="part code-block-wrapper" data-startline="203" data-endline="205" data-infoprefix-length="6" data-position="2265">
+        <pre><code class="python hljs raw">__name__
+</code></pre>
+      </div><p class="part" data-startline="207" data-endline="207" data-position="2289" data-size="0"><span data-position="2289" data-size="7">當成參數傳進去</span></p><p class="part" data-startline="209" data-endline="209" data-position="2298" data-size="0"><span data-position="2298" data-size="3">也就是</span></p><div class="part code-block-wrapper" data-startline="211" data-endline="223" data-infoprefix-length="4" data-position="2303">
+        <pre><code class="text hljs raw">你的程式
+
+__name__
+   ↓
+傳入
+   ↓
+Flask(__name__)
+   ↓
+Flask 類別的 __init__()
+   ↓
+import_name 接收到 __name__
+</code></pre>
+      </div><hr><h3 class="part" data-startline="227" data-endline="227" id="假設直接執行-apppy" data-id="假設直接執行-apppy"><a class="anchor hidden-xs" href="#假設直接執行-apppy" title="假設直接執行-apppy"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="2425" data-size="7">假設直接執行 </span><code data-position="2433" data-size="6">app.py</code></h3><p class="part" data-startline="229" data-endline="229" data-position="2442" data-size="0"><span data-position="2442" data-size="5">如果你執行</span></p><div class="part code-block-wrapper" data-startline="231" data-endline="233" data-infoprefix-length="4" data-position="2449">
+        <pre><code class="bash hljs raw">python app.py
+</code></pre>
+      </div><p class="part" data-startline="235" data-endline="235" data-position="2476" data-size="0"><span data-position="2476" data-size="3">那麼 </span><code data-position="2480" data-size="6">app.py</code><span data-position="2487" data-size="3"> 裡的</span></p><div class="part code-block-wrapper" data-startline="237" data-endline="239" data-infoprefix-length="6" data-position="2492">
+        <pre><code class="python hljs raw">__name__
+</code></pre>
+      </div><p class="part" data-startline="241" data-endline="241" data-position="2516" data-size="0"><span data-position="2516" data-size="2">會是</span></p><div class="part code-block-wrapper" data-startline="243" data-endline="245" data-infoprefix-length="4" data-position="2520">
+        <pre><code class="text hljs raw">__main__
+</code></pre>
+      </div><p class="part" data-startline="247" data-endline="247" data-position="2542" data-size="0"><span data-position="2542" data-size="2">因此</span></p><div class="part code-block-wrapper" data-startline="249" data-endline="251" data-infoprefix-length="6" data-position="2546">
+        <pre><code class="python hljs raw">app = Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="253" data-endline="253" data-position="2583" data-size="0"><span data-position="2583" data-size="8">實際效果可以想成</span></p><div class="part code-block-wrapper" data-startline="255" data-endline="257" data-infoprefix-length="6" data-position="2593">
+        <pre><code class="python hljs raw">app = Flask("__main__")
+</code></pre>
+      </div><hr><h3 class="part" data-startline="261" data-endline="261" id="如果-apppy-被其他檔案-import" data-id="如果-apppy-被其他檔案-import"><a class="anchor hidden-xs" href="#如果-apppy-被其他檔案-import" title="如果-apppy-被其他檔案-import"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="2641" data-size="3">如果 </span><code data-position="2645" data-size="6">app.py</code><span data-position="2652" data-size="13"> 被其他檔案 import</span></h3><p class="part" data-startline="263" data-endline="263" data-position="2667" data-size="0"><span data-position="2667" data-size="3">假設有</span></p><div class="part code-block-wrapper" data-startline="265" data-endline="268" data-infoprefix-length="4" data-position="2672">
+        <pre><code class="text hljs raw">main.py
+app.py
+</code></pre>
+      </div><p class="part" data-startline="270" data-endline="270" data-position="2700" data-size="0"><code data-position="2701" data-size="7">main.py</code><span data-position="2709" data-size="5"> 裡面匯入</span></p><div class="part code-block-wrapper" data-startline="272" data-endline="274" data-infoprefix-length="6" data-position="2716">
+        <pre><code class="python hljs raw">import app
+</code></pre>
+      </div><p class="part" data-startline="276" data-endline="276" data-position="2742" data-size="0"><span data-position="2742" data-size="3">這時 </span><code data-position="2746" data-size="6">app.py</code><span data-position="2753" data-size="4"> 裡面的</span></p><div class="part code-block-wrapper" data-startline="278" data-endline="280" data-infoprefix-length="6" data-position="2759">
+        <pre><code class="python hljs raw">__name__
+</code></pre>
+      </div><p class="part" data-startline="282" data-endline="282" data-position="2783" data-size="0"><span data-position="2783" data-size="2">會是</span></p><div class="part code-block-wrapper" data-startline="284" data-endline="286" data-infoprefix-length="4" data-position="2787">
+        <pre><code class="text hljs raw">app
+</code></pre>
+      </div><p class="part" data-startline="288" data-endline="288" data-position="2804" data-size="0"><span data-position="2804" data-size="2">所以</span></p><div class="part code-block-wrapper" data-startline="290" data-endline="292" data-infoprefix-length="6" data-position="2808">
+        <pre><code class="python hljs raw">Flask(__name__)
+</code></pre>
+      </div><p class="part" data-startline="294" data-endline="294" data-position="2839" data-size="0"><span data-position="2839" data-size="6">可以想成變成</span></p><div class="part code-block-wrapper" data-startline="296" data-endline="298" data-infoprefix-length="6" data-position="2847">
+        <pre><code class="python hljs raw">Flask("app")
+</code></pre>
+      </div><hr><h3 class="part" data-startline="302" data-endline="302" id="Flask-為什麼需要知道這個名稱" data-id="Flask-為什麼需要知道這個名稱"><a class="anchor hidden-xs" href="#Flask-為什麼需要知道這個名稱" title="Flask-為什麼需要知道這個名稱"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="2884" data-size="17">Flask 為什麼需要知道這個名稱</span></h3><p class="part" data-startline="304" data-endline="304" data-position="2903" data-size="0"><span data-position="2903" data-size="10">Flask 需要知道</span></p><div class="part code-block-wrapper" data-startline="306" data-endline="308" data-infoprefix-length="4" data-position="2915">
+        <pre><code class="text hljs raw">這個 Flask application 是從哪個 Python 模組建立的
+</code></pre>
+      </div><p class="part" data-startline="310" data-endline="310" data-position="2967" data-size="0"><span data-position="2967" data-size="26">之後 Flask 才能根據這個資訊判斷程式資源的位置</span></p><p class="part" data-startline="312" data-endline="312" data-position="2995" data-size="0"><span data-position="2995" data-size="7">例如之後會學到</span></p><div class="part code-block-wrapper" data-startline="314" data-endline="317" data-infoprefix-length="4" data-position="3004">
+        <pre><code class="text hljs raw">templates
+static
+</code></pre>
+      </div><p class="part" data-startline="319" data-endline="319" data-position="3034" data-size="0"><span data-position="3034" data-size="19">Flask 需要知道去哪裡尋找這些資源</span></p><hr><h3 class="part" data-startline="323" data-endline="323" id="整個關係" data-id="整個關係"><a class="anchor hidden-xs" href="#整個關係" title="整個關係"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="3064" data-size="4">整個關係</span></h3><div class="part code-block-wrapper" data-startline="325" data-endline="345" data-infoprefix-length="4" data-position="3070">
+        <pre><code class="text hljs raw">Python
+↓
+自動幫每個模組建立 __name__
+
+你的 app.py
+↓
+擁有自己的 __name__
+
+Flask(__name__)
+↓
+把 app.py 的模組名稱傳給 Flask
+
+Flask 類別
+↓
+接收這個名稱
+
+app
+↓
+建立完成的 Flask 物件
+</code></pre>
+      </div><p class="part" data-startline="347" data-endline="347" data-position="3222" data-size="0"><span data-position="3222" data-size="11">所以這句最適合寫進筆記</span></p><blockquote class="raw part" data-startline="349" data-endline="349">
+<p data-position="3237" data-size="0"><code data-position="3238" data-size="8">__name__</code><span data-position="3247" data-size="32"> 是 Python 自動提供的特殊變數，用來表示目前模組的名稱，</span><code data-position="3280" data-size="15">Flask(__name__)</code><span data-position="3296" data-size="53"> 會把目前模組名稱傳給 Flask，讓 Flask 知道 application 所在的模組並尋找相關資源</span></p>
+</blockquote><hr><h2 class="part" data-startline="352" data-endline="352" id="用Render部署" data-id="用Render部署"><a class="anchor hidden-xs" href="#用Render部署" title="用Render部署"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="3358" data-size="9">用Render部署</span></h2><p class="part" data-startline="353" data-endline="355" data-position="3368" data-size="0"><mark><span data-position="3370" data-size="53">先建立好一個倉庫，透過vscode用下面這些檔案，使用git指令等寫好程式後再推上去github repo</span></mark><br>
+<span data-position="3426" data-size="15">建立一個app.py程式碼如下</span><br>
+<span data-position="3442" data-size="3">範例:</span></p><div class="part code-block-wrapper" data-startline="356" data-endline="369" data-infoprefix-length="6" data-position="3446">
+        <pre><code class="python hljs raw">from flask import Flask  # 載入 Flask
+
+app = Flask(__name__)  # 建立 application 物件
+
+# 建立網站首頁的回應方式
+@app.route("/")
+def index():
+    return "hello flask"
+
+# 只有直接執行這個檔案時才啟動 Flask
+if __name__ == "__main__":#如果「現在是直接執行 app.py」，就執行 app.run()
+    app.run()
+</code></pre>
+      </div><h3 class="part" data-startline="370" data-endline="370" id="跟原本在本機跑的比較" data-id="跟原本在本機跑的比較"><a class="anchor hidden-xs" href="#跟原本在本機跑的比較" title="跟原本在本機跑的比較"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="3711" data-size="10">跟原本在本機跑的比較</span></h3><div class="part code-block-wrapper" data-startline="371" data-endline="380" data-infoprefix-length="6" data-position="3722">
+        <pre><code class="python hljs raw">from flask import Flask#載入Flask
+app=Flask(__name__)#建立application物件
+#建立網站首頁的回應方式
+@app.route("/")#裡面的 `route` 是 `app` 這個 Flask 物件裡面已經定義好的方法
+def index():#用來回應網站首頁的函式
+    return "hellow flask"#回傳網站首頁的內容
+#啟動網站伺服器
+app.run()
+</code></pre>
+      </div><p class="part" data-startline="381" data-endline="381" data-position="3955" data-size="0"><span data-position="3955" data-size="7">當你直接執行：</span></p><div class="part code-block-wrapper" data-startline="382" data-endline="384" data-infoprefix-length="6" data-position="3963">
+        <pre><code class="python hljs raw">python app.py
+</code></pre>
+      </div><p class="part" data-startline="385" data-endline="385" data-position="3991" data-size="0"><span data-position="3991" data-size="12">Python 會自動讓：</span></p><div class="part code-block-wrapper" data-startline="386" data-endline="388" data-infoprefix-length="6" data-position="4004">
+        <pre><code class="python hljs raw">__name__ == "__main__"
+</code></pre>
+      </div><p class="part" data-startline="389" data-endline="389" data-position="4041" data-size="0"><span data-position="4041" data-size="3">所以：</span></p><div class="part code-block-wrapper" data-startline="390" data-endline="393" data-infoprefix-length="6" data-position="4045">
+        <pre><code class="python hljs raw">if __name__ == "__main__":
+    app.run()
+</code></pre>
+      </div><p class="part" data-startline="394" data-endline="394" data-position="4100" data-size="0"><span data-position="4100" data-size="7">就可以理解成：</span></p><p class="part" data-startline="396" data-endline="397" data-position="4109" data-size="0"><span data-position="4109" data-size="5">如果這個 </span><code data-position="4115" data-size="6">app.py</code><span data-position="4122" data-size="26"> 是被 雲端主機的Python 直接執行的，就執行 </span><code data-position="4149" data-size="9">app.run()</code><br>
+<span data-position="4161" data-size="5">也可以說:</span></p><p class="part" data-startline="399" data-endline="399" data-position="4168" data-size="0"><span data-position="4168" data-size="5">如果這個 </span><a href="http://app.py" target="_blank" rel="noopener ugc nofollow"><span data-position="4173" data-size="6">app.py</span></a><span data-position="4179" data-size="31"> 是被 Python「直接執行」的，就執行 app.run()</span></p><h3 class="part" data-startline="400" data-endline="400" id="建立一個requirementstxt" data-id="建立一個requirementstxt"><a class="anchor hidden-xs" href="#建立一個requirementstxt" title="建立一個requirementstxt"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="4215" data-size="20">建立一個requirements.txt</span></h3><div class="part code-block-wrapper" data-startline="401" data-endline="404" data-infoprefix-length="0" data-position="4236">
+        <pre><code>requirements.txt
+→ 紀錄這個 Python 專案需要安裝的第三方套件
+</code></pre>
+      </div><p class="part" data-startline="405" data-endline="405" data-position="4288" data-size="0"><span data-position="4288" data-size="3">所以：</span></p><div class="part code-block-wrapper" data-startline="406" data-endline="408" data-infoprefix-length="0" data-position="4292">
+        <pre><code>pip install -r requirements.txt
+</code></pre>
+      </div><p class="part" data-startline="409" data-endline="409" data-position="4332" data-size="0"><span data-position="4332" data-size="3">就是：</span></p><div class="part code-block-wrapper" data-startline="410" data-endline="414" data-infoprefix-length="0" data-position="4336">
+        <pre><code>讀取 requirements.txt
+↓
+安裝裡面列出的所有套件
+</code></pre>
+      </div><p class="part" data-startline="415" data-endline="415" data-position="4378" data-size="0"><span data-position="4378" data-size="2">寫:</span></p><div class="part code-block-wrapper" data-startline="416" data-endline="419" data-infoprefix-length="0" data-position="4381">
+        <pre><code>Flask
+gunicorn
+</code></pre>
+      </div><h3 class="part" data-startline="420" data-endline="420" id="在Start-Command填gunicorn-appapp" data-id="在Start-Command填gunicorn-appapp"><a class="anchor hidden-xs" href="#在Start-Command填gunicorn-appapp" title="在Start-Command填gunicorn-appapp"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="4408" data-size="31">在Start Command填gunicorn app:app</span></h3><div class="part code-block-wrapper" data-startline="421" data-endline="439" data-infoprefix-length="0" data-position="4440">
+        <pre><code>Language:
+Python 3
+
+Branch:
+main
+
+Region:
+Oregon (US West)
+
+Root Directory:
+留空
+
+Build Command:
+pip install -r requirements.txt
+
+Start Command:
+gunicorn app:app
+</code></pre>
+      </div><div class="part code-block-wrapper" data-startline="440" data-endline="446" data-infoprefix-length="0" data-position="4608">
+        <pre><code>gunicorn  app : app
+          ↑     ↑
+          │     └── app.py 裡的 app = Flask(__name__)
+          │
+          └── app.py 的檔名，不寫 .py，如果檔名是其他，ex:1ch.py，那就是gunicorn 1ch:app
+</code></pre>
+      </div><p class="part" data-startline="447" data-endline="447" data-position="4788" data-size="0"><img src="assets/flask-web/H1DSDquUGg.png" alt="image" class="offline-handled error-handled" data-position="4788" data-size="51" loading="lazy"></p><h2 class="part" data-startline="448" data-endline="448" id="前後端差異" data-id="前後端差異"><a class="anchor hidden-xs" href="#前後端差異" title="前後端差異"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="4843" data-size="5">前後端差異</span></h2><p class="part" data-startline="449" data-endline="449" data-position="4849" data-size="0"><span data-position="4849" data-size="26">像 GitHub Pages 這種靜態部署，只要有：</span></p><div class="part code-block-wrapper" data-startline="450" data-endline="454" data-infoprefix-length="0" data-position="4876">
+        <pre><code>index.html
+style.css
+script.js
+</code></pre>
+      </div><p class="part" data-startline="455" data-endline="455" data-position="4915" data-size="0"><span data-position="4915" data-size="28">GitHub Pages 就能直接把這些檔案送給瀏覽器。</span></p><p class="part" data-startline="457" data-endline="457" data-position="4945" data-size="0"><span data-position="4945" data-size="4">流程是：</span></p><div class="part code-block-wrapper" data-startline="458" data-endline="470" data-infoprefix-length="0" data-position="4950">
+        <pre><code>GitHub Pages
+↓
+把 HTML / CSS / JavaScript 傳給使用者
+↓
+瀏覽器解析 HTML
+↓
+瀏覽器套用 CSS
+↓
+瀏覽器執行 JavaScript
+↓
+顯示網站
+</code></pre>
+      </div><p class="part" data-startline="471" data-endline="471" data-position="5056" data-size="0"><span data-position="5056" data-size="54">所以你部署完就能直接用了，因為 JavaScript 是在使用者瀏覽器裡跑，不是在 GitHub 伺服器跑。</span></p><p class="part" data-startline="473" data-endline="473" data-position="5112" data-size="0"><span data-position="5112" data-size="13">但 Python 不一樣。</span></p><p class="part" data-startline="475" data-endline="475" data-position="5127" data-size="0"><span data-position="5127" data-size="12">瀏覽器一般不會直接執行：</span></p><div class="part code-block-wrapper" data-startline="476" data-endline="478" data-infoprefix-length="0" data-position="5140">
+        <pre><code>print("hello")
+</code></pre>
+      </div><p class="part" data-startline="479" data-endline="479" data-position="5163" data-size="0"><span data-position="5163" data-size="15">所以 Flask 網站要變成：</span></p><div class="part code-block-wrapper" data-startline="480" data-endline="494" data-infoprefix-length="0" data-position="5179">
+        <pre><code>GitHub
+↓
+存 Python + HTML/CSS/JS
+
+Render
+↓
+執行 Python / Flask
+↓
+把 HTML/CSS/JS 回傳
+
+瀏覽器
+↓
+顯示前端
+</code></pre>
+      </div><p class="part" data-startline="495" data-endline="495" data-position="5278" data-size="0"><span data-position="5278" data-size="7">你可以直接記：</span></p><div class="part code-block-wrapper" data-startline="496" data-endline="504" data-infoprefix-length="0" data-position="5286">
+        <pre><code>純前端網站
+HTML/CSS/JS
+→ GitHub Pages 就能部署
+
+Python Flask 網站
+Python 需要伺服器執行
+→ GitHub + Render
+</code></pre>
+      </div><p class="part" data-startline="505" data-endline="505" data-position="5382" data-size="0"><span data-position="5382" data-size="7">關鍵差別就是：</span></p><div class="part code-block-wrapper" data-startline="506" data-endline="513" data-infoprefix-length="0" data-position="5390">
+        <pre><code>JavaScript
+→ 瀏覽器能直接執行
+
+Python
+→ 一般瀏覽器不能直接執行
+→ 要有 Python 執行環境
+</code></pre>
+      </div><h3 class="part" data-startline="514" data-endline="514" id="雲端主機跑Flask的運作方式" data-id="雲端主機跑Flask的運作方式"><a class="anchor hidden-xs" href="#雲端主機跑Flask的運作方式" title="雲端主機跑Flask的運作方式"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="5463" data-size="15">雲端主機跑Flask的運作方式</span></h3><div class="part code-block-wrapper" data-startline="515" data-endline="543" data-infoprefix-length="0" data-position="5479">
+        <pre><code>你本機寫程式
+↓
+git push
+↓
+GitHub 保存最新程式碼
+↓
+Render 偵測到 GitHub 有新 commit
+↓
+Render 從 GitHub clone / pull 程式碼
+↓
+Render 安裝 requirements.txt 裡的套件
+↓
+Render 執行 Start Command
+例如：
+gunicorn app:app
+↓
+Gunicorn 載入 Flask
+↓
+Flask 開始在 Render 雲端主機上運作
+↓
+使用者打開 onrender.com 網址
+↓
+Render 把請求交給 Flask
+↓
+Flask 回傳 HTML / JSON / 文字
+↓
+瀏覽器顯示結果
+</code></pre>
+      </div><p class="part" data-startline="544" data-endline="544" data-position="5798" data-size="0"><span data-position="5798" data-size="22">所以 GitHub 和雲端主機之間的關係是：</span></p><div class="part code-block-wrapper" data-startline="545" data-endline="551" data-infoprefix-length="0" data-position="5821">
+        <pre><code>GitHub
+= 原始碼儲存區
+
+Render
+= 真正執行程式的雲端主機
+</code></pre>
+      </div><h3 class="part" data-startline="552" data-endline="552" id="全端" data-id="全端"><a class="anchor hidden-xs" href="#全端" title="全端"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="5871" data-size="2">全端</span></h3><p class="part" data-startline="553" data-endline="553" data-position="5874" data-size="0"><span data-position="5874" data-size="51">前端也可以一起放在 同一個 GitHub repo，然後由 Render 上的 Flask 提供出去。</span></p><p class="part" data-startline="555" data-endline="555" data-position="5927" data-size="0"><span data-position="5927" data-size="5">例如專案：</span></p><div class="part code-block-wrapper" data-startline="556" data-endline="565" data-infoprefix-length="0" data-position="5933">
+        <pre><code>project/
+├── app.py
+├── requirements.txt
+├── templates/
+│   └── index.html
+└── static/
+    ├── style.css
+    └── script.js
+</code></pre>
+      </div><p class="part" data-startline="566" data-endline="566" data-position="6064" data-size="0"><span data-position="6064" data-size="4">流程是：</span></p><div class="part code-block-wrapper" data-startline="567" data-endline="587" data-infoprefix-length="0" data-position="6069">
+        <pre><code>你本機
+↓
+寫 Python + HTML + CSS + JS
+↓
+git push
+↓
+GitHub 儲存全部程式碼
+↓
+Render 抓整個 repo
+↓
+Render 執行 Flask
+↓
+使用者開 onrender.com 網址
+↓
+Flask 回傳 index.html
+↓
+瀏覽器再載入 CSS / JavaScript
+↓
+前端顯示與互動
+</code></pre>
+      </div><p class="part" data-startline="588" data-endline="588" data-position="6255" data-size="0"><span data-position="6255" data-size="6">所以分工是：</span></p><div class="part code-block-wrapper" data-startline="589" data-endline="600" data-infoprefix-length="0" data-position="6262">
+        <pre><code>GitHub
+→ 存 Python + 前端檔案
+
+Render
+→ 執行 Flask
+→ 提供 HTML/CSS/JS
+
+瀏覽器
+→ 顯示 HTML/CSS
+→ 執行 JavaScript
+</code></pre>
+      </div><p class="part" data-startline="601" data-endline="601" data-position="6366" data-size="0"><span data-position="6366" data-size="9">例如 Flask：</span></p><div class="part code-block-wrapper" data-startline="602" data-endline="610" data-infoprefix-length="6" data-position="6376">
+        <pre><code class="python hljs raw">from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+</code></pre>
+      </div><p class="part" data-startline="611" data-endline="611" data-position="6525" data-size="0"><span data-position="6525" data-size="11">index.html：</span></p><div class="part code-block-wrapper" data-startline="612" data-endline="617" data-infoprefix-length="4" data-position="6537">
+        <pre><code class="html hljs raw">&lt;h1&gt;Hello Flask&lt;/h1&gt;
+&lt;button onclick="hello()"&gt;按我&lt;/button&gt;
+
+&lt;script src="/static/script.js"&gt;&lt;/script&gt;
+</code></pre>
+      </div><p class="part" data-startline="618" data-endline="618" data-position="6651" data-size="0"><span data-position="6651" data-size="10">script.js：</span></p><div class="part code-block-wrapper" data-startline="619" data-endline="623" data-infoprefix-length="10" data-position="6662">
+        <pre><code class="javascript hljs raw">function hello() {
+    alert("hello")
+}
+</code></pre>
+      </div><p class="part" data-startline="624" data-endline="624" data-position="6720" data-size="0"><span data-position="6720" data-size="3">這時：</span></p><div class="part code-block-wrapper" data-startline="625" data-endline="636" data-infoprefix-length="0" data-position="6724">
+        <pre><code>Python
+→ Render 上執行
+
+HTML/CSS
+→ Render 傳給瀏覽器顯示
+
+JavaScript
+→ 使用者瀏覽器執行
+
+所以不是「Render 只跑後端，GitHub 跑前端」，而是 GitHub 只負責存檔；Render 提供整個網站；瀏覽器負責真正顯示與執行前端。
+</code></pre>
+      </div><h3 class="part" data-startline="637" data-endline="637" id="純前端網站的運作方式" data-id="純前端網站的運作方式"><a class="anchor hidden-xs" href="#純前端網站的運作方式" title="純前端網站的運作方式"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="6882" data-size="10">純前端網站的運作方式</span></h3><p class="part" data-startline="639" data-endline="639" data-position="6894" data-size="0"><span data-position="6894" data-size="10">純前端網站通常只有：</span></p><div class="part code-block-wrapper" data-startline="641" data-endline="645" data-infoprefix-length="4" data-position="6906">
+        <pre><code class="text hljs raw">HTML
+CSS
+JavaScript
+</code></pre>
+      </div><p class="part" data-startline="647" data-endline="647" data-position="6939" data-size="0"><span data-position="6939" data-size="5">例如專案：</span></p><div class="part code-block-wrapper" data-startline="649" data-endline="654" data-infoprefix-length="4" data-position="6946">
+        <pre><code class="text hljs raw">project/
+├── index.html
+├── style.css
+└── script.js
+</code></pre>
+      </div><p class="part" data-startline="656" data-endline="656" data-position="7011" data-size="0"><span data-position="7011" data-size="3">其中：</span></p><div class="part code-block-wrapper" data-startline="658" data-endline="667" data-infoprefix-length="4" data-position="7016">
+        <pre><code class="text hljs raw">HTML
+→ 網頁結構
+
+CSS
+→ 網頁外觀
+
+JavaScript
+→ 網頁互動
+</code></pre>
+      </div><hr><h4 class="part" data-startline="671" data-endline="671" id="部署到-GitHub-Pages" data-id="部署到-GitHub-Pages"><a class="anchor hidden-xs" href="#部署到-GitHub-Pages" title="部署到-GitHub-Pages"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="7082" data-size="16">部署到 GitHub Pages</span></h4><p class="part" data-startline="673" data-endline="673" data-position="7100" data-size="0"><span data-position="7100" data-size="3">流程：</span></p><div class="part code-block-wrapper" data-startline="675" data-endline="697" data-infoprefix-length="4" data-position="7105">
+        <pre><code class="text hljs raw">你本機寫 HTML / CSS / JavaScript
+↓
+git push
+↓
+GitHub Repository
+↓
+開啟 GitHub Pages
+↓
+GitHub Pages 提供網站檔案
+↓
+使用者打開網站網址
+↓
+瀏覽器下載 HTML / CSS / JavaScript
+↓
+瀏覽器解析 HTML
+↓
+瀏覽器套用 CSS
+↓
+瀏覽器執行 JavaScript
+↓
+網站開始運作
+</code></pre>
+      </div><hr><h4 class="part" data-startline="701" data-endline="701" id="各自負責什麼" data-id="各自負責什麼"><a class="anchor hidden-xs" href="#各自負責什麼" title="各自負責什麼"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="7325" data-size="6">各自負責什麼</span></h4><div class="part code-block-wrapper" data-startline="703" data-endline="712" data-infoprefix-length="4" data-position="7333">
+        <pre><code class="text hljs raw">GitHub
+→ 儲存原始碼
+
+GitHub Pages
+→ 把 HTML / CSS / JavaScript 提供給使用者
+
+瀏覽器
+→ 真正執行前端
+</code></pre>
+      </div><hr><h4 class="part" data-startline="716" data-endline="716" id="JavaScript-是誰執行的" data-id="JavaScript-是誰執行的"><a class="anchor hidden-xs" href="#JavaScript-是誰執行的" title="JavaScript-是誰執行的"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="7434" data-size="16">JavaScript 是誰執行的</span></h4><p class="part" data-startline="718" data-endline="718" data-position="7452" data-size="0"><span data-position="7452" data-size="3">例如：</span></p><div class="part code-block-wrapper" data-startline="720" data-endline="728" data-infoprefix-length="4" data-position="7457">
+        <pre><code class="html hljs raw">&lt;button onclick="hello()"&gt;按我&lt;/button&gt;
+
+&lt;script&gt;
+function hello() {
+    alert("Hello")
+}
+&lt;/script&gt;
+</code></pre>
+      </div><p class="part" data-startline="730" data-endline="730" data-position="7568" data-size="0"><span data-position="7568" data-size="6">網站部署後：</span></p><div class="part code-block-wrapper" data-startline="732" data-endline="744" data-infoprefix-length="4" data-position="7576">
+        <pre><code class="text hljs raw">使用者打開網站
+↓
+GitHub Pages 傳送 HTML / JavaScript
+↓
+瀏覽器顯示按鈕
+↓
+使用者按下按鈕
+↓
+瀏覽器執行 hello()
+↓
+跳出 Hello
+</code></pre>
+      </div><p class="part" data-startline="746" data-endline="746" data-position="7680" data-size="0"><span data-position="7680" data-size="3">所以：</span></p><div class="part code-block-wrapper" data-startline="748" data-endline="750" data-infoprefix-length="10" data-position="7685">
+        <pre><code class="javascript hljs raw">hello()
+</code></pre>
+      </div><p class="part" data-startline="752" data-endline="752" data-position="7712" data-size="0"><span data-position="7712" data-size="13">不是 GitHub 在執行</span></p><p class="part" data-startline="754" data-endline="754" data-position="7727" data-size="0"><span data-position="7727" data-size="7">而是使用者的：</span></p><div class="part code-block-wrapper" data-startline="756" data-endline="761" data-infoprefix-length="4" data-position="7736">
+        <pre><code class="text hljs raw">Chrome
+Edge
+Safari
+Firefox
+</code></pre>
+      </div><p class="part" data-startline="763" data-endline="763" data-position="7776" data-size="0"><span data-position="7776" data-size="7">等瀏覽器在執行</span></p><hr><h4 class="part" data-startline="767" data-endline="767" id="純前端網站架構" data-id="純前端網站架構"><a class="anchor hidden-xs" href="#純前端網站架構" title="純前端網站架構"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="7795" data-size="7">純前端網站架構</span></h4><div class="part code-block-wrapper" data-startline="769" data-endline="779" data-infoprefix-length="4" data-position="7804">
+        <pre><code class="text hljs raw">GitHub Repository
+↓
+GitHub Pages
+↓
+HTML / CSS / JavaScript
+↓
+使用者瀏覽器
+↓
+顯示網站與執行 JavaScript
+</code></pre>
+      </div><hr><h4 class="part" data-startline="783" data-endline="783" id="為什麼不需要雲端主機執行程式" data-id="為什麼不需要雲端主機執行程式"><a class="anchor hidden-xs" href="#為什麼不需要雲端主機執行程式" title="為什麼不需要雲端主機執行程式"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="7916" data-size="14">為什麼不需要雲端主機執行程式</span></h4><p class="part" data-startline="785" data-endline="785" data-position="7932" data-size="0"><span data-position="7932" data-size="12">因為瀏覽器本身就能處理：</span></p><div class="part code-block-wrapper" data-startline="787" data-endline="791" data-infoprefix-length="4" data-position="7946">
+        <pre><code class="text hljs raw">HTML
+CSS
+JavaScript
+</code></pre>
+      </div><p class="part" data-startline="793" data-endline="793" data-position="7979" data-size="0"><span data-position="7979" data-size="27">所以不需要像 Python Flask 一樣另外準備：</span></p><div class="part code-block-wrapper" data-startline="795" data-endline="800" data-infoprefix-length="4" data-position="8008">
+        <pre><code class="text hljs raw">Python 執行環境
+Flask
+Gunicorn
+Render
+</code></pre>
+      </div><p class="part" data-startline="802" data-endline="802" data-position="8055" data-size="0"><span data-position="8055" data-size="7">純前端只需要：</span></p><div class="part code-block-wrapper" data-startline="804" data-endline="808" data-infoprefix-length="4" data-position="8064">
+        <pre><code class="text hljs raw">GitHub Pages
++
+瀏覽器
+</code></pre>
+      </div><p class="part" data-startline="810" data-endline="810" data-position="8096" data-size="0"><span data-position="8096" data-size="4">就能運作</span></p><hr><h4 class="part" data-startline="814" data-endline="814" id="最簡單的理解" data-id="最簡單的理解"><a class="anchor hidden-xs" href="#最簡單的理解" title="最簡單的理解"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span data-position="8112" data-size="6">最簡單的理解</span></h4><div class="part code-block-wrapper" data-startline="816" data-endline="826" data-infoprefix-length="4" data-position="8120">
+        <pre><code class="text hljs raw">你寫前端
+↓
+推上 GitHub
+↓
+GitHub Pages 把前端檔案公開
+↓
+使用者瀏覽器下載檔案
+↓
+瀏覽器自己執行前端
+</code></pre>
+      </div><p class="part" data-startline="828" data-endline="828" data-position="8198" data-size="0"><span data-position="8198" data-size="10">所以純前端可以記成：</span></p><div class="part code-block-wrapper" data-startline="830" data-endline="836" data-infoprefix-length="4" data-position="8210">
+        <pre><code class="text </div></div><footer class="view-counter" aria-label="&#25991;&#31456;&#35370;&#21839;&#27425;&#25976;"><span class="view-counter-eye" aria-hidden="true">&#128065;</span><span class="view-counter-label">&#35370;&#21839;&#27425;&#25976;</span><img src="https://count.getloli.com/@1chblog-flask-web?theme=3d-num&amp;padding=6&amp;scale=0.8" alt="&#25991;&#31456;&#35370;&#21839;&#27425;&#25976;" referrerpolicy="no-referrer"></footer></article><aside class="sidebar toc-sidebar" aria-label="&#25991;&#31456;&#30446;&#37636;"><section class="sidebar-section"><button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">&#30446;&#37636;</button><h2 class="sidebar-title">&#30446;&#37636;</h2><nav class="blank-list toc-list" id="toc-list" aria-label="&#25991;&#31456;&#27573;&#33853;&#30446;&#37636;"></nav></section><section class="sidebar-section"><h2 class="sidebar-title">&#36820;&#22238;</h2><div class="blank-list"><p class="sidebar-item"><a href="../index.html">&#22238;&#39318;&#38913;</a></p></div></section></aside></main>
+  </div>
+  <script>
+    (function () { var articleRoot=document.getElementById("doc"),tocRoot=document.getElementById("toc-list"),tocToggle=document.getElementById("toc-toggle"),tocSidebar=document.querySelector(".toc-sidebar"); if(!articleRoot||!tocRoot||!tocToggle||!tocSidebar)return; function closeToc(){tocSidebar.classList.remove("is-open");tocToggle.setAttribute("aria-expanded","false");} tocToggle.addEventListener("click",function(){var isOpen=tocSidebar.classList.toggle("is-open");tocToggle.setAttribute("aria-expanded",isOpen?"true":"false");}); document.addEventListener("click",function(event){if(tocSidebar.classList.contains("is-open")&&!tocSidebar.contains(event.target))closeToc();}); articleRoot.querySelectorAll("h2[id],h3[id]").forEach(function(heading){var link=document.createElement("a");link.href="#"+heading.id;link.className="toc-link toc-"+heading.tagName.toLowerCase();link.textContent=heading.textContent.trim();link.addEventListener("click",closeToc);tocRoot.appendChild(link);}); }());
+  </script>
+</body>
+</html>

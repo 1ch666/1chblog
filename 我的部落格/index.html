@@ -16,6 +16,7 @@
         <span class="intro-splash-type" id="intro-splash-type"></span>
         <span class="intro-splash-caret" aria-hidden="true"></span>
       </p>
+      <button class="intro-splash-skip" id="intro-splash-skip" type="button">Skip</button>
     </div>
   </div>
 
@@ -42,7 +43,35 @@
         <div class="article-list" aria-label="文章清單">
           <article class="article-row">
             <a class="article-link" href="posts/git-notes.html">Git 自學筆記</a>
-            <p class="article-meta">2026-06-01</p>
+            <p class="article-meta">2026-12-11</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/python-ml-dl-web.html">書本：Python／機器學習／深度學習／資料處理／網頁開發</a>
+            <p class="article-meta">書本總頁面</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/machine-learning.html">機器學習</a>
+            <p class="article-meta">2026-11-25</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/python-data-analysis.html">Python 資料處理與分析</a>
+            <p class="article-meta">2026-10-17</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/python-basics.html">Python 基礎語法</a>
+            <p class="article-meta">2026-10-12</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/flask-web.html">Flask 網站開發</a>
+            <p class="article-meta">2026-08-11</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/frontend-web.html">網頁前端開發</a>
+            <p class="article-meta">2026-06-28</p>
+          </article>
+          <article class="article-row">
+            <a class="article-link" href="posts/python-algorithms.html">Python 演算法基礎</a>
+            <p class="article-meta">2026-06-21</p>
           </article>
         </div>
       </section>
@@ -63,15 +92,29 @@
       var splash = document.getElementById("intro-splash");
       var output = document.getElementById("intro-splash-type");
       var title = document.querySelector(".title-animate-two");
+      var skip = document.getElementById("intro-splash-skip");
       var text = "歡迎來到1ch的部落格";
       var index = 0;
+      var skipped = false;
 
-      if (!splash || !output || !title) {
+      if (!splash || !output || !title || !skip) {
         return;
       }
 
-      function finishSplash() {
+      function finishSplash(immediate) {
+        if (skipped) {
+          return;
+        }
+
+        skipped = true;
         splash.classList.add("is-done");
+
+        if (immediate) {
+          title.classList.add("is-playing");
+          splash.setAttribute("hidden", "");
+          return;
+        }
+
         window.setTimeout(function () {
           title.classList.add("is-playing");
         }, 350);
@@ -80,7 +123,15 @@
         }, 700);
       }
 
+      skip.addEventListener("click", function () {
+        finishSplash(true);
+      });
+
       function typeNext() {
+        if (skipped) {
+          return;
+        }
+
         output.textContent = text.slice(0, index);
 
         if (index < text.length) {
@@ -89,7 +140,9 @@
           return;
         }
 
-        window.setTimeout(finishSplash, 700);
+        window.setTimeout(function () {
+          finishSplash(false);
+        }, 700);
       }
 
       window.setTimeout(typeNext, 250);
