@@ -525,6 +525,13 @@ a {
   margin: 16px 0;
 }
 
+.post-body blockquote {
+  padding: 12px 18px;
+  border-left: 4px solid #24a8e6;
+  background: #f7fbff;
+  color: #444444;
+}
+
 .post-body ul,
 .post-body ol {
   padding-left: 24px;
@@ -532,6 +539,103 @@ a {
 
 .post-body li {
   margin: 10px 0;
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.post-body hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid #dddddd;
+}
+
+.post-body table {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 22px 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.post-body th,
+.post-body td {
+  min-width: 88px;
+  padding: 9px 12px;
+  border: 1px solid #dcdcdc;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body th {
+  background: #f4f7fa;
+  color: #111111;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.post-body tr:nth-child(even) td {
+  background: #fcfcfc;
+}
+
+.post-body details {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border: 1px solid #dddddd;
+  background: #fafafa;
+}
+
+.post-body details[open] {
+  background: #ffffff;
+}
+
+.post-body summary {
+  cursor: pointer;
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.post-body details > :last-child {
+  margin-bottom: 0;
+}
+
+.post-body s,
+.post-body del {
+  color: #777777;
+}
+
+.post-body mark {
+  border-radius: 2px;
+}
+
+.post-body kbd {
+  padding: 2px 6px;
+  border: 1px solid #cfcfcf;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #f7f7f7;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+.post-body input[type="checkbox"] {
+  width: 1em;
+  height: 1em;
+  margin: 0 6px 0 0;
+  vertical-align: -0.12em;
+  accent-color: #24a8e6;
+}
+
+.post-body .task-list-item {
+  list-style: none;
 }
 
 .post-body a {
@@ -570,6 +674,13 @@ a {
 .post-body pre code {
   display: block;
   line-height: 1.8;
+  white-space: pre;
+}
+
+.post-body .mathjax,
+.post-body .MathJax {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .post-body img {
@@ -764,9 +875,14 @@ a {
 
   .post-body table,
   .post-body iframe {
-    display: block;
     max-width: 100%;
     overflow-x: auto;
+  }
+
+  .post-body th,
+  .post-body td {
+    min-width: 76px;
+    padding: 8px 10px;
   }
 
   .sidebar {
