@@ -556,7 +556,7 @@ a {
 .post-body table {
   display: block;
   width: max-content;
-  min-width: 100%;
+  min-width: 0;
   max-width: 100%;
   margin: 22px 0;
   overflow-x: auto;
