@@ -974,4 +974,15 @@ a {
     position: sticky;
     top: 24px;
   }
+
+  .toc-sidebar .sidebar-section:first-child {
+    max-height: calc(100vh - 48px);
+    overflow: hidden;
+  }
+
+  .toc-sidebar .toc-list {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
