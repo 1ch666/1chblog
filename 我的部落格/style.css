@@ -78,8 +78,11 @@ a {
 
 .intro-splash-skip {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  left: auto !important;
+  right: 24px !important;
+  bottom: calc(24px + env(safe-area-inset-bottom)) !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: 24px !important;
   border: 1px solid #111111;
   padding: 10px 16px;
   background: #ffffff;
