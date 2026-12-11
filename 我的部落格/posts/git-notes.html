@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <link rel="icon" type="image/png" href="../1ch.png">
   <title>Git 自學筆記 - 1ch&#30340;&#37096;&#33853;&#26684;</title>
-  <link rel="stylesheet" href="../style.css?v=markdown-table-4">
+  <link rel="stylesheet" href="../style.css?v=scroll-nav-1">
 </head>
 <body>
   <div class="page">
@@ -403,5 +403,6 @@ git cherry-pick --abort
   <script>
     (function () { var articleRoot=document.getElementById("doc"),tocRoot=document.getElementById("toc-list"),tocToggle=document.getElementById("toc-toggle"),tocSidebar=document.querySelector(".toc-sidebar"); if(!articleRoot||!tocRoot||!tocToggle||!tocSidebar)return; function closeToc(){tocSidebar.classList.remove("is-open");tocToggle.setAttribute("aria-expanded","false");} tocToggle.addEventListener("click",function(){var isOpen=tocSidebar.classList.toggle("is-open");tocToggle.setAttribute("aria-expanded",isOpen?"true":"false");}); document.addEventListener("click",function(event){if(tocSidebar.classList.contains("is-open")&&!tocSidebar.contains(event.target))closeToc();}); articleRoot.querySelectorAll("h2[id],h3[id]").forEach(function(heading){var link=document.createElement("a");link.href="#"+heading.id;link.className="toc-link toc-"+heading.tagName.toLowerCase();link.textContent=heading.textContent.trim();link.addEventListener("click",closeToc);tocRoot.appendChild(link);}); }());
   </script>
+  <script src="../scroll-nav.js"></script>
 </body>
 </html>
