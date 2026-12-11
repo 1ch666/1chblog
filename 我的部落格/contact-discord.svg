@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+  <title id="title">Discord</title>
+  <desc id="desc">加入 1ch 的 Discord</desc>
+  <rect width="640" height="220" rx="28" fill="#f6f6f6"/>
+  <path d="M62 82c28-24 65-24 93 0 8 24 8 48 0 72-25 18-68 18-93 0-8-24-8-48 0-72Z" fill="none" stroke="#111" stroke-width="11"/>
+  <circle cx="94" cy="116" r="10" fill="#111"/><circle cx="123" cy="116" r="10" fill="#111"/>
+  <text x="220" y="102" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#111">Discord</text>
+  <text x="220" y="145" font-family="Arial, sans-serif" font-size="25" fill="#555">加入伺服器</text>
+</svg>

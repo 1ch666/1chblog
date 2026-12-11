@@ -332,6 +332,35 @@ a {
   line-height: 1.8;
 }
 
+.contact-page {
+  min-width: 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  display: block;
+  border: 1px solid #eeeeee;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .book-index {
   margin-top: 24px;
 }
@@ -765,6 +794,10 @@ a {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 
 }

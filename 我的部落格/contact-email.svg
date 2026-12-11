@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+  <title id="title">Email</title>
+  <desc id="desc">寄信給 1ch</desc>
+  <rect width="640" height="220" rx="28" fill="#f6f6f6"/>
+  <rect x="48" y="63" width="142" height="94" rx="12" fill="none" stroke="#111" stroke-width="12"/>
+  <path d="m58 76 61 49 61-49" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="220" y="102" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#111">Email</text>
+  <text x="220" y="145" font-family="Arial, sans-serif" font-size="25" fill="#555">yichengc869@gmail.com</text>
+</svg>
