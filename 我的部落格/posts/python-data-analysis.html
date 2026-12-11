@@ -9,7 +9,7 @@
   <title>Python 資料處理與分析 - 1ch&#30340;&#37096;&#33853;&#26684;</title>
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="book-page">
   <div class="page">
     <header class="site-header"><img src="../1ch.png" alt="1ch &#38957;&#20687;" class="avatar"><div class="hero-copy"><h1 class="site-title">Python 資料處理與分析</h1></div></header>
     <nav class="site-nav" aria-label="&#20027;&#35201;&#23566;&#35261;"><a href="../index.html">&#39318;&#38913;</a><a href="index.html">&#25991;&#31456;</a><a href="../about.html">&#38364;&#26044;</a><a href="../contact.html">&#32879;&#32097;</a></nav>
@@ -5427,5 +5427,6 @@ from sklearn.linear_model import LogisticRegression
   <script>
     (function () { var articleRoot=document.getElementById("doc"),tocRoot=document.getElementById("toc-list"),tocToggle=document.getElementById("toc-toggle"),tocSidebar=document.querySelector(".toc-sidebar"); if(!articleRoot||!tocRoot||!tocToggle||!tocSidebar)return; function closeToc(){tocSidebar.classList.remove("is-open");tocToggle.setAttribute("aria-expanded","false");} tocToggle.addEventListener("click",function(){var isOpen=tocSidebar.classList.toggle("is-open");tocToggle.setAttribute("aria-expanded",isOpen?"true":"false");}); document.addEventListener("click",function(event){if(tocSidebar.classList.contains("is-open")&&!tocSidebar.contains(event.target))closeToc();}); articleRoot.querySelectorAll("h2[id],h3[id]").forEach(function(heading){var link=document.createElement("a");link.href="#"+heading.id;link.className="toc-link toc-"+heading.tagName.toLowerCase();link.textContent=heading.textContent.trim();link.addEventListener("click",closeToc);tocRoot.appendChild(link);}); }());
   </script>
+  <script src="../book-nav.js"></script>
 </body>
 </html>

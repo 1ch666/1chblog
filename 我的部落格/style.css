@@ -199,6 +199,69 @@ a {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.book-layout {
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.book-sidebar {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.book-sidebar-panel {
+  border: 1px solid #eeeeee;
+  background: #ffffff;
+}
+
+.book-sidebar-title {
+  margin: 0;
+  padding: 16px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.book-nav-list {
+  display: grid;
+}
+
+.book-nav-link {
+  display: grid;
+  gap: 4px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #eeeeee;
+  font-family: var(--article-font);
+  line-height: 1.6;
+}
+
+.book-nav-link:last-child {
+  border-bottom: 0;
+}
+
+.book-nav-link span {
+  color: #777777;
+  font-size: 10px;
+}
+
+.book-nav-link strong {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.book-nav-link:hover,
+.book-nav-link:focus-visible,
+.book-nav-link.is-current {
+  background: #f0f5ff;
+  color: #1769aa;
+}
+
+.book-toggle {
+  display: none;
+}
+
 .section-title {
   margin: 0 0 18px;
   font-size: 14px;
@@ -539,6 +602,55 @@ a {
     grid-template-columns: 1fr;
     gap: 40px;
     padding-top: 36px;
+  }
+
+  .book-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .book-sidebar {
+    position: static;
+    z-index: 1100;
+  }
+
+  .book-sidebar-panel {
+    position: fixed;
+    left: 14px;
+    bottom: 118px;
+    z-index: 1100;
+    display: none;
+    width: min(310px, calc(100vw - 28px));
+    max-height: 62vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  }
+
+  .book-sidebar.is-open .book-sidebar-panel {
+    display: block;
+  }
+
+  .book-toggle {
+    position: fixed;
+    left: 14px;
+    bottom: 66px;
+    z-index: 1101;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #111111;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Press Start 2P", "Microsoft JhengHei", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .book-toggle:hover,
+  .book-toggle:focus-visible {
+    background: #111111;
+    color: #ffffff;
   }
 
   .post-card {
