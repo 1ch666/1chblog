@@ -554,12 +554,11 @@ a {
 }
 
 .post-body table {
-  display: block;
-  width: max-content;
+  display: table;
+  width: auto;
   min-width: 0;
-  max-width: none;
+  max-width: 100%;
   margin: 22px 0;
-  overflow-x: auto;
   border: 1px solid #bfc7d1 !important;
   border-collapse: separate;
   border-spacing: 0;
@@ -885,6 +884,9 @@ a {
 
   .post-body table,
   .post-body iframe {
+    display: block;
+    width: max-content;
+    min-width: 0;
     max-width: 100%;
     overflow-x: auto;
   }
