@@ -1,0 +1,6201 @@
+<h1 id="–––––python演算法基礎–––––">–––––python演算法基礎–––––</h1>
+<h2 id="目錄">目錄</h2>
+<ul>
+<li><a href="https://hackmd.io/@1ch/rJyCmUSGGx" target="_blank" rel="noopener noreferrer">總入口</a>
+<ul>
+<li><a href="#1%E6%99%82%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6">1. 時間複雜度</a></li>
+<li><a href="#2%E7%A9%BA%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6">2. 空間複雜度</a></li>
+<li><a href="#3%E6%8E%92%E5%BA%8F">3. 排序</a></li>
+<li><a href="#4%E4%BA%8C%E5%88%86%E6%90%9C%E5%B0%8B-Binary-Search">4. 二分搜尋 Binary Search</a></li>
+<li><a href="#5Stack-%E5%A0%86%E7%96%8A">5. Stack 堆疊</a></li>
+<li><a href="#6Queue-%E4%BD%87%E5%88%97">6. Queue 佇列</a></li>
+<li><a href="#7Deque-%E9%9B%99%E7%AB%AF%E4%BD%87%E5%88%97">7. Deque 雙端佇列</a></li>
+<li><a href="#8Heap-%E8%88%87-Priority-Queue">8. Heap 與 Priority Queue</a></li>
+<li><a href="#9%E9%81%9E%E8%BF%B4-Recursion">9. 遞迴 Recursion</a></li>
+<li><a href="#10%E5%9B%9E%E6%BA%AF%E6%B3%95-Backtracking">10. 回溯法 Backtracking</a></li>
+<li><a href="#11%E8%B2%AA%E5%BF%83%E6%BC%94%E7%AE%97%E6%B3%95-Greedy">11. 貪心演算法 Greedy</a></li>
+<li><a href="#12%E6%8E%83%E6%8F%8F%E7%B7%9A%E6%BC%94%E7%AE%97%E6%B3%95-Sweep-Line">12. 掃描線演算法 Sweep Line</a></li>
+<li><a href="#13%E5%88%86%E6%B2%BB%E6%BC%94%E7%AE%97%E6%B3%95-Divide-and-Conquer">13. 分治演算法 Divide and Conquer</a></li>
+<li><a href="#14%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83-Dynamic-Programming">14. 動態規劃 Dynamic Programming</a></li>
+<li><a href="#15%E5%9C%96%E8%AB%96-Graph">15. 圖論 Graph</a></li>
+<li><a href="#16%E6%8B%93%E6%A8%B8%E6%8E%92%E5%BA%8F-Topological-Sort">16. 拓樸排序 Topological Sort</a></li>
+<li><a href="#17%E4%B8%A6%E6%9F%A5%E9%9B%86-Union-Find">17. 並查集 Union Find</a></li>
+<li><a href="#18Dijkstra-%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%91">18. Dijkstra 最短路徑</a></li>
+<li><a href="#19%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A8%B9-Minimum-Spanning-Tree">19. 最小生成樹 Minimum Spanning Tree</a></li>
+<li><a href="#20%E6%A8%B9-Tree">20. 樹 Tree</a></li>
+<li><a href="#21Tree-DFS">21. Tree DFS</a></li>
+<li><a href="#22Tree-DP">22. Tree DP</a></li>
+<li><a href="#23%E5%BA%A7%E6%A8%99%E5%A3%93%E7%B8%AE-Coordinate-Compression">23. 座標壓縮 Coordinate Compression</a></li>
+<li><a href="#24%E6%8A%98%E5%8D%8A%E6%9E%9A%E8%88%89-Meet-in-the-Middle">24. 折半枚舉 Meet in the Middle</a></li>
+<li><a href="#25%E5%BF%AB%E9%80%9F%E5%86%AA-Fast-Power">25. 快速冪 Fast Power</a></li>
+</ul>
+
+</li>
+</ul>
+<h2 id="1時間複雜度">1.時間複雜度</h2>
+<blockquote>
+<h3 id="對應題目">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a104" target="_blank" rel="noopener ugc nofollow">a104 排序</a>－比較不同排序方法的效率</li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a982" target="_blank" rel="noopener ugc nofollow">a982 迷宮問題</a>－分析 BFS 的時間複雜度</li>
+</ul>
+
+</blockquote><p>時間複雜度是用來估計程式執行速度的方法</p>
+<p>通常會看資料量 <code>n</code> 變大時，程式大約會執行幾次</p>
+<hr><h3 id="O1">O(1)</h3>
+<p>不管資料量多大，都只執行固定次數</p>
+<div>
+        <pre><code class="python hljs raw">arr = [10, 20, 30]
+
+print(arr[0])
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+</code></pre>
+      </div>
+<hr><h3 id="On">O(n)</h3>
+<p>資料有 n 筆，就大約執行 n 次</p>
+<div>
+        <pre><code class="python hljs raw">arr = [10, 20, 30, 40]
+
+for x in arr:
+    print(x)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+20
+30
+40
+</code></pre>
+      </div>
+<hr><h3 id="On²">O(n²)</h3>
+<p>雙重迴圈常見複雜度</p>
+<div>
+        <pre><code class="python hljs raw">n = 5
+
+for i in range(n):
+    for j in range(n):
+        print(i, j)
+</code></pre>
+      </div>
+<p>這段程式會輸出 25 組 <code>(i, j)</code>，因為外層與內層迴圈各執行 5 次</p>
+<hr><h3 id="Olog-n">O(log n)</h3>
+<p>每次都把範圍砍半</p>
+<p>二分搜尋常見複雜度</p>
+<hr><h3 id="常見複雜度比較">常見複雜度比較</h3>
+<div>
+        <pre><code class="text hljs raw">O(1)
+O(log n)
+O(n)
+O(n log n)
+O(n²)
+O(n³)
+O(2ⁿ)
+</code></pre>
+      </div>
+<p>輸入量增大時，越下面的時間複雜度通常成長得越快</p>
+<p>Big-O 描述的是成長趨勢，不等同於程式實際執行時間；常數、資料規模與實作方式也會影響速度</p>
+<hr><h2 id="2空間複雜度">2.空間複雜度</h2>
+<blockquote>
+<h3 id="對應題目10">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a982" target="_blank" rel="noopener ugc nofollow">a982 迷宮問題</a>－分析 Queue 與 visited 使用的空間</li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a146" target="_blank" rel="noopener ugc nofollow">a146 Sliding Window</a>－比較暴力法與單調佇列所需空間</li>
+</ul>
+
+</blockquote><p>空間複雜度用來估計演算法執行時，除了輸入資料之外還需要多少額外記憶體。</p>
+<p>分析空間時常見的項目有：</p>
+<ul>
+<li>一般變數需要 <code>O(1)</code></li>
+<li>長度為 <code>n</code> 的 List 需要 <code>O(n)</code></li>
+<li><code>n × n</code> 的二維 List 需要 <code>O(n²)</code></li>
+<li>遞迴呼叫會使用呼叫堆疊</li>
+</ul>
+<hr><h3 id="O1-額外空間">O(1) 額外空間</h3>
+<p>只使用固定數量的變數，資料量增加時，額外空間不會跟著增加。</p>
+<div>
+        <pre><code class="python hljs raw">def find_max(arr):
+    answer = arr[0]
+
+    for value in arr:
+        if value &gt; answer:
+            answer = value
+
+    return answer
+</code></pre>
+      </div>
+<p>時間複雜度是 <code>O(n)</code>，額外空間複雜度是 <code>O(1)</code>。</p>
+<hr><h3 id="On-額外空間">O(n) 額外空間</h3>
+<p>建立一個與輸入資料量相同的新 List。</p>
+<div>
+        <pre><code class="python hljs raw">def double_values(arr):
+    result = []
+
+    for value in arr:
+        result.append(value * 2)
+
+    return result
+</code></pre>
+      </div>
+<p><code>result</code> 最多保存 <code>n</code> 個元素，所以額外空間複雜度是 <code>O(n)</code>。</p>
+<hr><h3 id="二維陣列空間">二維陣列空間</h3>
+<div>
+        <pre><code class="python hljs raw">n = 5
+grid = [[0] * n for _ in range(n)]
+</code></pre>
+      </div>
+<p>二維陣列共有 <code>n²</code> 個元素，空間複雜度是 <code>O(n²)</code>。</p>
+<hr><h3 id="遞迴的空間">遞迴的空間</h3>
+<div>
+        <pre><code class="python hljs raw">def countdown(n):
+    if n == 0:
+        return
+
+    countdown(n - 1)
+</code></pre>
+      </div>
+<p>遞迴深度最多是 <code>n</code>，呼叫堆疊的空間複雜度是 <code>O(n)</code>。</p>
+<hr><h3 id="原地演算法-In-place">原地演算法 In-place</h3>
+<p>如果演算法直接修改原本的資料，只使用少量額外變數，通常稱為原地演算法。</p>
+<div>
+        <pre><code class="python hljs raw">def reverse_list(arr):
+    left = 0
+    right = len(arr) - 1
+
+    while left &lt; right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+</code></pre>
+      </div>
+<p>這個方法的時間複雜度是 <code>O(n)</code>，額外空間是 <code>O(1)</code>。</p>
+<hr><h3 id="時間與空間的取捨">時間與空間的取捨</h3>
+<p>有時可以使用更多記憶體換取更快速度，例如：</p>
+<ul>
+<li>使用 Set 將查詢從 <code>O(n)</code> 降到平均 <code>O(1)</code></li>
+<li>使用 DP 陣列保存已計算結果</li>
+<li>使用前綴和陣列加速區間查詢</li>
+</ul>
+<p>設計演算法時要同時檢查題目的時間限制與記憶體限制。</p>
+<h2 id="3排序">3.排序</h2>
+<blockquote>
+<h3 id="對應題目（基礎到進階）">對應題目（基礎到進階）</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a104" target="_blank" rel="noopener ugc nofollow">a104 排序</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b964" target="_blank" rel="noopener ugc nofollow">b964 1. 成績指標</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b966" target="_blank" rel="noopener ugc nofollow">b966 3. 線段覆蓋長度</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d518" target="_blank" rel="noopener ugc nofollow">d518 文字抄寫 II</a></li>
+</ul>
+
+</blockquote><p>排序是把資料按照大小排列</p>
+<hr><h3 id="sort">sort</h3>
+<p><code>sort()</code> 會直接修改原本的 List</p>
+<div>
+        <pre><code class="python hljs raw">arr = [5, 2, 9, 1]
+
+arr.sort()
+
+print(arr)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2, 5, 9]
+</code></pre>
+      </div>
+<hr><h3 id="reverseTrue">reverse=True</h3>
+<p>由大到小排序</p>
+<div>
+        <pre><code class="python hljs raw">arr = [5, 2, 9, 1]
+
+arr.sort(reverse=True)
+
+print(arr)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[9, 5, 2, 1]
+</code></pre>
+      </div>
+<hr><h3 id="sorted">sorted</h3>
+<p><code>sorted()</code> 會產生新的排序結果</p>
+<div>
+        <pre><code class="python hljs raw">arr = [5, 2, 9, 1]
+
+new_arr = sorted(arr)
+
+print(arr)
+print(new_arr)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[5, 2, 9, 1]
+[1, 2, 5, 9]
+</code></pre>
+      </div>
+<hr><h3 id="lambda-排序">lambda 排序</h3>
+<p>依照第二個元素排序</p>
+<div>
+        <pre><code class="python hljs raw">arr = [
+    ["Tom", 90],
+    ["Mary", 80],
+    ["John", 100]
+]
+
+arr.sort(key=lambda x: x[1])
+
+print(arr)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[['Mary', 80], ['Tom', 90], ['John', 100]]
+</code></pre>
+      </div>
+<hr><h2 id="4二分搜尋-Binary-Search">4.二分搜尋 Binary Search</h2>
+<blockquote>
+<h3 id="對應題目24">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d732" target="_blank" rel="noopener ugc nofollow">d732 二分搜尋法</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a104" target="_blank" rel="noopener ugc nofollow">a104 排序</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b966" target="_blank" rel="noopener ugc nofollow">b966 3. 線段覆蓋長度</a></li>
+</ul>
+
+</blockquote><p>二分搜尋是一種快速查找資料的方法</p>
+<p>前提是資料必須已經排序好</p>
+<p>如果資料沒有排序，不能直接使用二分搜尋</p>
+<hr><h3 id="二分搜尋的概念">二分搜尋的概念</h3>
+<p>假設有一個已經排序好的陣列</p>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9, 11, 13]
+</code></pre>
+      </div>
+<p>如果要找 <code>9</code></p>
+<p>可以不要從頭一個一個找</p>
+<p>而是每次都看中間的數字</p>
+<div>
+        <pre><code class="text hljs raw">[1, 3, 5, 7, 9, 11, 13]
+          ↑
+        中間值 7
+</code></pre>
+      </div>
+<p>因為 <code>9 &gt; 7</code></p>
+<p>所以左半邊都不用看</p>
+<div>
+        <pre><code class="text hljs raw">[9, 11, 13]
+ ↑
+繼續找
+</code></pre>
+      </div>
+<p>每次都把搜尋範圍砍半</p>
+<p>這就是二分搜尋</p>
+<hr><h3 id="為什麼二分搜尋比較快">為什麼二分搜尋比較快</h3>
+<p>一般搜尋如果有 n 筆資料，最差可能要找 n 次</p>
+<p>時間複雜度是</p>
+<div>
+        <pre><code class="text hljs raw">O(n)
+</code></pre>
+      </div>
+<p>二分搜尋每次砍掉一半資料</p>
+<p>時間複雜度是</p>
+<div>
+        <pre><code class="text hljs raw">O(log n)
+</code></pre>
+      </div>
+<p>如果有 1000000 筆資料</p>
+<p>一般搜尋最差可能要找 1000000 次</p>
+<p>二分搜尋大約只要找 20 次左右</p>
+<hr><h3 id="基本變數">基本變數</h3>
+<p>二分搜尋通常會用到三個變數</p>
+<div>
+        <pre><code class="text hljs raw">left   左邊界
+right  右邊界
+mid    中間位置
+</code></pre>
+      </div>
+<p>範例</p>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9]
+
+left = 0
+right = len(arr) - 1
+mid = (left + right) // 2
+</code></pre>
+      </div>
+<hr><h3 id="基本寫法">基本寫法</h3>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9, 11, 13]
+
+target = 9
+
+left = 0
+right = len(arr) - 1
+
+while left &lt;= right:
+    mid = (left + right) // 2
+
+    if arr[mid] == target:
+        print("找到")
+        break
+
+    elif arr[mid] &lt; target:
+        left = mid + 1
+
+    else:
+        right = mid - 1
+</code></pre>
+      </div>
+<hr><h3 id="執行流程">執行流程</h3>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9, 11, 13]
+target = 9
+</code></pre>
+      </div>
+<p>第一次</p>
+<div>
+        <pre><code class="text hljs raw">left = 0
+right = 6
+mid = 3
+arr[mid] = 7
+</code></pre>
+      </div>
+<p>因為</p>
+<div>
+        <pre><code class="text hljs raw">9 &gt; 7
+</code></pre>
+      </div>
+<p>所以往右半邊找</p>
+<div>
+        <pre><code class="python hljs raw">left = mid + 1
+</code></pre>
+      </div>
+<p>第二次</p>
+<div>
+        <pre><code class="text hljs raw">left = 4
+right = 6
+mid = 5
+arr[mid] = 11
+</code></pre>
+      </div>
+<p>因為</p>
+<div>
+        <pre><code class="text hljs raw">9 &lt; 11
+</code></pre>
+      </div>
+<p>所以往左半邊找</p>
+<div>
+        <pre><code class="python hljs raw">right = mid - 1
+</code></pre>
+      </div>
+<p>第三次</p>
+<div>
+        <pre><code class="text hljs raw">left = 4
+right = 4
+mid = 4
+arr[mid] = 9
+</code></pre>
+      </div>
+<p>找到答案</p>
+<hr><h3 id="找不到資料的寫法">找不到資料的寫法</h3>
+<p>如果找不到，可以用變數記錄結果</p>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9]
+
+target = 6
+
+left = 0
+right = len(arr) - 1
+
+found = False
+
+while left &lt;= right:
+    mid = (left + right) // 2
+
+    if arr[mid] == target:
+        found = True
+        break
+
+    elif arr[mid] &lt; target:
+        left = mid + 1
+
+    else:
+        right = mid - 1
+
+if found:
+    print("找到")
+else:
+    print("找不到")
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">找不到
+</code></pre>
+      </div>
+<hr><h3 id="回傳位置">回傳位置</h3>
+<p>有時候不只要知道有沒有找到</p>
+<p>還要知道資料在第幾個位置</p>
+<div>
+        <pre><code class="python hljs raw">arr = [1, 3, 5, 7, 9]
+
+target = 7
+
+left = 0
+right = len(arr) - 1
+
+answer = -1
+
+while left &lt;= right:
+    mid = (left + right) // 2
+
+    if arr[mid] == target:
+        answer = mid
+        break
+
+    elif arr[mid] &lt; target:
+        left = mid + 1
+
+    else:
+        right = mid - 1
+
+print(answer)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>如果找不到，<code>answer</code> 會維持 <code>-1</code></p>
+<hr><h3 id="二分搜尋函式版">二分搜尋函式版</h3>
+<p>可以把二分搜尋寫成函式</p>
+<div>
+        <pre><code class="python hljs raw">def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left &lt;= right:
+        mid = (left + right) // 2
+
+        if arr[mid] == target:
+            return mid
+
+        elif arr[mid] &lt; target:
+            left = mid + 1
+
+        else:
+            right = mid - 1
+
+    return -1
+
+
+arr = [1, 3, 5, 7, 9]
+
+print(binary_search(arr, 7))
+print(binary_search(arr, 6))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+-1
+</code></pre>
+      </div>
+<hr><h3 id="為什麼是-left-lt-right">為什麼是 left &lt;= right</h3>
+<p>因為當 <code>left == right</code> 時，代表搜尋範圍還剩下一個數字</p>
+<p>這個數字仍然要檢查</p>
+<div>
+        <pre><code class="text hljs raw">left == right
+</code></pre>
+      </div>
+<p>代表還有一個位置可以找</p>
+<p>如果寫成</p>
+<div>
+        <pre><code class="text hljs raw">while left &lt; right:
+</code></pre>
+      </div>
+<p>可能會漏掉最後一個位置</p>
+<hr><h3 id="為什麼要-mid--1-和-mid---1">為什麼要 mid + 1 和 mid - 1</h3>
+<p>如果已經檢查過 <code>mid</code></p>
+<p>而且確定不是答案</p>
+<p>就不需要再包含 <code>mid</code></p>
+<p>所以往右找時</p>
+<div>
+        <pre><code class="python hljs raw">left = mid + 1
+</code></pre>
+      </div>
+<p>往左找時</p>
+<div>
+        <pre><code class="python hljs raw">right = mid - 1
+</code></pre>
+      </div>
+<p>如果只寫</p>
+<div>
+        <pre><code class="python hljs raw">left = mid
+right = mid
+</code></pre>
+      </div>
+<p>可能會造成無限迴圈</p>
+<hr><h3 id="Python-內建-bisect">Python 內建 bisect</h3>
+<p>Python 有內建模組可以做類似二分搜尋的功能</p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+</code></pre>
+      </div>
+<hr><h3 id="bisect_left">bisect_left</h3>
+<p><code>bisect_left</code> 會找出可以插入的位置</p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 9]
+
+pos = bisect.bisect_left(arr, 7)
+
+print(pos)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>如果找 <code>6</code></p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 9]
+
+pos = bisect.bisect_left(arr, 6)
+
+print(pos)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>因為 <code>6</code> 可以插入在索引 <code>3</code> 的位置</p>
+<div>
+        <pre><code class="text hljs raw">[1, 3, 5, 6, 7, 9]
+          ↑
+</code></pre>
+      </div>
+<hr><h3 id="使用-bisect-判斷是否存在">使用 bisect 判斷是否存在</h3>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 9]
+
+target = 7
+
+pos = bisect.bisect_left(arr, target)
+
+if pos &lt; len(arr) and arr[pos] == target:
+    print("存在")
+else:
+    print("不存在")
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">存在
+</code></pre>
+      </div>
+<hr><h3 id="lower_bound-概念">lower_bound 概念</h3>
+<p>在 C++ 裡面常見的 <code>lower_bound</code></p>
+<p>意思是找到第一個「大於等於 target」的位置</p>
+<p>Python 可以用 <code>bisect_left</code></p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 9]
+
+target = 6
+
+pos = bisect.bisect_left(arr, target)
+
+print(pos)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>因為第一個大於等於 <code>6</code> 的數字是 <code>7</code></p>
+<p><code>7</code> 的索引是 <code>3</code></p>
+<hr><h3 id="upper_bound-概念">upper_bound 概念</h3>
+<p>在 C++ 裡面常見的 <code>upper_bound</code></p>
+<p>意思是找到第一個「大於 target」的位置</p>
+<p>Python 可以用 <code>bisect_right</code></p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 7, 7, 9]
+
+target = 7
+
+pos = bisect.bisect_right(arr, target)
+
+print(pos)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">6
+</code></pre>
+      </div>
+<p>因為第一個大於 <code>7</code> 的數字是 <code>9</code></p>
+<p><code>9</code> 的索引是 <code>6</code></p>
+<hr><h3 id="計算某個數字出現幾次">計算某個數字出現幾次</h3>
+<p>可以用 <code>bisect_left</code> 和 <code>bisect_right</code></p>
+<div>
+        <pre><code class="python hljs raw">import bisect
+
+arr = [1, 3, 5, 7, 7, 7, 9]
+
+target = 7
+
+left = bisect.bisect_left(arr, target)
+right = bisect.bisect_right(arr, target)
+
+print(right - left)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>因為 <code>7</code> 出現了 3 次</p>
+<hr><h3 id="二分答案">二分答案</h3>
+<p>二分搜尋不只能搜尋陣列</p>
+<p>也可以搜尋答案範圍</p>
+<p>這種方法常叫做「二分答案」</p>
+<p>適合用在答案有單調性的題目</p>
+<hr><h3 id="什麼是單調性">什麼是單調性</h3>
+<p>單調性是指結果會往同一個方向變化</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">如果時間越多，能完成的工作越多
+如果距離越遠，需要的時間越多
+如果最大值限制越大，越容易符合條件
+</code></pre>
+      </div>
+<p>這種題目就可能可以用二分答案</p>
+<hr><h3 id="二分答案基本架構">二分答案基本架構</h3>
+<div>
+        <pre><code class="python hljs raw">left = 最小可能答案
+right = 最大可能答案
+
+while left &lt;= right:
+    mid = (left + right) // 2
+
+    if check(mid):
+        answer = mid
+        right = mid - 1
+    else:
+        left = mid + 1
+
+print(answer)
+</code></pre>
+      </div>
+<p><code>check(mid)</code> 是自己寫的判斷函式</p>
+<p>用來判斷目前這個答案可不可以</p>
+<hr><h2 id="5Stack-堆疊">5.Stack 堆疊</h2>
+<blockquote>
+<h3 id="對應題目45">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a229" target="_blank" rel="noopener ugc nofollow">a229 括號匹配問題</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=j607" target="_blank" rel="noopener ugc nofollow">j607 3. 先加後乘與函數</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d562" target="_blank" rel="noopener ugc nofollow">d562 山寨版磁力連結</a></li>
+</ul>
+
+</blockquote><p>Stack 中文叫做堆疊</p>
+<p>它是一種「後進先出」的資料結構</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">Last In First Out
+</code></pre>
+      </div>
+<p>簡稱</p>
+<div>
+        <pre><code class="text hljs raw">LIFO
+</code></pre>
+      </div>
+<p>意思是最後放進去的資料，會最先被拿出來</p>
+<hr><h3 id="Stack-的生活例子">Stack 的生活例子</h3>
+<p>Stack 可以想成疊盤子</p>
+<div>
+        <pre><code class="text hljs raw">最上面  盤子 C  ← 最後放，最先拿
+        盤子 B
+最下面  盤子 A  ← 最先放，最後拿
+</code></pre>
+      </div>
+<p>放盤子的順序</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<p>拿盤子的順序</p>
+<div>
+        <pre><code class="text hljs raw">C → B → A
+</code></pre>
+      </div>
+<p>這就是後進先出</p>
+<hr><h3 id="Stack-的基本操作">Stack 的基本操作</h3>
+<p>Stack 最常用的操作有兩個</p>
+<div>
+        <pre><code class="text hljs raw">push  放入資料
+pop   取出資料
+</code></pre>
+      </div>
+<p>在 Python 裡面可以用 List 來實作 Stack</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+</code></pre>
+      </div>
+<hr><h3 id="push-放入資料">push 放入資料</h3>
+<p>Python 的 List 可以用 <code>append()</code> 把資料放到最後面</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+stack.append(10)
+stack.append(20)
+stack.append(30)
+
+print(stack)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[10, 20, 30]
+</code></pre>
+      </div>
+<p>這裡的 <code>30</code> 是最後放進去的資料</p>
+<p>所以它會最先被取出來</p>
+<hr><h3 id="pop-取出資料">pop 取出資料</h3>
+<p>Python 的 List 可以用 <code>pop()</code> 取出最後一個資料</p>
+<div>
+        <pre><code class="python hljs raw">stack = [10, 20, 30]
+
+x = stack.pop()
+
+print(x)
+print(stack)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">30
+[10, 20]
+</code></pre>
+      </div>
+<p><code>pop()</code> 會做兩件事</p>
+<div>
+        <pre><code class="text hljs raw">1. 取出最後一個資料
+2. 把那個資料從 Stack 裡刪掉
+</code></pre>
+      </div>
+<hr><h3 id="查看最上面的資料">查看最上面的資料</h3>
+<p>如果只想看最上面的資料，不想把它取出來，可以使用索引 <code>-1</code></p>
+<div>
+        <pre><code class="python hljs raw">stack = [10, 20, 30]
+
+print(stack[-1])
+print(stack)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">30
+[10, 20, 30]
+</code></pre>
+      </div>
+<p><code>stack[-1]</code> 只會查看最後一個資料</p>
+<p>不會刪除資料</p>
+<hr><h3 id="判斷-Stack-是否為空">判斷 Stack 是否為空</h3>
+<p>可以用 <code>len()</code> 判斷</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+if len(stack) == 0:
+    print("Stack 是空的")
+</code></pre>
+      </div>
+<p>也可以直接這樣寫</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+if not stack:
+    print("Stack 是空的")
+</code></pre>
+      </div>
+<p>因為空 List 在條件判斷中會被視為 <code>False</code></p>
+<hr><h3 id="Stack-基本範例">Stack 基本範例</h3>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+stack.append("A")
+stack.append("B")
+stack.append("C")
+
+print(stack.pop())
+print(stack.pop())
+print(stack.pop())
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">C
+B
+A
+</code></pre>
+      </div>
+<p>放入順序是</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<p>取出順序是</p>
+<div>
+        <pre><code class="text hljs raw">C → B → A
+</code></pre>
+      </div>
+<hr><h3 id="Stack-和-List-的關係">Stack 和 List 的關係</h3>
+<p>Python 沒有特別的 Stack 型態</p>
+<p>通常直接使用 List 來模擬 Stack</p>
+<table>
+<thead>
+<tr>
+<th>Stack 操作</th>
+<th>Python 寫法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>push</td>
+<td><code>append()</code></td>
+</tr>
+<tr>
+<td>pop</td>
+<td><code>pop()</code></td>
+</tr>
+<tr>
+<td>top</td>
+<td><code>stack[-1]</code></td>
+</tr>
+<tr>
+<td>empty</td>
+<td><code>not stack</code></td>
+</tr>
+</tbody>
+</table>
+<hr><h3 id="Stack-常見用途">Stack 常見用途</h3>
+<p>Stack 常用在這些情況</p>
+<ul>
+<li>括號匹配</li>
+<li>DFS 深度優先搜尋</li>
+<li>撤銷操作</li>
+<li>瀏覽器上一頁</li>
+<li>函式呼叫</li>
+<li>遞迴</li>
+<li>表達式處理</li>
+</ul>
+<hr><h3 id="括號匹配">括號匹配</h3>
+<p>括號匹配是 Stack 最經典的題型</p>
+<p>題目會給一串括號</p>
+<p>要判斷括號是否正確配對</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">()
+(())
+()()
+</code></pre>
+      </div>
+<p>這些是正確的</p>
+<div>
+        <pre><code class="text hljs raw">)(
+(() 
+())(
+</code></pre>
+      </div>
+<p>這些是不正確的</p>
+<hr><h3 id="只處理小括號">只處理小括號</h3>
+<div>
+        <pre><code class="python hljs raw">s = input()
+
+stack = []
+
+ok = True
+
+for ch in s:
+    if ch == "(":
+        stack.append(ch)
+
+    elif ch == ")":
+        if not stack:
+            ok = False
+            break
+
+        stack.pop()
+
+if stack:
+    ok = False
+
+if ok:
+    print("正確")
+else:
+    print("錯誤")
+</code></pre>
+      </div>
+<hr><h3 id="括號匹配執行流程">括號匹配執行流程</h3>
+<p>假設輸入</p>
+<div>
+        <pre><code class="text hljs raw">(())
+</code></pre>
+      </div>
+<p>執行過程</p>
+<div>
+        <pre><code class="text hljs raw">讀到 (，放入 Stack
+Stack = [(]
+
+讀到 (，放入 Stack
+Stack = [(, (]
+
+讀到 )，取出一個 (
+Stack = [(]
+
+讀到 )，取出一個 (
+Stack = []
+</code></pre>
+      </div>
+<p>最後 Stack 是空的</p>
+<p>代表括號正確配對</p>
+<hr><h3 id="多種括號匹配">多種括號匹配</h3>
+<p>如果題目有小括號、中括號、大括號</p>
+<div>
+        <pre><code class="text hljs raw">()
+[]
+{}
+</code></pre>
+      </div>
+<p>可以使用 Dictionary 記錄對應關係</p>
+<div>
+        <pre><code class="python hljs raw">s = input()
+
+stack = []
+
+pair = {
+    ")": "(",
+    "]": "[",
+    "}": "{"
+}
+
+ok = True
+
+for ch in s:
+    if ch == "(" or ch == "[" or ch == "{":
+        stack.append(ch)
+
+    elif ch == ")" or ch == "]" or ch == "}":
+        if not stack:
+            ok = False
+            break
+
+        top = stack.pop()
+
+        if top != pair[ch]:
+            ok = False
+            break
+
+if stack:
+    ok = False
+
+if ok:
+    print("正確")
+else:
+    print("錯誤")
+</code></pre>
+      </div>
+<hr><h3 id="Stack-和-DFS">Stack 和 DFS</h3>
+<p>DFS 深度優先搜尋也可以用 Stack 實作</p>
+<p>DFS 的概念是一路往下走到底</p>
+<p>走不下去再回來找其他路</p>
+<hr><h3 id="用-Stack-寫-DFS">用 Stack 寫 DFS</h3>
+<div>
+        <pre><code class="python hljs raw">graph = {
+    1: [2, 3],
+    2: [4],
+    3: [],
+    4: []
+}
+
+stack = [1]
+visited = set()
+
+while stack:
+    now = stack.pop()
+
+    if now in visited:
+        continue
+
+    visited.add(now)
+
+    print(now)
+
+    for nxt in graph[now]:
+        if nxt not in visited:
+            stack.append(nxt)
+</code></pre>
+      </div>
+<p>這段程式會從節點 <code>1</code> 開始搜尋</p>
+<p><code>stack.pop()</code> 會拿出最後放進去的節點</p>
+<p>所以會呈現深度優先搜尋的特性</p>
+<hr><h3 id="Stack-和遞迴的關係">Stack 和遞迴的關係</h3>
+<p>遞迴其實也和 Stack 有關</p>
+<p>每次函式呼叫自己時，電腦會把目前的函式狀態暫時存起來</p>
+<p>等下一層函式結束後，再回到上一層繼續執行</p>
+<p>例如</p>
+<div>
+        <pre><code class="python hljs raw">def f(n):
+    if n == 0:
+        return
+
+    print(n)
+    f(n - 1)
+
+f(3)
+</code></pre>
+      </div>
+<p>執行順序</p>
+<div>
+        <pre><code class="text hljs raw">f(3)
+f(2)
+f(1)
+f(0)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+2
+1
+</code></pre>
+      </div>
+<p>這種函式一層一層呼叫的過程，背後就會用到 Stack 的概念</p>
+<hr><h3 id="Stack-使用時要注意">Stack 使用時要注意</h3>
+<p>取出資料前要先確認 Stack 裡面有資料</p>
+<p>錯誤寫法</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+print(stack.pop())
+</code></pre>
+      </div>
+<p>因為 Stack 是空的，所以不能直接 <code>pop()</code></p>
+<p>正確寫法</p>
+<div>
+        <pre><code class="python hljs raw">stack = []
+
+if stack:
+    print(stack.pop())
+else:
+    print("Stack 是空的")
+</code></pre>
+      </div>
+<hr><h3 id="Stack-小練習">Stack 小練習</h3>
+<p>判斷一串小括號是否正確配對</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">(())
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">YES
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">())(
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">NO
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">s = input()
+
+stack = []
+
+for ch in s:
+    if ch == "(":
+        stack.append(ch)
+
+    else:
+        if not stack:
+            print("NO")
+            break
+
+        stack.pop()
+
+else:
+    if stack:
+        print("NO")
+    else:
+        print("YES")
+</code></pre>
+      </div>
+<h2 id="6Queue-佇列">6.Queue 佇列</h2>
+<blockquote>
+<h3 id="對應題目65">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a982" target="_blank" rel="noopener ugc nofollow">a982 迷宮問題</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=l747" target="_blank" rel="noopener ugc nofollow">l747 連線</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b967" target="_blank" rel="noopener ugc nofollow">b967 4. 血緣關係</a></li>
+</ul>
+
+</blockquote><p>Queue 中文叫做佇列</p>
+<p>它是一種「先進先出」的資料結構</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">First In First Out
+</code></pre>
+      </div>
+<p>簡稱</p>
+<div>
+        <pre><code class="text hljs raw">FIFO
+</code></pre>
+      </div>
+<p>意思是最早放進去的資料，會最先被拿出來</p>
+<hr><h3 id="Queue-的生活例子">Queue 的生活例子</h3>
+<p>Queue 可以想成排隊買東西</p>
+<div>
+        <pre><code class="text hljs raw">隊伍前面  A  ← 最早來，最先離開
+          B
+隊伍後面  C  ← 最晚來，最後離開
+</code></pre>
+      </div>
+<p>進入隊伍的順序</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<p>離開隊伍的順序</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<p>這就是先進先出</p>
+<hr><h3 id="Queue-的基本操作">Queue 的基本操作</h3>
+<p>Queue 最常用的操作有兩個</p>
+<div>
+        <pre><code class="text hljs raw">enqueue  加入資料
+dequeue  取出資料
+</code></pre>
+      </div>
+<p>在 Python 裡面通常使用 <code>deque</code> 來實作 Queue</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+</code></pre>
+      </div>
+<hr><h3 id="為什麼不用-List-當-Queue">為什麼不用 List 當 Queue</h3>
+<p>List 可以用 <code>append()</code> 從後面加入資料</p>
+<p>也可以用 <code>pop(0)</code> 從前面取出資料</p>
+<div>
+        <pre><code class="python hljs raw">q = []
+
+q.append(10)
+q.append(20)
+q.append(30)
+
+print(q.pop(0))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+</code></pre>
+      </div>
+<p>但是 <code>pop(0)</code> 會讓後面的資料全部往前移動</p>
+<p>如果資料很多，速度會比較慢</p>
+<p>所以 Queue 通常使用 <code>deque</code></p>
+<hr><h3 id="deque-是什麼">deque 是什麼</h3>
+<p><code>deque</code> 是 Python 內建的雙端佇列</p>
+<p>雙端代表前面和後面都可以加入或取出資料</p>
+<p>要使用 <code>deque</code> 需要先匯入</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+</code></pre>
+      </div>
+<p>建立 Queue</p>
+<div>
+        <pre><code class="python hljs raw">q = deque()
+</code></pre>
+      </div>
+<hr><h3 id="enqueue-加入資料">enqueue 加入資料</h3>
+<p>使用 <code>append()</code> 從後面加入資料</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+q.append(10)
+q.append(20)
+q.append(30)
+
+print(q)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">deque([10, 20, 30])
+</code></pre>
+      </div>
+<hr><h3 id="dequeue-取出資料">dequeue 取出資料</h3>
+<p>使用 <code>popleft()</code> 從前面取出資料</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque([10, 20, 30])
+
+x = q.popleft()
+
+print(x)
+print(q)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+deque([20, 30])
+</code></pre>
+      </div>
+<p><code>popleft()</code> 會做兩件事</p>
+<div>
+        <pre><code class="text hljs raw">1. 取出最前面的資料
+2. 把那個資料從 Queue 裡刪掉
+</code></pre>
+      </div>
+<hr><h3 id="查看最前面的資料">查看最前面的資料</h3>
+<p>如果只想看最前面的資料，不想取出來，可以使用索引 <code>0</code></p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque([10, 20, 30])
+
+print(q[0])
+print(q)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+deque([10, 20, 30])
+</code></pre>
+      </div>
+<hr><h3 id="查看最後面的資料">查看最後面的資料</h3>
+<p>如果想看最後面的資料，可以使用索引 <code>-1</code></p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque([10, 20, 30])
+
+print(q[-1])
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">30
+</code></pre>
+      </div>
+<hr><h3 id="判斷-Queue-是否為空">判斷 Queue 是否為空</h3>
+<p>可以用 <code>len()</code> 判斷</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+if len(q) == 0:
+    print("Queue 是空的")
+</code></pre>
+      </div>
+<p>也可以直接這樣寫</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+if not q:
+    print("Queue 是空的")
+</code></pre>
+      </div>
+<p>空的 <code>deque</code> 在條件判斷中會被視為 <code>False</code></p>
+<hr><h3 id="Queue-基本範例">Queue 基本範例</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+q.append("A")
+q.append("B")
+q.append("C")
+
+print(q.popleft())
+print(q.popleft())
+print(q.popleft())
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">A
+B
+C
+</code></pre>
+      </div>
+<p>放入順序是</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<p>取出順序也是</p>
+<div>
+        <pre><code class="text hljs raw">A → B → C
+</code></pre>
+      </div>
+<hr><h3 id="Queue-和-deque-的關係">Queue 和 deque 的關係</h3>
+<table>
+<thead>
+<tr>
+<th>Queue 操作</th>
+<th>Python 寫法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>enqueue</td>
+<td><code>append()</code></td>
+</tr>
+<tr>
+<td>dequeue</td>
+<td><code>popleft()</code></td>
+</tr>
+<tr>
+<td>front</td>
+<td><code>q[0]</code></td>
+</tr>
+<tr>
+<td>back</td>
+<td><code>q[-1]</code></td>
+</tr>
+<tr>
+<td>empty</td>
+<td><code>not q</code></td>
+</tr>
+</tbody>
+</table>
+<hr><h3 id="Queue-常見用途">Queue 常見用途</h3>
+<p>Queue 常用在這些情況</p>
+<ul>
+<li>BFS 廣度優先搜尋</li>
+<li>迷宮最短路徑</li>
+<li>排隊系統</li>
+<li>任務排程</li>
+<li>模擬等待順序</li>
+<li>樹的層序走訪</li>
+<li>網路封包處理</li>
+</ul>
+<hr><h3 id="Queue-和-Stack-的差別">Queue 和 Stack 的差別</h3>
+<table>
+<thead>
+<tr>
+<th>資料結構</th>
+<th>規則</th>
+<th>加入資料</th>
+<th>取出資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack</td>
+<td>後進先出</td>
+<td>從後面加入</td>
+<td>從後面取出</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>先進先出</td>
+<td>從後面加入</td>
+<td>從前面取出</td>
+</tr>
+</tbody>
+</table>
+<p>Stack 像疊盤子</p>
+<p>Queue 像排隊</p>
+<hr><h3 id="Queue-和-BFS">Queue 和 BFS</h3>
+<p>BFS 廣度優先搜尋通常會用 Queue</p>
+<p>BFS 的概念是一層一層往外搜尋</p>
+<p>例如從節點 <code>1</code> 開始</p>
+<div>
+        <pre><code class="text hljs raw">第 0 層：1
+第 1 層：2 3
+第 2 層：4 5
+</code></pre>
+      </div>
+<p>這種一層一層處理的方式，很適合使用 Queue</p>
+<hr><h3 id="用-Queue-寫-BFS">用 Queue 寫 BFS</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [],
+    4: [],
+    5: []
+}
+
+q = deque()
+
+visited = set()
+
+q.append(1)
+visited.add(1)
+
+while q:
+    now = q.popleft()
+
+    print(now)
+
+    for nxt in graph[now]:
+        if nxt not in visited:
+            visited.add(nxt)
+            q.append(nxt)
+</code></pre>
+      </div>
+<p>輸出可能是</p>
+<div>
+        <pre><code class="text hljs raw">1
+2
+3
+4
+5
+</code></pre>
+      </div>
+<hr><h3 id="BFS-執行流程">BFS 執行流程</h3>
+<p>一開始</p>
+<div>
+        <pre><code class="text hljs raw">Queue = [1]
+visited = {1}
+</code></pre>
+      </div>
+<p>取出 <code>1</code></p>
+<div>
+        <pre><code class="text hljs raw">Queue = []
+</code></pre>
+      </div>
+<p>把 <code>1</code> 的鄰居 <code>2</code> 和 <code>3</code> 加進 Queue</p>
+<div>
+        <pre><code class="text hljs raw">Queue = [2, 3]
+visited = {1, 2, 3}
+</code></pre>
+      </div>
+<p>取出 <code>2</code></p>
+<div>
+        <pre><code class="text hljs raw">Queue = [3]
+</code></pre>
+      </div>
+<p>把 <code>2</code> 的鄰居 <code>4</code> 和 <code>5</code> 加進 Queue</p>
+<div>
+        <pre><code class="text hljs raw">Queue = [3, 4, 5]
+visited = {1, 2, 3, 4, 5}
+</code></pre>
+      </div>
+<p>接著依序取出</p>
+<div>
+        <pre><code class="text hljs raw">3 → 4 → 5
+</code></pre>
+      </div>
+<hr><h3 id="迷宮最短路徑">迷宮最短路徑</h3>
+<p>Queue 很常用在迷宮最短路徑</p>
+<p>因為 BFS 會一層一層擴展</p>
+<p>第一次走到終點時，就是最短步數</p>
+<hr><h3 id="迷宮-BFS-範例">迷宮 BFS 範例</h3>
+<p><code>0</code> 代表可以走</p>
+<p><code>1</code> 代表牆壁</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+grid = [
+    [0, 0, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+]
+
+n = 3
+m = 3
+
+start = (0, 0)
+end = (2, 2)
+
+q = deque()
+
+visited = set()
+
+q.append((0, 0, 0))
+
+visited.add(start)
+
+directions = [
+    (1, 0),
+    (-1, 0),
+    (0, 1),
+    (0, -1)
+]
+
+while q:
+    x, y, step = q.popleft()
+
+    if (x, y) == end:
+        print(step)
+        break
+
+    for dx, dy in directions:
+        nx = x + dx
+        ny = y + dy
+
+        if nx &lt; 0 or nx &gt;= n or ny &lt; 0 or ny &gt;= m:
+            continue
+
+        if grid[nx][ny] == 1:
+            continue
+
+        if (nx, ny) in visited:
+            continue
+
+        visited.add((nx, ny))
+        q.append((nx, ny, step + 1))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">4
+</code></pre>
+      </div>
+<hr><h3 id="樹的層序走訪">樹的層序走訪</h3>
+<p>Queue 也可以用在樹的層序走訪</p>
+<p>層序走訪就是一層一層印出節點</p>
+<div>
+        <pre><code class="text hljs raw">        1
+      /   \
+     2     3
+    / \
+   4   5
+</code></pre>
+      </div>
+<p>層序走訪結果</p>
+<div>
+        <pre><code class="text hljs raw">1 2 3 4 5
+</code></pre>
+      </div>
+<p>這種順序也適合用 Queue</p>
+<hr><h3 id="使用-Queue-模擬排隊">使用 Queue 模擬排隊</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+q.append("Tom")
+q.append("Mary")
+q.append("John")
+
+while q:
+    person = q.popleft()
+    print(person, "完成服務")
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">Tom 完成服務
+Mary 完成服務
+John 完成服務
+</code></pre>
+      </div>
+<hr><h3 id="使用-Queue-時要注意">使用 Queue 時要注意</h3>
+<p>取出資料前要先確認 Queue 裡面有資料</p>
+<p>錯誤寫法</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+print(q.popleft())
+</code></pre>
+      </div>
+<p>因為 Queue 是空的，所以不能直接 <code>popleft()</code></p>
+<p>正確寫法</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+if q:
+    print(q.popleft())
+else:
+    print("Queue 是空的")
+</code></pre>
+      </div>
+<hr><h3 id="Queue-小練習">Queue 小練習</h3>
+<p>模擬排隊叫號</p>
+<p>輸入一個數字 <code>n</code></p>
+<p>代表有幾個人排隊</p>
+<p>接著輸入 <code>n</code> 個名字</p>
+<p>最後依照排隊順序輸出</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">3
+Tom
+Mary
+John
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">Tom
+Mary
+John
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+n = int(input())
+
+q = deque()
+
+for i in range(n):
+    name = input()
+    q.append(name)
+
+while q:
+    print(q.popleft())
+</code></pre>
+      </div>
+<h2 id="7Deque-雙端佇列">7.Deque 雙端佇列</h2>
+<blockquote>
+<h3 id="對應題目89">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a146" target="_blank" rel="noopener ugc nofollow">a146 Sliding Window</a>－單調佇列</li>
+</ul>
+
+</blockquote><p>Deque 是 Double-ended Queue 的縮寫，可以從前端與後端加入或取出資料。</p>
+<p>Python 使用 <code>collections.deque</code>。</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+dq = deque()
+
+dq.append(10)       # 後端加入
+dq.appendleft(5)    # 前端加入
+dq.append(20)
+
+print(dq)
+print(dq.popleft()) # 前端取出
+print(dq.pop())     # 後端取出
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">deque([5, 10, 20])
+5
+20
+</code></pre>
+      </div>
+<hr><h3 id="Deque-常用操作">Deque 常用操作</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>說明</th>
+<th>複雜度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append(x)</code></td>
+<td>後端加入</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>appendleft(x)</code></td>
+<td>前端加入</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td>後端取出</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>popleft()</code></td>
+<td>前端取出</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>dq[0]</code></td>
+<td>查看前端</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>dq[-1]</code></td>
+<td>查看後端</td>
+<td><code>O(1)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Deque 常用在 BFS、0-1 BFS、滑動視窗與需要同時操作兩端的問題。</p>
+<hr><h3 id="單調佇列概念">單調佇列概念</h3>
+<p>單調佇列會維持 Deque 內的資料單調遞增或遞減，可在 <code>O(n)</code> 時間處理滑動視窗最大值。</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+
+def sliding_window_max(arr, k):
+    dq = deque()
+    answer = []
+
+    for i, value in enumerate(arr):
+        while dq and dq[0] &lt;= i - k:
+            dq.popleft()
+
+        while dq and arr[dq[-1]] &lt;= value:
+            dq.pop()
+
+        dq.append(i)
+
+        if i &gt;= k - 1:
+            answer.append(arr[dq[0]])
+
+    return answer
+
+
+print(sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[3, 3, 5, 5, 6, 7]
+</code></pre>
+      </div>
+<h2 id="8Heap-與-Priority-Queue">8.Heap 與 Priority Queue</h2>
+<blockquote>
+<h3 id="對應題目93">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f650" target="_blank" rel="noopener ugc nofollow">f650 今天逗小貓(Heap±)</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a091" target="_blank" rel="noopener ugc nofollow">a091 今晚打老虎</a>－Min-Max Heap</li>
+</ul>
+
+</blockquote><p>Priority Queue 是具有優先順序的佇列，不一定按照進入順序取出，而是優先取出最小或最大的元素。</p>
+<p>Heap 是實作 Priority Queue 的常見資料結構。Python 的 <code>heapq</code> 提供最小 Heap。</p>
+<hr><h3 id="基本操作">基本操作</h3>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+heap = []
+
+heapq.heappush(heap, 5)
+heapq.heappush(heap, 2)
+heapq.heappush(heap, 8)
+
+print(heap[0])
+print(heapq.heappop(heap))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">2
+2
+</code></pre>
+      </div>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>複雜度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看最小值 <code>heap[0]</code></td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td>加入 <code>heappush()</code></td>
+<td><code>O(log n)</code></td>
+</tr>
+<tr>
+<td>取出最小值 <code>heappop()</code></td>
+<td><code>O(log n)</code></td>
+</tr>
+<tr>
+<td>建立 Heap <code>heapify()</code></td>
+<td><code>O(n)</code></td>
+</tr>
+</tbody>
+</table>
+<hr><h3 id="將-List-轉成-Heap">將 List 轉成 Heap</h3>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+numbers = [5, 2, 8, 1, 3]
+heapq.heapify(numbers)
+
+while numbers:
+    print(heapq.heappop(numbers), end=" ")
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">1 2 3 5 8
+</code></pre>
+      </div>
+<hr><h3 id="模擬最大-Heap">模擬最大 Heap</h3>
+<p>將數字變成負數後放入最小 Heap。</p>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+numbers = [5, 2, 8, 1]
+heap = []
+
+for value in numbers:
+    heapq.heappush(heap, -value)
+
+print(-heapq.heappop(heap))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">8
+</code></pre>
+      </div>
+<hr><h3 id="保存多欄位資料">保存多欄位資料</h3>
+<p>Tuple 會依照第一欄、第二欄的順序比較。</p>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+jobs = []
+
+heapq.heappush(jobs, (3, "普通工作"))
+heapq.heappush(jobs, (1, "緊急工作"))
+heapq.heappush(jobs, (2, "重要工作"))
+
+while jobs:
+    priority, name = heapq.heappop(jobs)
+    print(priority, name)
+</code></pre>
+      </div>
+<p>Heap 常用在 Dijkstra、Prim、工作排程、動態取得最小值或最大值。</p>
+<h2 id="9遞迴-Recursion">9.遞迴 Recursion</h2>
+<blockquote>
+<h3 id="對應題目99">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a044" target="_blank" rel="noopener ugc nofollow">a044 空間切割</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g277" target="_blank" rel="noopener ugc nofollow">g277 3. 幸運數字</a></li>
+</ul>
+
+</blockquote><p>遞迴是函式呼叫自己</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">Recursion
+</code></pre>
+      </div>
+<p>回溯是一種利用遞迴嘗試所有可能的方法</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">Backtracking
+</code></pre>
+      </div>
+<p>回溯常用在排列、組合、迷宮、八皇后這類需要「試很多種可能」的題目</p>
+<hr><h3 id="遞迴的基本概念">遞迴的基本概念</h3>
+<p>遞迴就是在函式裡面再次呼叫同一個函式</p>
+<div>
+        <pre><code class="python hljs raw">def f():
+    f()
+</code></pre>
+      </div>
+<p>不過這樣會無限呼叫下去</p>
+<p>所以遞迴一定要有終止條件</p>
+<hr><h3 id="遞迴必備兩個部分">遞迴必備兩個部分</h3>
+<p>遞迴通常需要兩個部分</p>
+<div>
+        <pre><code class="text hljs raw">1. 終止條件
+2. 遞迴呼叫
+</code></pre>
+      </div>
+<p>範例</p>
+<div>
+        <pre><code class="python hljs raw">def f(n):
+    if n == 0:
+        return
+
+    print(n)
+
+    f(n - 1)
+</code></pre>
+      </div>
+<p>呼叫</p>
+<div>
+        <pre><code class="python hljs raw">f(3)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+2
+1
+</code></pre>
+      </div>
+<hr><h3 id="終止條件">終止條件</h3>
+<p>終止條件是讓遞迴停下來的條件</p>
+<div>
+        <pre><code class="python hljs raw">if n == 0:
+    return
+</code></pre>
+      </div>
+<p>如果沒有終止條件，函式會一直呼叫自己</p>
+<p>最後會超過 Python 的遞迴深度限制</p>
+<hr><h3 id="遞迴呼叫">遞迴呼叫</h3>
+<p>遞迴呼叫是函式自己呼叫自己</p>
+<div>
+        <pre><code class="python hljs raw">f(n - 1)
+</code></pre>
+      </div>
+<p>每次呼叫時，問題都要變小</p>
+<p>例如 <code>n</code> 從 <code>3</code> 變成 <code>2</code></p>
+<p>再從 <code>2</code> 變成 <code>1</code></p>
+<p>最後變成 <code>0</code> 時停止</p>
+<hr><h3 id="遞迴執行流程">遞迴執行流程</h3>
+<div>
+        <pre><code class="python hljs raw">def f(n):
+    if n == 0:
+        return
+
+    print(n)
+
+    f(n - 1)
+
+f(3)
+</code></pre>
+      </div>
+<p>執行流程</p>
+<div>
+        <pre><code class="text hljs raw">f(3)
+印出 3
+呼叫 f(2)
+
+f(2)
+印出 2
+呼叫 f(1)
+
+f(1)
+印出 1
+呼叫 f(0)
+
+f(0)
+遇到終止條件
+return
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">3
+2
+1
+</code></pre>
+      </div>
+<hr><h3 id="遞迴和-Stack-的關係">遞迴和 Stack 的關係</h3>
+<p>每次函式呼叫自己時，電腦會把目前的狀態先存起來</p>
+<p>等下一層函式結束後，再回到上一層繼續執行</p>
+<p>所以遞迴背後和 Stack 有關</p>
+<div>
+        <pre><code class="python hljs raw">def f(n):
+    if n == 0:
+        return
+
+    print("進入", n)
+
+    f(n - 1)
+
+    print("離開", n)
+
+f(3)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">進入 3
+進入 2
+進入 1
+離開 1
+離開 2
+離開 3
+</code></pre>
+      </div>
+<p>可以想成呼叫順序像 Stack 一樣</p>
+<div>
+        <pre><code class="text hljs raw">進入 3
+進入 2
+進入 1
+先離開 1
+再離開 2
+最後離開 3
+</code></pre>
+      </div>
+<hr><h3 id="階乘">階乘</h3>
+<p>階乘的數學定義</p>
+<div>
+        <pre><code class="text hljs raw">5! = 5 × 4 × 3 × 2 × 1
+</code></pre>
+      </div>
+<p>也可以寫成</p>
+<div>
+        <pre><code class="text hljs raw">5! = 5 × 4!
+4! = 4 × 3!
+3! = 3 × 2!
+2! = 2 × 1!
+1! = 1
+</code></pre>
+      </div>
+<p>這很適合用遞迴寫</p>
+<div>
+        <pre><code class="python hljs raw">def factorial(n):
+    if n == 1:
+        return 1
+
+    return n * factorial(n - 1)
+
+print(factorial(5))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">120
+</code></pre>
+      </div>
+<hr><h3 id="階乘執行流程">階乘執行流程</h3>
+<div>
+        <pre><code class="text hljs raw">factorial(5)
+= 5 × factorial(4)
+= 5 × 4 × factorial(3)
+= 5 × 4 × 3 × factorial(2)
+= 5 × 4 × 3 × 2 × factorial(1)
+= 5 × 4 × 3 × 2 × 1
+= 120
+</code></pre>
+      </div>
+<hr><h3 id="費氏數列">費氏數列</h3>
+<p>費氏數列定義</p>
+<div>
+        <pre><code class="text hljs raw">fib(0) = 0
+fib(1) = 1
+fib(n) = fib(n - 1) + fib(n - 2)
+</code></pre>
+      </div>
+<p>程式</p>
+<div>
+        <pre><code class="python hljs raw">def fib(n):
+    if n == 0:
+        return 0
+
+    if n == 1:
+        return 1
+
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(6))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">8
+</code></pre>
+      </div>
+<hr><h3 id="費氏數列執行概念">費氏數列執行概念</h3>
+<div>
+        <pre><code class="text hljs raw">fib(6)
+= fib(5) + fib(4)
+</code></pre>
+      </div>
+<p>接著</p>
+<div>
+        <pre><code class="text hljs raw">fib(5)
+= fib(4) + fib(3)
+</code></pre>
+      </div>
+<p>每一層都會繼續拆成更小的問題</p>
+<p>直到遇到</p>
+<div>
+        <pre><code class="text hljs raw">fib(0)
+fib(1)
+</code></pre>
+      </div>
+<p>才停止</p>
+<hr><h3 id="遞迴處理-List">遞迴處理 List</h3>
+<p>可以用遞迴走訪 List</p>
+<div>
+        <pre><code class="python hljs raw">def print_list(arr, index):
+    if index == len(arr):
+        return
+
+    print(arr[index])
+
+    print_list(arr, index + 1)
+
+
+nums = [10, 20, 30]
+
+print_list(nums, 0)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">10
+20
+30
+</code></pre>
+      </div>
+<hr><h3 id="遞迴計算總和">遞迴計算總和</h3>
+<div>
+        <pre><code class="python hljs raw">def total(arr, index):
+    if index == len(arr):
+        return 0
+
+    return arr[index] + total(arr, index + 1)
+
+
+nums = [1, 2, 3, 4, 5]
+
+print(total(nums, 0))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">15
+</code></pre>
+      </div>
+<hr><h3 id="遞迴處理字串">遞迴處理字串</h3>
+<p>判斷字串是不是回文</p>
+<div>
+        <pre><code class="python hljs raw">def is_palindrome(s, left, right):
+    if left &gt;= right:
+        return True
+
+    if s[left] != s[right]:
+        return False
+
+    return is_palindrome(s, left + 1, right - 1)
+
+
+s = "level"
+
+print(is_palindrome(s, 0, len(s) - 1))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">True
+</code></pre>
+      </div>
+<hr><h3 id="Python-遞迴深度限制">Python 遞迴深度限制</h3>
+<p>Python 有遞迴深度限制</p>
+<p>如果遞迴太深，可能會出現</p>
+<div>
+        <pre><code class="text hljs raw">RecursionError
+</code></pre>
+      </div>
+<p>可以用下面方式提高限制</p>
+<div>
+        <pre><code class="python hljs raw">import sys
+
+sys.setrecursionlimit(1000000)
+</code></pre>
+      </div>
+<p>不過提高限制不代表可以無限遞迴</p>
+<p>如果遞迴太深，還是可能造成程式問題</p>
+<hr><h2 id="10回溯法-Backtracking">10.回溯法 Backtracking</h2>
+<blockquote>
+<h3 id="對應題目115">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a229" target="_blank" rel="noopener ugc nofollow">a229 括號匹配問題</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g277" target="_blank" rel="noopener ugc nofollow">g277 3. 幸運數字</a></li>
+</ul>
+
+</blockquote><h3 id="什麼是回溯">什麼是回溯</h3>
+<p>回溯是一種「先做選擇，再繼續往下試，如果不行就退回來」的方法</p>
+<p>回溯通常會搭配遞迴</p>
+<p>核心概念是</p>
+<div>
+        <pre><code class="text hljs raw">選擇
+遞迴
+撤銷選擇
+</code></pre>
+      </div>
+<p>英文常寫成</p>
+<div>
+        <pre><code class="text hljs raw">choose
+explore
+unchoose
+</code></pre>
+      </div>
+<hr><h3 id="回溯基本架構">回溯基本架構</h3>
+<div>
+        <pre><code class="python hljs raw">def backtrack():
+    if 終止條件:
+        記錄答案
+        return
+
+    for 選擇 in 所有可能:
+        做選擇
+
+        backtrack()
+
+        撤銷選擇
+</code></pre>
+      </div>
+<hr><h3 id="為什麼要撤銷選擇">為什麼要撤銷選擇</h3>
+<p>因為回溯要嘗試很多種可能</p>
+<p>如果不撤銷前一次的選擇，下一次嘗試就會被影響</p>
+<p>例如排列 <code>[1, 2, 3]</code></p>
+<p>先選 <code>1</code></p>
+<div>
+        <pre><code class="text hljs raw">path = [1]
+</code></pre>
+      </div>
+<p>再選 <code>2</code></p>
+<div>
+        <pre><code class="text hljs raw">path = [1, 2]
+</code></pre>
+      </div>
+<p>再選 <code>3</code></p>
+<div>
+        <pre><code class="text hljs raw">path = [1, 2, 3]
+</code></pre>
+      </div>
+<p>這是一個答案</p>
+<p>接著要退回去，改試別的順序</p>
+<p>所以要把 <code>3</code> 拿掉</p>
+<div>
+        <pre><code class="text hljs raw">path = [1, 2]
+</code></pre>
+      </div>
+<p>再把 <code>2</code> 拿掉</p>
+<div>
+        <pre><code class="text hljs raw">path = [1]
+</code></pre>
+      </div>
+<p>才能改試</p>
+<div>
+        <pre><code class="text hljs raw">path = [1, 3]
+</code></pre>
+      </div>
+<hr><h3 id="產生所有排列">產生所有排列</h3>
+<p>排列是把所有元素排出所有順序</p>
+<p>例如 <code>[1, 2, 3]</code> 的排列有</p>
+<div>
+        <pre><code class="text hljs raw">1 2 3
+1 3 2
+2 1 3
+2 3 1
+3 1 2
+3 2 1
+</code></pre>
+      </div>
+<p>程式</p>
+<div>
+        <pre><code class="python hljs raw">nums = [1, 2, 3]
+
+used = [False] * len(nums)
+
+path = []
+
+def backtrack():
+    if len(path) == len(nums):
+        print(path)
+        return
+
+    for i in range(len(nums)):
+        if used[i]:
+            continue
+
+        used[i] = True
+        path.append(nums[i])
+
+        backtrack()
+
+        path.pop()
+        used[i] = False
+
+
+backtrack()
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2, 3]
+[1, 3, 2]
+[2, 1, 3]
+[2, 3, 1]
+[3, 1, 2]
+[3, 2, 1]
+</code></pre>
+      </div>
+<hr><h3 id="排列的回溯流程">排列的回溯流程</h3>
+<p>以 <code>[1, 2, 3]</code> 為例</p>
+<div>
+        <pre><code class="text hljs raw">選 1
+    選 2
+        選 3
+        得到 [1, 2, 3]
+        退回
+    退回
+    選 3
+        選 2
+        得到 [1, 3, 2]
+        退回
+    退回
+
+選 2
+    選 1
+        選 3
+        得到 [2, 1, 3]
+        退回
+    退回
+    選 3
+        選 1
+        得到 [2, 3, 1]
+        退回
+    退回
+
+選 3
+    選 1
+        選 2
+        得到 [3, 1, 2]
+        退回
+    退回
+    選 2
+        選 1
+        得到 [3, 2, 1]
+        退回
+    退回
+</code></pre>
+      </div>
+<hr><h3 id="產生所有子集合">產生所有子集合</h3>
+<p>子集合是從一組資料中選一些元素出來</p>
+<p>例如 <code>[1, 2, 3]</code> 的子集合有</p>
+<div>
+        <pre><code class="text hljs raw">[]
+[1]
+[2]
+[3]
+[1, 2]
+[1, 3]
+[2, 3]
+[1, 2, 3]
+</code></pre>
+      </div>
+<p>程式</p>
+<div>
+        <pre><code class="python hljs raw">nums = [1, 2, 3]
+
+path = []
+
+def backtrack(index):
+    if index == len(nums):
+        print(path)
+        return
+
+    # 不選 nums[index]
+    backtrack(index + 1)
+
+    # 選 nums[index]
+    path.append(nums[index])
+    backtrack(index + 1)
+    path.pop()
+
+
+backtrack(0)
+</code></pre>
+      </div>
+<hr><h3 id="子集合的概念">子集合的概念</h3>
+<p>對每一個元素都有兩種選擇</p>
+<div>
+        <pre><code class="text hljs raw">選
+不選
+</code></pre>
+      </div>
+<p>如果有 <code>n</code> 個元素</p>
+<p>子集合數量是</p>
+<div>
+        <pre><code class="text hljs raw">2^n
+</code></pre>
+      </div>
+<hr><h3 id="產生固定長度的組合">產生固定長度的組合</h3>
+<p>從 <code>[1, 2, 3, 4]</code> 裡面選 2 個數字</p>
+<div>
+        <pre><code class="python hljs raw">nums = [1, 2, 3, 4]
+
+path = []
+
+def backtrack(start):
+    if len(path) == 2:
+        print(path)
+        return
+
+    for i in range(start, len(nums)):
+        path.append(nums[i])
+
+        backtrack(i + 1)
+
+        path.pop()
+
+
+backtrack(0)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2]
+[1, 3]
+[1, 4]
+[2, 3]
+[2, 4]
+[3, 4]
+</code></pre>
+      </div>
+<hr><h3 id="組合和排列的差別">組合和排列的差別</h3>
+<p>排列重視順序</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2]
+[2, 1]
+</code></pre>
+      </div>
+<p>這兩個在排列中是不一樣的</p>
+<p>組合不重視順序</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2]
+[2, 1]
+</code></pre>
+      </div>
+<p>這兩個在組合中算同一種</p>
+<hr><h3 id="八皇后問題">八皇后問題</h3>
+<p>八皇后是經典回溯題目</p>
+<p>題目是把 8 個皇后放在 8 × 8 棋盤上</p>
+<p>要求任兩個皇后不能互相攻擊</p>
+<p>皇后可以攻擊</p>
+<div>
+        <pre><code class="text hljs raw">同一列
+同一行
+同一斜線
+</code></pre>
+      </div>
+<hr><h3 id="N-皇后概念">N 皇后概念</h3>
+<p>可以先從 N 皇后理解</p>
+<p>每一列放一個皇后</p>
+<p>每次決定目前這一列的皇后要放在哪一行</p>
+<p>如果不合法，就跳過</p>
+<p>如果合法，就繼續放下一列</p>
+<hr><h3 id="N-皇后程式架構">N 皇后程式架構</h3>
+<div>
+        <pre><code class="python hljs raw">n = 4
+
+col_used = [False] * n
+
+diag1_used = [False] * (2 * n)
+
+diag2_used = [False] * (2 * n)
+
+count = 0
+
+def backtrack(row):
+    global count
+
+    if row == n:
+        count += 1
+        return
+
+    for col in range(n):
+        d1 = row + col
+        d2 = row - col + n
+
+        if col_used[col]:
+            continue
+
+        if diag1_used[d1]:
+            continue
+
+        if diag2_used[d2]:
+            continue
+
+        col_used[col] = True
+        diag1_used[d1] = True
+        diag2_used[d2] = True
+
+        backtrack(row + 1)
+
+        col_used[col] = False
+        diag1_used[d1] = False
+        diag2_used[d2] = False
+
+
+backtrack(0)
+
+print(count)
+</code></pre>
+      </div>
+<hr><h3 id="斜線判斷">斜線判斷</h3>
+<p>在棋盤上，左上到右下的斜線可以用</p>
+<div>
+        <pre><code class="text hljs raw">row - col
+</code></pre>
+      </div>
+<p>右上到左下的斜線可以用</p>
+<div>
+        <pre><code class="text hljs raw">row + col
+</code></pre>
+      </div>
+<p>因為 <code>row - col</code> 可能是負數</p>
+<p>所以程式裡常寫成</p>
+<div>
+        <pre><code class="python hljs raw">d2 = row - col + n
+</code></pre>
+      </div>
+<p>避免索引變成負數</p>
+<hr><h3 id="回溯和暴力搜尋的關係">回溯和暴力搜尋的關係</h3>
+<p>回溯可以看成比較有系統的暴力搜尋</p>
+<p>暴力搜尋是把所有可能都試過</p>
+<p>回溯會在發現目前路線不可能成功時，提早退回去</p>
+<p>這樣可以少試很多不必要的情況</p>
+<hr><h3 id="回溯適合的題型">回溯適合的題型</h3>
+<ul>
+<li>排列問題</li>
+<li>組合問題</li>
+<li>子集合問題</li>
+<li>迷宮路徑</li>
+<li>N 皇后</li>
+<li>數獨</li>
+<li>括號生成</li>
+<li>需要列出所有可能的題目</li>
+<li>需要嘗試每一種選擇的題目</li>
+</ul>
+<hr><h3 id="遞迴與回溯小練習-1">遞迴與回溯小練習 1</h3>
+<p>輸入一個數字 <code>n</code></p>
+<p>印出 <code>n</code> 到 <code>1</code></p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">5
+4
+3
+2
+1
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">def print_down(n):
+    if n == 0:
+        return
+
+    print(n)
+
+    print_down(n - 1)
+
+
+n = int(input())
+
+print_down(n)
+</code></pre>
+      </div>
+<hr><h3 id="遞迴與回溯小練習-2">遞迴與回溯小練習 2</h3>
+<p>輸入一個數字 <code>n</code></p>
+<p>計算 <code>1 + 2 + 3 + ... + n</code></p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">15
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">def total(n):
+    if n == 1:
+        return 1
+
+    return n + total(n - 1)
+
+
+n = int(input())
+
+print(total(n))
+</code></pre>
+      </div>
+<hr><h3 id="遞迴與回溯小練習-3">遞迴與回溯小練習 3</h3>
+<p>輸入 <code>n</code></p>
+<p>產生 <code>1</code> 到 <code>n</code> 的所有排列</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2, 3]
+[1, 3, 2]
+[2, 1, 3]
+[2, 3, 1]
+[3, 1, 2]
+[3, 2, 1]
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+nums = []
+
+for i in range(1, n + 1):
+    nums.append(i)
+
+used = [False] * n
+
+path = []
+
+def backtrack():
+    if len(path) == n:
+        print(path)
+        return
+
+    for i in range(n):
+        if used[i]:
+            continue
+
+        used[i] = True
+        path.append(nums[i])
+
+        backtrack()
+
+        path.pop()
+        used[i] = False
+
+
+backtrack()
+</code></pre>
+      </div>
+<h2 id="11貪心演算法-Greedy">11.貪心演算法 Greedy</h2>
+<blockquote>
+<h3 id="對應題目135">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b966" target="_blank" rel="noopener ugc nofollow">b966 3. 線段覆蓋長度</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b964" target="_blank" rel="noopener ugc nofollow">b964 1. 成績指標</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d097" target="_blank" rel="noopener ugc nofollow">d097 10037 - Bridge</a></li>
+</ul>
+
+</blockquote><p>貪心演算法是一種每一步都選擇「目前看起來最好的選擇」的方法</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">Greedy
+</code></pre>
+      </div>
+<p>Greedy 的想法是</p>
+<div>
+        <pre><code class="text hljs raw">每一步都拿目前最好的
+希望最後得到整體最好的答案
+</code></pre>
+      </div>
+<hr><h3 id="貪心演算法的生活例子">貪心演算法的生活例子</h3>
+<p>假設要找零錢 <code>87</code> 元</p>
+<p>硬幣有</p>
+<div>
+        <pre><code class="text hljs raw">50 10 5 1
+</code></pre>
+      </div>
+<p>每次都選目前能用的最大硬幣</p>
+<div>
+        <pre><code class="text hljs raw">87 可以拿 50
+剩下 37
+
+37 可以拿 10
+剩下 27
+
+27 可以拿 10
+剩下 17
+
+17 可以拿 10
+剩下 7
+
+7 可以拿 5
+剩下 2
+
+2 可以拿 1
+剩下 1
+
+1 可以拿 1
+剩下 0
+</code></pre>
+      </div>
+<p>最後用了</p>
+<div>
+        <pre><code class="text hljs raw">50 + 10 + 10 + 10 + 5 + 1 + 1
+</code></pre>
+      </div>
+<p>總共 <code>7</code> 枚硬幣</p>
+<hr><h3 id="Greedy-的基本想法">Greedy 的基本想法</h3>
+<p>Greedy 通常會做這幾件事</p>
+<div>
+        <pre><code class="text hljs raw">1. 先決定排序規則
+2. 每次選目前最好的
+3. 選了就不回頭
+4. 最後得到答案
+</code></pre>
+      </div>
+<hr><h3 id="Greedy-和暴力搜尋的差別">Greedy 和暴力搜尋的差別</h3>
+<p>暴力搜尋會把所有可能都試過</p>
+<p>Greedy 不會試所有可能</p>
+<p>Greedy 只會照著某個規則一直選下去</p>
+<div>
+        <pre><code class="text hljs raw">暴力搜尋：全部可能都試
+Greedy：每一步只選目前最好的
+</code></pre>
+      </div>
+<p>所以 Greedy 通常比較快</p>
+<p>但不是每一題都可以用 Greedy</p>
+<hr><h3 id="Greedy-適合的情況">Greedy 適合的情況</h3>
+<p>Greedy 常出現在這些題型</p>
+<ul>
+<li>區間問題</li>
+<li>排序後處理</li>
+<li>找最大或最小</li>
+<li>每一步選擇不會影響未來最佳解</li>
+<li>可以證明目前最佳選擇一定不會讓答案變差</li>
+<li>題目具有單調性或局部最佳能推出全域最佳</li>
+</ul>
+<hr><h3 id="Greedy-基本架構">Greedy 基本架構</h3>
+<div>
+        <pre><code class="python hljs raw">資料排序
+
+答案 = 初始值
+
+for 資料 in 排序後的資料:
+    if 這筆資料可以選:
+        選這筆資料
+        更新答案
+
+print(答案)
+</code></pre>
+      </div>
+<hr><h3 id="找零錢範例">找零錢範例</h3>
+<div>
+        <pre><code class="python hljs raw">coins = [50, 10, 5, 1]
+
+money = 87
+
+count = 0
+
+for coin in coins:
+    count += money // coin
+    money %= coin
+
+print(count)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<hr><h3 id="找零錢執行流程">找零錢執行流程</h3>
+<div>
+        <pre><code class="text hljs raw">money = 87
+coin = 50
+可以拿 1 枚
+剩下 37
+
+coin = 10
+可以拿 3 枚
+剩下 7
+
+coin = 5
+可以拿 1 枚
+剩下 2
+
+coin = 1
+可以拿 2 枚
+剩下 0
+</code></pre>
+      </div>
+<p>總共</p>
+<div>
+        <pre><code class="text hljs raw">1 + 3 + 1 + 2 = 7
+</code></pre>
+      </div>
+<hr><h3 id="Greedy-不一定永遠正確">Greedy 不一定永遠正確</h3>
+<p>如果硬幣是</p>
+<div>
+        <pre><code class="text hljs raw">1 3 4
+</code></pre>
+      </div>
+<p>要湊出</p>
+<div>
+        <pre><code class="text hljs raw">6
+</code></pre>
+      </div>
+<p>如果用 Greedy，每次選最大硬幣</p>
+<div>
+        <pre><code class="text hljs raw">先選 4
+剩下 2
+再選 1
+再選 1
+</code></pre>
+      </div>
+<p>總共 3 枚</p>
+<div>
+        <pre><code class="text hljs raw">4 + 1 + 1
+</code></pre>
+      </div>
+<p>但最佳答案其實是</p>
+<div>
+        <pre><code class="text hljs raw">3 + 3
+</code></pre>
+      </div>
+<p>只要 2 枚</p>
+<p>所以 Greedy 要先確認這題能不能用</p>
+<hr><h3 id="區間選擇問題">區間選擇問題</h3>
+<p>假設有很多活動</p>
+<p>每個活動都有開始時間和結束時間</p>
+<p>要選最多不重疊的活動</p>
+<div>
+        <pre><code class="text hljs raw">活動 A：1 到 3
+活動 B：2 到 5
+活動 C：4 到 7
+活動 D：6 到 9
+</code></pre>
+      </div>
+<p>Greedy 的策略是</p>
+<div>
+        <pre><code class="text hljs raw">每次選結束時間最早的活動
+</code></pre>
+      </div>
+<p>因為越早結束，後面留下的時間越多</p>
+<hr><h3 id="活動選擇範例">活動選擇範例</h3>
+<div>
+        <pre><code class="python hljs raw">activities = [
+    [1, 3],
+    [2, 5],
+    [4, 7],
+    [6, 9]
+]
+
+activities.sort(key=lambda x: x[1])
+
+last_end = -1
+
+count = 0
+
+for start, end in activities:
+    if start &gt;= last_end:
+        count += 1
+        last_end = end
+
+print(count)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">2
+</code></pre>
+      </div>
+<p>可以選</p>
+<div>
+        <pre><code class="text hljs raw">1 到 3
+4 到 7
+</code></pre>
+      </div>
+<hr><h3 id="為什麼要按照結束時間排序">為什麼要按照結束時間排序</h3>
+<p>如果每次選結束最早的活動</p>
+<p>後面剩下的空間最大</p>
+<p>這樣比較容易選到更多活動</p>
+<p>排序規則</p>
+<div>
+        <pre><code class="python hljs raw">activities.sort(key=lambda x: x[1])
+</code></pre>
+      </div>
+<p>意思是依照每個活動的結束時間排序</p>
+<hr><h3 id="區間覆蓋長度">區間覆蓋長度</h3>
+<p>線段覆蓋長度是 Greedy 常見題型</p>
+<p>給很多線段</p>
+<p>要求被覆蓋的總長度</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">[1, 5]
+[2, 6]
+[8, 10]
+</code></pre>
+      </div>
+<p>前兩段有重疊</p>
+<p>實際覆蓋範圍是</p>
+<div>
+        <pre><code class="text hljs raw">[1, 6]
+[8, 10]
+</code></pre>
+      </div>
+<p>總長度是</p>
+<div>
+        <pre><code class="text hljs raw">5 + 2 = 7
+</code></pre>
+      </div>
+<hr><h3 id="線段覆蓋基本想法">線段覆蓋基本想法</h3>
+<p>先按照線段起點排序</p>
+<p>再從左到右合併重疊線段</p>
+<div>
+        <pre><code class="text hljs raw">如果下一段的起點 &lt;= 目前結束點
+代表有重疊，可以合併
+
+如果下一段的起點 &gt; 目前結束點
+代表沒有重疊，要結算前一段
+</code></pre>
+      </div>
+<hr><h3 id="線段覆蓋程式">線段覆蓋程式</h3>
+<div>
+        <pre><code class="python hljs raw">segments = [
+    [1, 5],
+    [2, 6],
+    [8, 10]
+]
+
+segments.sort()
+
+total = 0
+
+current_left = segments[0][0]
+current_right = segments[0][1]
+
+for i in range(1, len(segments)):
+    left = segments[i][0]
+    right = segments[i][1]
+
+    if left &lt;= current_right:
+        current_right = max(current_right, right)
+
+    else:
+        total += current_right - current_left
+
+        current_left = left
+        current_right = right
+
+total += current_right - current_left
+
+print(total)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<hr><h3 id="線段覆蓋執行流程">線段覆蓋執行流程</h3>
+<p>線段</p>
+<div>
+        <pre><code class="text hljs raw">[1, 5]
+[2, 6]
+[8, 10]
+</code></pre>
+      </div>
+<p>先看第一段</p>
+<div>
+        <pre><code class="text hljs raw">目前覆蓋 [1, 5]
+</code></pre>
+      </div>
+<p>第二段是</p>
+<div>
+        <pre><code class="text hljs raw">[2, 6]
+</code></pre>
+      </div>
+<p>因為 <code>2 &lt;= 5</code></p>
+<p>代表有重疊</p>
+<p>合併成</p>
+<div>
+        <pre><code class="text hljs raw">[1, 6]
+</code></pre>
+      </div>
+<p>第三段是</p>
+<div>
+        <pre><code class="text hljs raw">[8, 10]
+</code></pre>
+      </div>
+<p>因為 <code>8 &gt; 6</code></p>
+<p>代表不重疊</p>
+<p>先結算</p>
+<div>
+        <pre><code class="text hljs raw">[1, 6] 長度是 5
+</code></pre>
+      </div>
+<p>再開始新的區間</p>
+<div>
+        <pre><code class="text hljs raw">[8, 10] 長度是 2
+</code></pre>
+      </div>
+<p>總長度</p>
+<div>
+        <pre><code class="text hljs raw">5 + 2 = 7
+</code></pre>
+      </div>
+<hr><h3 id="成績指標">成績指標</h3>
+<p>成績指標這類題目通常會先排序</p>
+<p>排序後再找出關鍵分數</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">低於 60 的最高分
+大於等於 60 的最低分
+</code></pre>
+      </div>
+<p>這種題目雖然主要是排序，但也有「依照規則掃描資料」的感覺</p>
+<hr><h3 id="成績指標範例">成績指標範例</h3>
+<div>
+        <pre><code class="python hljs raw">scores = [0, 59, 60, 100]
+
+scores.sort()
+
+best_fail = -1
+
+worst_pass = 101
+
+for score in scores:
+    if score &lt; 60:
+        best_fail = max(best_fail, score)
+
+    else:
+        worst_pass = min(worst_pass, score)
+
+print(scores)
+
+if best_fail == -1:
+    print("best case")
+else:
+    print(best_fail)
+
+if worst_pass == 101:
+    print("worst case")
+else:
+    print(worst_pass)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[0, 59, 60, 100]
+59
+60
+</code></pre>
+      </div>
+<hr><h3 id="排序後從左到右掃描">排序後從左到右掃描</h3>
+<p>很多 Greedy 題目的共同特徵是</p>
+<div>
+        <pre><code class="text hljs raw">先排序
+再從左到右掃描
+</code></pre>
+      </div>
+<p>常見排序規則</p>
+<div>
+        <pre><code class="text hljs raw">依照起點排序
+依照終點排序
+依照大小排序
+依照花費排序
+依照利益排序
+</code></pre>
+      </div>
+<p>排序完後，Greedy 才知道要先處理誰</p>
+<hr><h3 id="最小花費問題">最小花費問題</h3>
+<p>有些題目會要求用最少花費完成事情</p>
+<p>這時候常見策略是</p>
+<div>
+        <pre><code class="text hljs raw">每次選花費最小的
+</code></pre>
+      </div>
+<p>範例</p>
+<div>
+        <pre><code class="python hljs raw">costs = [5, 2, 8, 1]
+
+costs.sort()
+
+total = 0
+
+for cost in costs:
+    total += cost
+
+print(total)
+</code></pre>
+      </div>
+<p>排序後</p>
+<div>
+        <pre><code class="text hljs raw">1 2 5 8
+</code></pre>
+      </div>
+<hr><h3 id="最大利益問題">最大利益問題</h3>
+<p>有些題目會要求取得最大利益</p>
+<p>這時候常見策略是</p>
+<div>
+        <pre><code class="text hljs raw">每次選利益最大的
+</code></pre>
+      </div>
+<p>範例</p>
+<div>
+        <pre><code class="python hljs raw">profits = [5, 2, 8, 1]
+
+profits.sort(reverse=True)
+
+print(profits)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">[8, 5, 2, 1]
+</code></pre>
+      </div>
+<hr><h3 id="過橋問題概念">過橋問題概念</h3>
+<p>過橋問題是 Greedy 經典題</p>
+<p>有幾個人要過橋</p>
+<p>每個人過橋時間不同</p>
+<p>橋一次最多只能過兩個人</p>
+<p>過橋需要手電筒</p>
+<p>手電筒必須被帶回來</p>
+<p>目標是讓所有人過橋的總時間最短</p>
+<hr><h3 id="過橋問題策略">過橋問題策略</h3>
+<p>假設所有人時間已排序</p>
+<div>
+        <pre><code class="text hljs raw">a &lt;= b &lt;= c &lt;= d
+</code></pre>
+      </div>
+<p>有兩種常見策略</p>
+<p>策略一</p>
+<div>
+        <pre><code class="text hljs raw">最快 a 和次快 b 先過去
+最快 a 回來
+最慢 d 和次慢 c 過去
+次快 b 回來
+</code></pre>
+      </div>
+<p>花費</p>
+<div>
+        <pre><code class="text hljs raw">b + a + d + b
+</code></pre>
+      </div>
+<p>策略二</p>
+<div>
+        <pre><code class="text hljs raw">最快 a 和最慢 d 過去
+最快 a 回來
+最快 a 和次慢 c 過去
+最快 a 回來
+</code></pre>
+      </div>
+<p>花費</p>
+<div>
+        <pre><code class="text hljs raw">d + a + c + a
+</code></pre>
+      </div>
+<p>每一輪比較兩種策略，選比較小的</p>
+<hr><h3 id="過橋問題簡化程式">過橋問題簡化程式</h3>
+<div>
+        <pre><code class="python hljs raw">times = [1, 2, 5, 10]
+
+times.sort()
+
+answer = 0
+
+while len(times) &gt; 3:
+    a = times[0]
+    b = times[1]
+    c = times[-2]
+    d = times[-1]
+
+    method1 = b + a + d + b
+    method2 = d + a + c + a
+
+    answer += min(method1, method2)
+
+    times.pop()
+    times.pop()
+
+if len(times) == 3:
+    answer += times[0] + times[1] + times[2]
+
+elif len(times) == 2:
+    answer += times[1]
+
+elif len(times) == 1:
+    answer += times[0]
+
+print(answer)
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">17
+</code></pre>
+      </div>
+<hr><h3 id="Greedy-判斷方式">Greedy 判斷方式</h3>
+<p>遇到題目時，可以先想</p>
+<div>
+        <pre><code class="text hljs raw">能不能排序
+每一步選最大的會不會影響後面
+每一步選最小的會不會影響後面
+目前最好的選擇是否一定不會讓答案變差
+選了之後可不可以不反悔
+</code></pre>
+      </div>
+<p>如果答案是肯定的，這題可能可以用 Greedy</p>
+<hr><h3 id="Greedy-小練習-1">Greedy 小練習 1</h3>
+<p>輸入一個金額</p>
+<p>使用硬幣 <code>50 10 5 1</code></p>
+<p>輸出最少需要幾枚硬幣</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">87
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">money = int(input())
+
+coins = [50, 10, 5, 1]
+
+count = 0
+
+for coin in coins:
+    count += money // coin
+    money %= coin
+
+print(count)
+</code></pre>
+      </div>
+<hr><h3 id="Greedy-小練習-2">Greedy 小練習 2</h3>
+<p>給一堆活動的開始時間和結束時間</p>
+<p>輸出最多可以選幾個不重疊活動</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">4
+1 3
+2 5
+4 7
+6 9
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">2
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+activities = []
+
+for i in range(n):
+    start, end = map(int, input().split())
+    activities.append([start, end])
+
+activities.sort(key=lambda x: x[1])
+
+last_end = -1
+
+count = 0
+
+for start, end in activities:
+    if start &gt;= last_end:
+        count += 1
+        last_end = end
+
+print(count)
+</code></pre>
+      </div>
+<hr><h3 id="Greedy-小練習-3">Greedy 小練習 3</h3>
+<p>給一堆線段</p>
+<p>輸出總覆蓋長度</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">3
+1 5
+2 6
+8 10
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+segments = []
+
+for i in range(n):
+    left, right = map(int, input().split())
+    segments.append([left, right])
+
+segments.sort()
+
+total = 0
+
+current_left = segments[0][0]
+current_right = segments[0][1]
+
+for i in range(1, n):
+    left = segments[i][0]
+    right = segments[i][1]
+
+    if left &lt;= current_right:
+        current_right = max(current_right, right)
+
+    else:
+        total += current_right - current_left
+
+        current_left = left
+        current_right = right
+
+total += current_right - current_left
+
+print(total)
+</code></pre>
+      </div>
+<h2 id="12掃描線演算法-Sweep-Line">12.掃描線演算法 Sweep Line</h2>
+<blockquote>
+<h3 id="對應題目164">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b342" target="_blank" rel="noopener ugc nofollow">b342 等高線</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=k648" target="_blank" rel="noopener ugc nofollow">k648 教室配置 (Classroom)</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=e841" target="_blank" rel="noopener ugc nofollow">e841 P8. 幽靈寶藏(Treasure)</a></li>
+</ul>
+
+</blockquote><p>掃描線是一種依照某個方向處理事件的思考方式。</p>
+<p>常見做法是：</p>
+<ol>
+<li>將區間起點、終點或其他狀態變化轉成事件</li>
+<li>對事件位置排序</li>
+<li>由左到右掃描</li>
+<li>維護目前有效的資料或狀態</li>
+</ol>
+<p>掃描線常搭配排序、Heap、差分陣列或平衡樹。</p>
+<hr><h3 id="區間同時在線數量">區間同時在線數量</h3>
+<p>給定多個半開區間 <code>[start, end)</code>，求最多有幾個區間同時存在。</p>
+<div>
+        <pre><code class="python hljs raw">def max_overlap(intervals):
+    events = []
+
+    for start, end in intervals:
+        events.append((start, 1))
+        events.append((end, -1))
+
+    # 同一位置先處理結束事件，符合 [start, end)
+    events.sort(key=lambda event: (event[0], event[1]))
+
+    current = 0
+    answer = 0
+
+    for position, change in events:
+        current += change
+        answer = max(answer, current)
+
+    return answer
+
+
+intervals = [(1, 4), (2, 5), (3, 6), (5, 7)]
+print(max_overlap(intervals))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">3
+</code></pre>
+      </div>
+<p>排序需要 <code>O(n log n)</code>，掃描事件需要 <code>O(n)</code>。</p>
+<hr><h3 id="區間聯集長度">區間聯集長度</h3>
+<div>
+        <pre><code class="python hljs raw">def union_length(intervals):
+    if not intervals:
+        return 0
+
+    intervals.sort()
+    current_left, current_right = intervals[0]
+    answer = 0
+
+    for left, right in intervals[1:]:
+        if left &gt; current_right:
+            answer += current_right - current_left
+            current_left, current_right = left, right
+        else:
+            current_right = max(current_right, right)
+
+    answer += current_right - current_left
+    return answer
+
+
+print(union_length([(1, 4), (2, 6), (8, 10)]))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<hr><h3 id="掃描線與差分陣列">掃描線與差分陣列</h3>
+<p>如果座標範圍不大，可以在起點 <code>+1</code>、終點 <code>-1</code>，最後做前綴和。</p>
+<div>
+        <pre><code class="python hljs raw">limit = 10
+difference = [0] * (limit + 2)
+
+intervals = [(1, 4), (2, 6)]
+
+for left, right in intervals:
+    difference[left] += 1
+    difference[right] -= 1
+
+current = 0
+
+for position in range(limit):
+    current += difference[position]
+    print(position, current)
+</code></pre>
+      </div>
+<p>座標很大時，可以搭配座標壓縮。</p>
+<h2 id="13分治演算法-Divide-and-Conquer">13.分治演算法 Divide and Conquer</h2>
+<blockquote>
+<h3 id="對應題目169">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f315" target="_blank" rel="noopener ugc nofollow">f315 4. 低地距離</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g277" target="_blank" rel="noopener ugc nofollow">g277 3. 幸運數字</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=q655" target="_blank" rel="noopener ugc nofollow">q655 上菜 (Serving)</a></li>
+</ul>
+
+</blockquote><p>分治法把問題分成較小的相同子問題，分別解決後再合併結果。</p>
+<p>基本步驟：</p>
+<ol>
+<li>Divide：拆分問題</li>
+<li>Conquer：遞迴解決子問題</li>
+<li>Combine：合併子問題答案</li>
+</ol>
+<hr><h3 id="合併排序-Merge-Sort">合併排序 Merge Sort</h3>
+<div>
+        <pre><code class="python hljs raw">def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+
+def merge_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+
+    middle = len(arr) // 2
+    left = merge_sort(arr[:middle])
+    right = merge_sort(arr[middle:])
+
+    return merge(left, right)
+
+
+print(merge_sort([5, 2, 9, 1, 3]))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[1, 2, 3, 5, 9]
+</code></pre>
+      </div>
+<p>合併排序的時間複雜度是 <code>O(n log n)</code>，額外空間是 <code>O(n)</code>。</p>
+<hr><h3 id="分治求最大子陣列和">分治求最大子陣列和</h3>
+<p>最大子陣列可能：</p>
+<ul>
+<li>完全位於左半部</li>
+<li>完全位於右半部</li>
+<li>跨越中間位置</li>
+</ul>
+<div>
+        <pre><code class="python hljs raw">def max_crossing_sum(arr, left, middle, right):
+    total = 0
+    best_left = float("-inf")
+
+    for i in range(middle, left - 1, -1):
+        total += arr[i]
+        best_left = max(best_left, total)
+
+    total = 0
+    best_right = float("-inf")
+
+    for i in range(middle + 1, right + 1):
+        total += arr[i]
+        best_right = max(best_right, total)
+
+    return best_left + best_right
+
+
+def max_subarray(arr, left, right):
+    if left == right:
+        return arr[left]
+
+    middle = (left + right) // 2
+
+    return max(
+        max_subarray(arr, left, middle),
+        max_subarray(arr, middle + 1, right),
+        max_crossing_sum(arr, left, middle, right)
+    )
+
+
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+print(max_subarray(arr, 0, len(arr) - 1))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">6
+</code></pre>
+      </div>
+<hr><h3 id="分治與遞迴的差別">分治與遞迴的差別</h3>
+<p>遞迴是一種程式寫法；分治是一種演算法策略。分治通常使用遞迴實作，但使用遞迴不代表一定是分治。</p>
+<h2 id="14動態規劃-Dynamic-Programming">14.動態規劃 Dynamic Programming</h2>
+<blockquote>
+<h3 id="對應題目174">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a044" target="_blank" rel="noopener ugc nofollow">a044 空間切割</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a252" target="_blank" rel="noopener ugc nofollow">a252 Another LCS</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d784" target="_blank" rel="noopener ugc nofollow">d784 一、連續元素的和</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b184" target="_blank" rel="noopener ugc nofollow">b184 5. 裝貨櫃問題</a>－0/1 背包</li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a697" target="_blank" rel="noopener ugc nofollow">a697 [NOIP 2012 普及組] 3.摆花</a></li>
+</ul>
+
+</blockquote><p>動態規劃英文是</p>
+<div>
+        <pre><code class="text hljs raw">Dynamic Programming
+</code></pre>
+      </div>
+<p>簡稱</p>
+<div>
+        <pre><code class="text hljs raw">DP
+</code></pre>
+      </div>
+<p>DP 的核心想法是</p>
+<div>
+        <pre><code class="text hljs raw">把已經算過的結果記錄下來
+避免重複計算
+</code></pre>
+      </div>
+<hr><h3 id="DP-適合處理什麼問題">DP 適合處理什麼問題</h3>
+<p>DP 常用在這些問題</p>
+<ul>
+<li>計算方法數</li>
+<li>找最大值</li>
+<li>找最小值</li>
+<li>找最佳解</li>
+<li>問題可以拆成更小的子問題</li>
+<li>子問題會重複出現</li>
+<li>目前答案可以由前面的答案推導出來</li>
+</ul>
+<hr><h3 id="DP-的基本概念">DP 的基本概念</h3>
+<p>假設要算費氏數列</p>
+<div>
+        <pre><code class="text hljs raw">fib(0) = 0
+fib(1) = 1
+fib(n) = fib(n - 1) + fib(n - 2)
+</code></pre>
+      </div>
+<p>如果用一般遞迴</p>
+<div>
+        <pre><code class="python hljs raw">def fib(n):
+    if n == 0:
+        return 0
+
+    if n == 1:
+        return 1
+
+    return fib(n - 1) + fib(n - 2)
+</code></pre>
+      </div>
+<p>會出現大量重複計算</p>
+<p>例如算 <code>fib(5)</code></p>
+<div>
+        <pre><code class="text hljs raw">fib(5)
+= fib(4) + fib(3)
+
+fib(4)
+= fib(3) + fib(2)
+</code></pre>
+      </div>
+<p>這裡 <code>fib(3)</code> 被重複計算</p>
+<p>DP 就是把算過的 <code>fib(3)</code> 記起來</p>
+<p>下次要用時直接拿答案</p>
+<hr><h3 id="DP-的兩種寫法">DP 的兩種寫法</h3>
+<p>DP 常見有兩種寫法</p>
+<div>
+        <pre><code class="text hljs raw">1. Top-down 自頂向下
+2. Bottom-up 自底向上
+</code></pre>
+      </div>
+<p>Top-down 通常是</p>
+<div>
+        <pre><code class="text hljs raw">遞迴 + 記憶化
+</code></pre>
+      </div>
+<p>Bottom-up 通常是</p>
+<div>
+        <pre><code class="text hljs raw">迴圈 + dp 陣列
+</code></pre>
+      </div>
+<hr><h3 id="Top-down-記憶化搜尋">Top-down 記憶化搜尋</h3>
+<p>Top-down 是從大問題開始往小問題拆</p>
+<p>如果某個答案算過，就直接拿來用</p>
+<div>
+        <pre><code class="python hljs raw">memo = {}
+
+def fib(n):
+    if n in memo:
+        return memo[n]
+
+    if n == 0:
+        return 0
+
+    if n == 1:
+        return 1
+
+    memo[n] = fib(n - 1) + fib(n - 2)
+
+    return memo[n]
+
+
+print(fib(10))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">55
+</code></pre>
+      </div>
+<hr><h3 id="Top-down-使用-List-寫法">Top-down 使用 List 寫法</h3>
+<p>如果 <code>n</code> 是整數，也可以用 List 存答案</p>
+<div>
+        <pre><code class="python hljs raw">n = 10
+
+memo = [-1] * (n + 1)
+
+def fib(x):
+    if memo[x] != -1:
+        return memo[x]
+
+    if x == 0:
+        memo[x] = 0
+        return 0
+
+    if x == 1:
+        memo[x] = 1
+        return 1
+
+    memo[x] = fib(x - 1) + fib(x - 2)
+
+    return memo[x]
+
+
+print(fib(n))
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">55
+</code></pre>
+      </div>
+<hr><h3 id="Bottom-up-表格法">Bottom-up 表格法</h3>
+<p>Bottom-up 是從小問題開始往大問題推</p>
+<p>先知道</p>
+<div>
+        <pre><code class="text hljs raw">fib(0)
+fib(1)
+</code></pre>
+      </div>
+<p>再推到</p>
+<div>
+        <pre><code class="text hljs raw">fib(2)
+fib(3)
+fib(4)
+...
+</code></pre>
+      </div>
+<p>程式</p>
+<div>
+        <pre><code class="python hljs raw">n = 10
+
+dp = [0] * (n + 1)
+
+dp[0] = 0
+dp[1] = 1
+
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+
+print(dp[n])
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">55
+</code></pre>
+      </div>
+<hr><h3 id="dp-陣列代表什麼">dp 陣列代表什麼</h3>
+<p>DP 最重要的是定義 <code>dp[i]</code> 的意思</p>
+<p>以費氏數列來說</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表第 i 個費氏數
+</code></pre>
+      </div>
+<p>所以</p>
+<div>
+        <pre><code class="text hljs raw">dp[0] = 0
+dp[1] = 1
+dp[i] = dp[i - 1] + dp[i - 2]
+</code></pre>
+      </div>
+<p>如果 <code>dp[i]</code> 的意思沒有定義清楚，後面就會很難寫</p>
+<hr><h3 id="DP-四個步驟">DP 四個步驟</h3>
+<p>寫 DP 通常可以照這四步</p>
+<div>
+        <pre><code class="text hljs raw">1. 定義狀態
+2. 找出轉移式
+3. 設定初始值
+4. 決定答案位置
+</code></pre>
+      </div>
+<hr><h3 id="步驟-1：定義狀態">步驟 1：定義狀態</h3>
+<p>狀態就是 <code>dp</code> 陣列每個位置代表什麼</p>
+<p>例如費氏數列</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表第 i 個費氏數
+</code></pre>
+      </div>
+<p>爬樓梯</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表爬到第 i 階的方法數
+</code></pre>
+      </div>
+<p>最大連續和</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表以第 i 個數字結尾的最大連續和
+</code></pre>
+      </div>
+<hr><h3 id="步驟-2：找出轉移式">步驟 2：找出轉移式</h3>
+<p>轉移式是用前面的答案推出現在的答案</p>
+<p>例如費氏數列</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = dp[i - 1] + dp[i - 2]
+</code></pre>
+      </div>
+<p>爬樓梯</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = dp[i - 1] + dp[i - 2]
+</code></pre>
+      </div>
+<p>最大連續和</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = max(arr[i], dp[i - 1] + arr[i])
+</code></pre>
+      </div>
+<hr><h3 id="步驟-3：設定初始值">步驟 3：設定初始值</h3>
+<p>初始值是最小問題的答案</p>
+<p>例如費氏數列</p>
+<div>
+        <pre><code class="python hljs raw">dp[0] = 0
+dp[1] = 1
+</code></pre>
+      </div>
+<p>爬樓梯</p>
+<div>
+        <pre><code class="python hljs raw">dp[0] = 1
+dp[1] = 1
+</code></pre>
+      </div>
+<p>最大連續和</p>
+<div>
+        <pre><code class="python hljs raw">dp[0] = arr[0]
+</code></pre>
+      </div>
+<hr><h3 id="步驟-4：決定答案位置">步驟 4：決定答案位置</h3>
+<p>有些題目的答案在最後一格</p>
+<div>
+        <pre><code class="python hljs raw">print(dp[n])
+</code></pre>
+      </div>
+<p>有些題目的答案要從整個 dp 陣列裡找最大值</p>
+<div>
+        <pre><code class="python hljs raw">print(max(dp))
+</code></pre>
+      </div>
+<p>所以要先看題目問的是什麼</p>
+<hr><h3 id="爬樓梯問題">爬樓梯問題</h3>
+<p>一次可以爬 1 階或 2 階</p>
+<p>問爬到第 <code>n</code> 階有幾種方法</p>
+<hr><h3 id="爬樓梯狀態定義">爬樓梯狀態定義</h3>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表爬到第 i 階的方法數
+</code></pre>
+      </div>
+<p>要到第 <code>i</code> 階</p>
+<p>可以從第 <code>i - 1</code> 階爬 1 階上來</p>
+<p>也可以從第 <code>i - 2</code> 階爬 2 階上來</p>
+<p>所以</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = dp[i - 1] + dp[i - 2]
+</code></pre>
+      </div>
+<hr><h3 id="爬樓梯程式">爬樓梯程式</h3>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+dp = [0] * (n + 1)
+
+dp[0] = 1
+dp[1] = 1
+
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+
+print(dp[n])
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">8
+</code></pre>
+      </div>
+<hr><h3 id="爬樓梯執行流程">爬樓梯執行流程</h3>
+<div>
+        <pre><code class="text hljs raw">dp[0] = 1
+dp[1] = 1
+dp[2] = dp[1] + dp[0] = 2
+dp[3] = dp[2] + dp[1] = 3
+dp[4] = dp[3] + dp[2] = 5
+dp[5] = dp[4] + dp[3] = 8
+</code></pre>
+      </div>
+<hr><h3 id="最大連續和">最大連續和</h3>
+<p>給一串數字</p>
+<p>找出連續一段的最大總和</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">-2 1 -3 4 -1 2 1 -5 4
+</code></pre>
+      </div>
+<p>最大連續和是</p>
+<div>
+        <pre><code class="text hljs raw">4 + -1 + 2 + 1 = 6
+</code></pre>
+      </div>
+<hr><h3 id="最大連續和狀態定義">最大連續和狀態定義</h3>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表以第 i 個數字結尾的最大連續和
+</code></pre>
+      </div>
+<p>對於第 <code>i</code> 個數字，有兩種選擇</p>
+<div>
+        <pre><code class="text hljs raw">1. 自己重新開始
+2. 接在前一段後面
+</code></pre>
+      </div>
+<p>所以轉移式是</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = max(arr[i], dp[i - 1] + arr[i])
+</code></pre>
+      </div>
+<hr><h3 id="最大連續和程式">最大連續和程式</h3>
+<div>
+        <pre><code class="python hljs raw">arr = list(map(int, input().split()))
+
+n = len(arr)
+
+dp = [0] * n
+
+dp[0] = arr[0]
+
+for i in range(1, n):
+    dp[i] = max(arr[i], dp[i - 1] + arr[i])
+
+print(max(dp))
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">-2 1 -3 4 -1 2 1 -5 4
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">6
+</code></pre>
+      </div>
+<hr><h3 id="最大連續和空間優化">最大連續和空間優化</h3>
+<p>因為每次只會用到前一格</p>
+<p>所以可以不用整個 dp 陣列</p>
+<div>
+        <pre><code class="python hljs raw">arr = list(map(int, input().split()))
+
+current = arr[0]
+
+answer = arr[0]
+
+for i in range(1, len(arr)):
+    current = max(arr[i], current + arr[i])
+    answer = max(answer, current)
+
+print(answer)
+</code></pre>
+      </div>
+<p>這種寫法可以把空間複雜度從</p>
+<div>
+        <pre><code class="text hljs raw">O(n)
+</code></pre>
+      </div>
+<p>降成</p>
+<div>
+        <pre><code class="text hljs raw">O(1)
+</code></pre>
+      </div>
+<hr><h3 id="01-背包問題">0/1 背包問題</h3>
+<p>背包問題是 DP 經典題型</p>
+<p>有一些物品</p>
+<p>每個物品有重量和價值</p>
+<p>背包最多只能裝一定重量</p>
+<p>每個物品只能選一次</p>
+<p>目標是讓總價值最大</p>
+<hr><h3 id="01-背包範例">0/1 背包範例</h3>
+<p>物品</p>
+<div>
+        <pre><code class="text hljs raw">物品 1：重量 2，價值 3
+物品 2：重量 3，價值 4
+物品 3：重量 4，價值 5
+</code></pre>
+      </div>
+<p>背包容量</p>
+<div>
+        <pre><code class="text hljs raw">5
+</code></pre>
+      </div>
+<p>可以選物品 1 和物品 2</p>
+<p>總重量</p>
+<div>
+        <pre><code class="text hljs raw">2 + 3 = 5
+</code></pre>
+      </div>
+<p>總價值</p>
+<div>
+        <pre><code class="text hljs raw">3 + 4 = 7
+</code></pre>
+      </div>
+<hr><h3 id="01-背包狀態定義">0/1 背包狀態定義</h3>
+<div>
+        <pre><code class="text hljs raw">dp[i][w] 代表考慮前 i 個物品，容量是 w 時的最大價值
+</code></pre>
+      </div>
+<p>每個物品有兩種選擇</p>
+<div>
+        <pre><code class="text hljs raw">不選
+選
+</code></pre>
+      </div>
+<p>如果不選第 <code>i</code> 個物品</p>
+<div>
+        <pre><code class="text hljs raw">dp[i][w] = dp[i - 1][w]
+</code></pre>
+      </div>
+<p>如果選第 <code>i</code> 個物品</p>
+<div>
+        <pre><code class="text hljs raw">dp[i][w] = dp[i - 1][w - weight] + value
+</code></pre>
+      </div>
+<p>所以轉移式是</p>
+<div>
+        <pre><code class="text hljs raw">dp[i][w] = max(不選, 選)
+</code></pre>
+      </div>
+<hr><h3 id="01-背包二維寫法">0/1 背包二維寫法</h3>
+<div>
+        <pre><code class="python hljs raw">n, capacity = map(int, input().split())
+
+weights = []
+values = []
+
+for i in range(n):
+    w, v = map(int, input().split())
+    weights.append(w)
+    values.append(v)
+
+dp = []
+
+for i in range(n + 1):
+    dp.append([0] * (capacity + 1))
+
+for i in range(1, n + 1):
+    weight = weights[i - 1]
+    value = values[i - 1]
+
+    for w in range(capacity + 1):
+        dp[i][w] = dp[i - 1][w]
+
+        if w &gt;= weight:
+            dp[i][w] = max(dp[i][w], dp[i - 1][w - weight] + value)
+
+print(dp[n][capacity])
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">3 5
+2 3
+3 4
+4 5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">7
+</code></pre>
+      </div>
+<hr><h3 id="01-背包一維優化">0/1 背包一維優化</h3>
+<p>0/1 背包也可以用一維陣列寫</p>
+<div>
+        <pre><code class="python hljs raw">n, capacity = map(int, input().split())
+
+items = []
+
+for i in range(n):
+    w, v = map(int, input().split())
+    items.append([w, v])
+
+dp = [0] * (capacity + 1)
+
+for weight, value in items:
+    for w in range(capacity, weight - 1, -1):
+        dp[w] = max(dp[w], dp[w - weight] + value)
+
+print(dp[capacity])
+</code></pre>
+      </div>
+<p>一維寫法要從大到小跑容量</p>
+<p>這樣才能確保每個物品只被選一次</p>
+<hr><h3 id="最長遞增子序列-LIS">最長遞增子序列 LIS</h3>
+<p>LIS 是 Longest Increasing Subsequence</p>
+<p>意思是最長遞增子序列</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">10 9 2 5 3 7 101 18
+</code></pre>
+      </div>
+<p>其中一個最長遞增子序列是</p>
+<div>
+        <pre><code class="text hljs raw">2 3 7 18
+</code></pre>
+      </div>
+<p>長度是</p>
+<div>
+        <pre><code class="text hljs raw">4
+</code></pre>
+      </div>
+<hr><h3 id="LIS-狀態定義">LIS 狀態定義</h3>
+<div>
+        <pre><code class="text hljs raw">dp[i] 代表以第 i 個數字結尾的最長遞增子序列長度
+</code></pre>
+      </div>
+<p>如果</p>
+<div>
+        <pre><code class="text hljs raw">arr[j] &lt; arr[i]
+</code></pre>
+      </div>
+<p>代表 <code>arr[i]</code> 可以接在 <code>arr[j]</code> 後面</p>
+<p>所以</p>
+<div>
+        <pre><code class="text hljs raw">dp[i] = max(dp[i], dp[j] + 1)
+</code></pre>
+      </div>
+<hr><h3 id="LIS-On²-寫法">LIS O(n²) 寫法</h3>
+<div>
+        <pre><code class="python hljs raw">arr = list(map(int, input().split()))
+
+n = len(arr)
+
+dp = [1] * n
+
+for i in range(n):
+    for j in range(i):
+        if arr[j] &lt; arr[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+
+print(max(dp))
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">10 9 2 5 3 7 101 18
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">4
+</code></pre>
+      </div>
+<hr><h3 id="DP-和遞迴的關係">DP 和遞迴的關係</h3>
+<p>DP 常常可以從遞迴改出來</p>
+<p>一般遞迴</p>
+<div>
+        <pre><code class="text hljs raw">會重複計算
+</code></pre>
+      </div>
+<p>Top-down DP</p>
+<div>
+        <pre><code class="text hljs raw">遞迴 + 記錄答案
+</code></pre>
+      </div>
+<p>Bottom-up DP</p>
+<div>
+        <pre><code class="text hljs raw">用迴圈從小問題推到大問題
+</code></pre>
+      </div>
+<hr><h3 id="DP-和-Greedy-的差別">DP 和 Greedy 的差別</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>想法</th>
+<th>是否會記錄狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Greedy</td>
+<td>每一步選目前最好的</td>
+<td>通常不記錄</td>
+</tr>
+<tr>
+<td>DP</td>
+<td>用小問題推大問題</td>
+<td>會記錄</td>
+</tr>
+</tbody>
+</table>
+<p>Greedy 比較快</p>
+<p>但不一定每題都能用</p>
+<p>DP 通常比較穩</p>
+<p>但要想清楚狀態和轉移式</p>
+<hr><h3 id="DP-小練習-1">DP 小練習 1</h3>
+<p>輸入 <code>n</code></p>
+<p>輸出第 <code>n</code> 個費氏數</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">10
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">55
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+dp = [0] * (n + 1)
+
+if n &gt;= 1:
+    dp[1] = 1
+
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+
+print(dp[n])
+</code></pre>
+      </div>
+<hr><h3 id="DP-小練習-2">DP 小練習 2</h3>
+<p>輸入 <code>n</code></p>
+<p>一次可以爬 1 階或 2 階</p>
+<p>輸出爬到第 <code>n</code> 階的方法數</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">8
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n = int(input())
+
+dp = [0] * (n + 1)
+
+dp[0] = 1
+
+if n &gt;= 1:
+    dp[1] = 1
+
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+
+print(dp[n])
+</code></pre>
+      </div>
+<hr><h3 id="DP-小練習-3">DP 小練習 3</h3>
+<p>輸入一串整數</p>
+<p>輸出最大連續和</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">-2 1 -3 4 -1 2 1 -5 4
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">6
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">arr = list(map(int, input().split()))
+
+current = arr[0]
+
+answer = arr[0]
+
+for i in range(1, len(arr)):
+    current = max(arr[i], current + arr[i])
+    answer = max(answer, current)
+
+print(answer)
+</code></pre>
+      </div>
+<h2 id="15圖論-Graph">15.圖論 Graph</h2>
+<blockquote>
+<h3 id="對應題目209">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a982" target="_blank" rel="noopener ugc nofollow">a982 迷宮問題</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b967" target="_blank" rel="noopener ugc nofollow">b967 4. 血緣關係</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=c290" target="_blank" rel="noopener ugc nofollow">c290 APCS 2017-0304-4基地台</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=l747" target="_blank" rel="noopener ugc nofollow">l747 連線</a></li>
+</ul>
+
+</blockquote><p>圖論是用來處理「點」和「點之間關係」的資料結構</p>
+<p>英文是</p>
+<div>
+        <pre><code class="text hljs raw">Graph
+</code></pre>
+      </div>
+<p>圖由兩個部分組成</p>
+<div>
+        <pre><code class="text hljs raw">Vertex  點
+Edge    邊
+</code></pre>
+      </div>
+<hr><h3 id="圖的例子">圖的例子</h3>
+<div>
+        <pre><code class="text hljs raw">A ----- B
+|       |
+|       |
+C ----- D
+</code></pre>
+      </div>
+<p>這張圖有 4 個點</p>
+<div>
+        <pre><code class="text hljs raw">A B C D
+</code></pre>
+      </div>
+<p>有 4 條邊</p>
+<div>
+        <pre><code class="text hljs raw">A-B
+A-C
+B-D
+C-D
+</code></pre>
+      </div>
+<hr><h3 id="無向圖">無向圖</h3>
+<p>無向圖的邊沒有方向</p>
+<p>如果 <code>A</code> 可以到 <code>B</code></p>
+<p>那 <code>B</code> 也可以到 <code>A</code></p>
+<div>
+        <pre><code class="text hljs raw">A ----- B
+</code></pre>
+      </div>
+<p>可以表示成</p>
+<div>
+        <pre><code class="text hljs raw">A 可以到 B
+B 可以到 A
+</code></pre>
+      </div>
+<hr><h3 id="有向圖">有向圖</h3>
+<p>有向圖的邊有方向</p>
+<p>如果 <code>A</code> 指向 <code>B</code></p>
+<p>不代表 <code>B</code> 可以回到 <code>A</code></p>
+<div>
+        <pre><code class="text hljs raw">A ---&gt; B
+</code></pre>
+      </div>
+<p>可以表示成</p>
+<div>
+        <pre><code class="text hljs raw">A 可以到 B
+B 不一定可以到 A
+</code></pre>
+      </div>
+<hr><h3 id="無權圖">無權圖</h3>
+<p>無權圖的邊沒有權重</p>
+<p>只表示兩個點之間有沒有連接</p>
+<div>
+        <pre><code class="text hljs raw">A ----- B
+</code></pre>
+      </div>
+<hr><h3 id="加權圖">加權圖</h3>
+<p>加權圖的邊有權重</p>
+<p>權重可以表示距離、時間、花費或成本</p>
+<div>
+        <pre><code class="text hljs raw">A --5-- B
+</code></pre>
+      </div>
+<p>代表 <code>A</code> 到 <code>B</code> 的權重是 <code>5</code></p>
+<hr><h3 id="圖的儲存方式">圖的儲存方式</h3>
+<p>圖常見有兩種儲存方式</p>
+<div>
+        <pre><code class="text hljs raw">1. 鄰接串列
+2. 鄰接矩陣
+</code></pre>
+      </div>
+<hr><h3 id="鄰接串列-Adjacency-List">鄰接串列 Adjacency List</h3>
+<p>鄰接串列是用 List 或 Dictionary 記錄每個點可以走到哪些點</p>
+<p>例如這張圖</p>
+<div>
+        <pre><code class="text hljs raw">1 ----- 2
+|       |
+|       |
+3 ----- 4
+</code></pre>
+      </div>
+<p>可以寫成</p>
+<div>
+        <pre><code class="python hljs raw">graph = {
+    1: [2, 3],
+    2: [1, 4],
+    3: [1, 4],
+    4: [2, 3]
+}
+</code></pre>
+      </div>
+<p>代表</p>
+<div>
+        <pre><code class="text hljs raw">1 可以到 2 和 3
+2 可以到 1 和 4
+3 可以到 1 和 4
+4 可以到 2 和 3
+</code></pre>
+      </div>
+<hr><h3 id="使用-List-建立鄰接串列">使用 List 建立鄰接串列</h3>
+<p>如果點是從 <code>1</code> 到 <code>n</code></p>
+<p>常用 List 建立圖</p>
+<div>
+        <pre><code class="python hljs raw">n = 4
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+graph[1].append(2)
+graph[2].append(1)
+
+graph[1].append(3)
+graph[3].append(1)
+
+graph[2].append(4)
+graph[4].append(2)
+
+graph[3].append(4)
+graph[4].append(3)
+
+print(graph)
+</code></pre>
+      </div>
+<p>因為點從 <code>1</code> 開始</p>
+<p>所以通常建立 <code>n + 1</code> 個位置</p>
+<p>索引 <code>0</code> 不使用</p>
+<hr><h3 id="讀入無向圖">讀入無向圖</h3>
+<p>輸入格式</p>
+<div>
+        <pre><code class="text hljs raw">n m
+a1 b1
+a2 b2
+a3 b3
+...
+</code></pre>
+      </div>
+<p><code>n</code> 是點的數量</p>
+<p><code>m</code> 是邊的數量</p>
+<p>程式</p>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+</code></pre>
+      </div>
+<p>如果是無向圖，要加兩次</p>
+<div>
+        <pre><code class="python hljs raw">graph[a].append(b)
+graph[b].append(a)
+</code></pre>
+      </div>
+<hr><h3 id="讀入有向圖">讀入有向圖</h3>
+<p>有向圖只加一次</p>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+</code></pre>
+      </div>
+<p>代表 <code>a</code> 可以走到 <code>b</code></p>
+<p>但 <code>b</code> 不一定可以走回 <code>a</code></p>
+<hr><h3 id="鄰接矩陣-Adjacency-Matrix">鄰接矩陣 Adjacency Matrix</h3>
+<p>鄰接矩陣是用二維陣列記錄點和點之間是否連接</p>
+<p>例如有 4 個點</p>
+<div>
+        <pre><code class="python hljs raw">n = 4
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([0] * (n + 1))
+
+graph[1][2] = 1
+graph[2][1] = 1
+
+graph[1][3] = 1
+graph[3][1] = 1
+</code></pre>
+      </div>
+<p>如果</p>
+<div>
+        <pre><code class="python hljs raw">graph[a][b] == 1
+</code></pre>
+      </div>
+<p>代表 <code>a</code> 和 <code>b</code> 有連接</p>
+<hr><h3 id="鄰接串列和鄰接矩陣比較">鄰接串列和鄰接矩陣比較</h3>
+<table>
+<thead>
+<tr>
+<th>儲存方式</th>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鄰接串列</td>
+<td>省空間，適合邊比較少</td>
+<td>查兩點是否相連比較慢</td>
+</tr>
+<tr>
+<td>鄰接矩陣</td>
+<td>查兩點是否相連很快</td>
+<td>佔空間，點很多時不適合</td>
+</tr>
+</tbody>
+</table>
+<p>競程和 APCS 大多數情況會用鄰接串列</p>
+<hr><h3 id="DFS-深度優先搜尋">DFS 深度優先搜尋</h3>
+<p>DFS 是 Depth First Search</p>
+<p>中文叫做深度優先搜尋</p>
+<p>可以先把 DFS 想成「走迷宮」</p>
+<p>規則很簡單：</p>
+<div>
+        <pre><code class="text hljs raw">先選一條路一直走
+走到不能走為止
+再退回上一個岔路
+換另一條路繼續走
+</code></pre>
+      </div>
+<hr><h3 id="用圖來看-DFS">用圖來看 DFS</h3>
+<p>假設有一張圖</p>
+<div>
+        <pre><code class="text hljs raw">1
+├── 2
+│   └── 4
+└── 3
+</code></pre>
+      </div>
+<p>從 <code>1</code> 開始 DFS</p>
+<p>DFS 不會先把 <code>1</code> 旁邊的 <code>2</code> 和 <code>3</code> 都看完</p>
+<p>它會先選一條路往下走</p>
+<p>例如先走 <code>2</code></p>
+<div>
+        <pre><code class="text hljs raw">1 → 2
+</code></pre>
+      </div>
+<p>發現 <code>2</code> 還可以走到 <code>4</code></p>
+<p>所以繼續往下走</p>
+<div>
+        <pre><code class="text hljs raw">1 → 2 → 4
+</code></pre>
+      </div>
+<p><code>4</code> 沒有地方可以走了</p>
+<p>就退回去</p>
+<p>接著回到 <code>1</code></p>
+<p>再走另一條路 <code>3</code></p>
+<div>
+        <pre><code class="text hljs raw">1 → 3
+</code></pre>
+      </div>
+<p>所以 DFS 的走法可能是</p>
+<div>
+        <pre><code class="text hljs raw">1 → 2 → 4 → 3
+</code></pre>
+      </div>
+<hr><h3 id="DFS-的重點概念">DFS 的重點概念</h3>
+<p>DFS 不是一層一層找</p>
+<p>DFS 是先把一條路走到底</p>
+<p>走到底後再回頭找別條路</p>
+<hr><h3 id="DFS-適合用在哪裡">DFS 適合用在哪裡</h3>
+<p>DFS 常用在這些問題：</p>
+<ul>
+<li>判斷兩個點能不能連在一起</li>
+<li>判斷迷宮能不能走到終點</li>
+<li>找出一整塊連在一起的區域</li>
+<li>遞迴搜尋</li>
+<li>回溯題目</li>
+</ul>
+<hr><h3 id="DFS-和迷宮的例子">DFS 和迷宮的例子</h3>
+<p>假設你在迷宮裡</p>
+<p>遇到岔路時，你先選左邊</p>
+<div>
+        <pre><code class="text hljs raw">先走左邊
+左邊走到底
+如果走不通
+退回剛剛的岔路
+再走右邊
+</code></pre>
+      </div>
+<p>這種「先走到底，再退回來」的做法就是 DFS</p>
+<h3 id="DFS-遞迴寫法">DFS 遞迴寫法</h3>
+<div>
+        <pre><code class="python hljs raw">graph = {
+    1: [2, 3],
+    2: [1, 4],
+    3: [1],
+    4: [2]
+}
+
+visited = set()
+
+def dfs(now):
+    visited.add(now)
+
+    print(now)
+
+    for nxt in graph[now]:
+        if nxt not in visited:
+            dfs(nxt)
+
+
+dfs(1)
+</code></pre>
+      </div>
+<p>輸出可能是</p>
+<div>
+        <pre><code class="text hljs raw">1
+2
+4
+3
+</code></pre>
+      </div>
+<hr><h3 id="DFS-執行流程">DFS 執行流程</h3>
+<p>從 <code>1</code> 開始</p>
+<div>
+        <pre><code class="text hljs raw">1 可以走到 2 和 3
+先走 2
+
+2 可以走到 1 和 4
+1 已經走過
+走 4
+
+4 可以走到 2
+2 已經走過
+退回
+
+回到 1
+再走 3
+</code></pre>
+      </div>
+<p>所以 DFS 會一直往深處走</p>
+<hr><h3 id="DFS-使用-Stack-寫法">DFS 使用 Stack 寫法</h3>
+<div>
+        <pre><code class="python hljs raw">graph = {
+    1: [2, 3],
+    2: [1, 4],
+    3: [1],
+    4: [2]
+}
+
+stack = [1]
+
+visited = set()
+
+while stack:
+    now = stack.pop()
+
+    if now in visited:
+        continue
+
+    visited.add(now)
+
+    print(now)
+
+    for nxt in graph[now]:
+        if nxt not in visited:
+            stack.append(nxt)
+</code></pre>
+      </div>
+<p>Stack 的特性是後進先出</p>
+<p>所以會形成深度優先搜尋</p>
+<hr><h3 id="BFS-廣度優先搜尋">BFS 廣度優先搜尋</h3>
+<p>BFS 是 Breadth First Search</p>
+<p>中文叫做廣度優先搜尋</p>
+<p>BFS 的概念是</p>
+<div>
+        <pre><code class="text hljs raw">一層一層往外找
+先找距離 1 的點
+再找距離 2 的點
+再找距離 3 的點
+</code></pre>
+      </div>
+<p>BFS 通常會用 Queue 實作</p>
+<hr><h3 id="BFS-Queue-寫法">BFS Queue 寫法</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [1, 4],
+    3: [1],
+    4: [2]
+}
+
+q = deque()
+
+visited = set()
+
+q.append(1)
+visited.add(1)
+
+while q:
+    now = q.popleft()
+
+    print(now)
+
+    for nxt in graph[now]:
+        if nxt not in visited:
+            visited.add(nxt)
+            q.append(nxt)
+</code></pre>
+      </div>
+<p>輸出可能是</p>
+<div>
+        <pre><code class="text hljs raw">1
+2
+3
+4
+</code></pre>
+      </div>
+<hr><h3 id="BFS-執行流程232">BFS 執行流程</h3>
+<p>從 <code>1</code> 開始</p>
+<div>
+        <pre><code class="text hljs raw">Queue = [1]
+visited = {1}
+</code></pre>
+      </div>
+<p>取出 <code>1</code></p>
+<div>
+        <pre><code class="text hljs raw">1 的鄰居是 2 和 3
+把 2 和 3 加入 Queue
+</code></pre>
+      </div>
+<div>
+        <pre><code class="text hljs raw">Queue = [2, 3]
+visited = {1, 2, 3}
+</code></pre>
+      </div>
+<p>取出 <code>2</code></p>
+<div>
+        <pre><code class="text hljs raw">2 的鄰居是 1 和 4
+1 已經走過
+把 4 加入 Queue
+</code></pre>
+      </div>
+<div>
+        <pre><code class="text hljs raw">Queue = [3, 4]
+visited = {1, 2, 3, 4}
+</code></pre>
+      </div>
+<p>接著取出</p>
+<div>
+        <pre><code class="text hljs raw">3
+4
+</code></pre>
+      </div>
+<hr><h3 id="DFS-和-BFS-比較">DFS 和 BFS 比較</h3>
+<table>
+<thead>
+<tr>
+<th>搜尋方式</th>
+<th>使用資料結構</th>
+<th>搜尋方式</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DFS</td>
+<td>Stack 或遞迴</td>
+<td>一路走到底</td>
+<td>連通性、回溯、拓展路徑</td>
+</tr>
+<tr>
+<td>BFS</td>
+<td>Queue</td>
+<td>一層一層搜尋</td>
+<td>最短步數、迷宮、層序走訪</td>
+</tr>
+</tbody>
+</table>
+<hr><h3 id="visited-是什麼">visited 是什麼</h3>
+<p><code>visited</code> 用來記錄哪些點已經走過</p>
+<p>如果沒有 <code>visited</code></p>
+<p>在無向圖裡可能會一直來回走</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">1 ----- 2
+</code></pre>
+      </div>
+<p>從 <code>1</code> 走到 <code>2</code></p>
+<p>再從 <code>2</code> 走回 <code>1</code></p>
+<p>接著又從 <code>1</code> 走到 <code>2</code></p>
+<p>會一直重複</p>
+<p>所以要記錄走過的點</p>
+<div>
+        <pre><code class="python hljs raw">visited = set()
+</code></pre>
+      </div>
+<hr><h3 id="使用-List-當-visited">使用 List 當 visited</h3>
+<p>如果點是數字，而且範圍是 <code>1</code> 到 <code>n</code></p>
+<p>可以用 List 當 visited</p>
+<div>
+        <pre><code class="python hljs raw">n = 5
+
+visited = [False] * (n + 1)
+</code></pre>
+      </div>
+<p>DFS 寫法</p>
+<div>
+        <pre><code class="python hljs raw">def dfs(now):
+    visited[now] = True
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            dfs(nxt)
+</code></pre>
+      </div>
+<p>BFS 寫法</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+q = deque()
+
+q.append(1)
+visited[1] = True
+
+while q:
+    now = q.popleft()
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            visited[nxt] = True
+            q.append(nxt)
+</code></pre>
+      </div>
+<hr><h3 id="連通分量-Connected-Component">連通分量 Connected Component</h3>
+<p>如果一張圖不是全部連在一起</p>
+<p>就會有多個連通分量</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">1 ----- 2     4 ----- 5
+|
+3
+</code></pre>
+      </div>
+<p>這張圖有兩個連通分量</p>
+<div>
+        <pre><code class="text hljs raw">1 2 3
+4 5
+</code></pre>
+      </div>
+<hr><h3 id="計算連通分量數量">計算連通分量數量</h3>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+
+visited = [False] * (n + 1)
+
+def dfs(now):
+    visited[now] = True
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            dfs(nxt)
+
+count = 0
+
+for i in range(1, n + 1):
+    if not visited[i]:
+        count += 1
+        dfs(i)
+
+print(count)
+</code></pre>
+      </div>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5 3
+1 2
+1 3
+4 5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">2
+</code></pre>
+      </div>
+<hr><h3 id="最短步數">最短步數</h3>
+<p>如果每條邊的距離都一樣</p>
+<p>可以用 BFS 找最短步數</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">1 ----- 2 ----- 4
+|
+3
+</code></pre>
+      </div>
+<p>從 <code>1</code> 到 <code>4</code></p>
+<p>最短距離是</p>
+<div>
+        <pre><code class="text hljs raw">1 → 2 → 4
+</code></pre>
+      </div>
+<p>需要 2 步</p>
+<hr><h3 id="BFS-計算最短距離">BFS 計算最短距離</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+
+start = 1
+
+dist = [-1] * (n + 1)
+
+q = deque()
+
+q.append(start)
+
+dist[start] = 0
+
+while q:
+    now = q.popleft()
+
+    for nxt in graph[now]:
+        if dist[nxt] == -1:
+            dist[nxt] = dist[now] + 1
+            q.append(nxt)
+
+print(dist)
+</code></pre>
+      </div>
+<hr><h3 id="迷宮問題">迷宮問題</h3>
+<p>迷宮也可以看成圖</p>
+<p>每一格是點</p>
+<p>可以上下左右移動就是邊</p>
+<div>
+        <pre><code class="text hljs raw">0 代表可以走
+1 代表牆壁
+</code></pre>
+      </div>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">0 0 0
+1 1 0
+0 0 0
+</code></pre>
+      </div>
+<p>可以從左上角走到右下角</p>
+<hr><h3 id="方向陣列">方向陣列</h3>
+<p>迷宮常用方向陣列處理上下左右</p>
+<div>
+        <pre><code class="python hljs raw">directions = [
+    (1, 0),
+    (-1, 0),
+    (0, 1),
+    (0, -1)
+]
+</code></pre>
+      </div>
+<p>代表</p>
+<div>
+        <pre><code class="text hljs raw">往下
+往上
+往右
+往左
+</code></pre>
+      </div>
+<hr><h3 id="迷宮-BFS">迷宮 BFS</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+grid = [
+    [0, 0, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+]
+
+n = 3
+m = 3
+
+start = (0, 0)
+end = (2, 2)
+
+q = deque()
+
+dist = []
+
+for i in range(n):
+    dist.append([-1] * m)
+
+q.append(start)
+
+dist[0][0] = 0
+
+directions = [
+    (1, 0),
+    (-1, 0),
+    (0, 1),
+    (0, -1)
+]
+
+while q:
+    x, y = q.popleft()
+
+    for dx, dy in directions:
+        nx = x + dx
+        ny = y + dy
+
+        if nx &lt; 0 or nx &gt;= n or ny &lt; 0 or ny &gt;= m:
+            continue
+
+        if grid[nx][ny] == 1:
+            continue
+
+        if dist[nx][ny] != -1:
+            continue
+
+        dist[nx][ny] = dist[x][y] + 1
+
+        q.append((nx, ny))
+
+print(dist[2][2])
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">4
+</code></pre>
+      </div>
+<hr><h3 id="迷宮-DFS">迷宮 DFS</h3>
+<p>DFS 也可以走迷宮</p>
+<p>但 DFS 第一次找到終點，不一定是最短路徑</p>
+<p>DFS 適合判斷「能不能到」</p>
+<p>BFS 適合判斷「最少幾步到」</p>
+<div>
+        <pre><code class="python hljs raw">grid = [
+    [0, 0, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+]
+
+n = 3
+m = 3
+
+visited = []
+
+for i in range(n):
+    visited.append([False] * m)
+
+directions = [
+    (1, 0),
+    (-1, 0),
+    (0, 1),
+    (0, -1)
+]
+
+def dfs(x, y):
+    visited[x][y] = True
+
+    for dx, dy in directions:
+        nx = x + dx
+        ny = y + dy
+
+        if nx &lt; 0 or nx &gt;= n or ny &lt; 0 or ny &gt;= m:
+            continue
+
+        if grid[nx][ny] == 1:
+            continue
+
+        if visited[nx][ny]:
+            continue
+
+        dfs(nx, ny)
+
+
+dfs(0, 0)
+
+print(visited[2][2])
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">True
+</code></pre>
+      </div>
+<hr><h3 id="圖的度數-Degree">圖的度數 Degree</h3>
+<p>在無向圖中</p>
+<p>一個點連出去的邊數稱為度數</p>
+<p>例如</p>
+<div>
+        <pre><code class="text hljs raw">1 ----- 2
+|
+3
+</code></pre>
+      </div>
+<p>點 <code>1</code> 連到 <code>2</code> 和 <code>3</code></p>
+<p>所以點 <code>1</code> 的度數是 <code>2</code></p>
+<hr><h3 id="計算每個點的度數">計算每個點的度數</h3>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+degree = [0] * (n + 1)
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    degree[a] += 1
+    degree[b] += 1
+
+for i in range(1, n + 1):
+    print(i, degree[i])
+</code></pre>
+      </div>
+<hr><h3 id="加權圖246">加權圖</h3>
+<p>如果邊有權重，可以把鄰接串列寫成</p>
+<div>
+        <pre><code class="python hljs raw">graph = {
+    1: [(2, 5), (3, 2)],
+    2: [(1, 5), (4, 3)],
+    3: [(1, 2)],
+    4: [(2, 3)]
+}
+</code></pre>
+      </div>
+<p>代表</p>
+<div>
+        <pre><code class="text hljs raw">1 到 2 的權重是 5
+1 到 3 的權重是 2
+2 到 4 的權重是 3
+</code></pre>
+      </div>
+<hr><h3 id="讀入加權無向圖">讀入加權無向圖</h3>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b, w = map(int, input().split())
+
+    graph[a].append((b, w))
+    graph[b].append((a, w))
+</code></pre>
+      </div>
+<hr><h3 id="走訪加權圖">走訪加權圖</h3>
+<div>
+        <pre><code class="python hljs raw">for nxt, weight in graph[now]:
+    print(nxt, weight)
+</code></pre>
+      </div>
+<p>其中</p>
+<div>
+        <pre><code class="text hljs raw">nxt    下一個點
+weight 邊的權重
+</code></pre>
+      </div>
+<hr><h3 id="圖論小練習-1">圖論小練習 1</h3>
+<p>輸入一張無向圖</p>
+<p>從 <code>1</code> 開始 DFS</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">4 3
+1 2
+1 3
+2 4
+</code></pre>
+      </div>
+<p>輸出可能是</p>
+<div>
+        <pre><code class="text hljs raw">1
+2
+4
+3
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+
+visited = [False] * (n + 1)
+
+def dfs(now):
+    visited[now] = True
+
+    print(now)
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            dfs(nxt)
+
+
+dfs(1)
+</code></pre>
+      </div>
+<hr><h3 id="圖論小練習-2">圖論小練習 2</h3>
+<p>輸入一張無向圖</p>
+<p>從 <code>1</code> 開始 BFS</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">4 3
+1 2
+1 3
+2 4
+</code></pre>
+      </div>
+<p>輸出可能是</p>
+<div>
+        <pre><code class="text hljs raw">1
+2
+3
+4
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+
+visited = [False] * (n + 1)
+
+q = deque()
+
+q.append(1)
+visited[1] = True
+
+while q:
+    now = q.popleft()
+
+    print(now)
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            visited[nxt] = True
+            q.append(nxt)
+</code></pre>
+      </div>
+<hr><h3 id="圖論小練習-3">圖論小練習 3</h3>
+<p>輸入一張無向圖</p>
+<p>計算有幾個連通分量</p>
+<p>輸入</p>
+<div>
+        <pre><code class="text hljs raw">5 3
+1 2
+1 3
+4 5
+</code></pre>
+      </div>
+<p>輸出</p>
+<div>
+        <pre><code class="text hljs raw">2
+</code></pre>
+      </div>
+<p>參考寫法</p>
+<div>
+        <pre><code class="python hljs raw">n, m = map(int, input().split())
+
+graph = []
+
+for i in range(n + 1):
+    graph.append([])
+
+for i in range(m):
+    a, b = map(int, input().split())
+
+    graph[a].append(b)
+    graph[b].append(a)
+
+visited = [False] * (n + 1)
+
+def dfs(now):
+    visited[now] = True
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            dfs(nxt)
+
+
+count = 0
+
+for i in range(1, n + 1):
+    if not visited[i]:
+        count += 1
+        dfs(i)
+
+print(count)
+</code></pre>
+      </div>
+<h2 id="16拓樸排序-Topological-Sort">16.拓樸排序 Topological Sort</h2>
+<blockquote>
+<h3 id="對應題目253">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f167" target="_blank" rel="noopener ugc nofollow">f167 m4a1-社團 Club</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f869" target="_blank" rel="noopener ugc nofollow">f869 D影的大冒險</a>－最小生成樹與拓樸排序</li>
+</ul>
+
+</blockquote><p>拓樸排序用來排列有向無環圖 DAG，使每一條邊 <code>u → v</code> 中，<code>u</code> 都出現在 <code>v</code> 前面。</p>
+<p>常見情境：</p>
+<ul>
+<li>課程先修關係</li>
+<li>工作排程</li>
+<li>套件相依關係</li>
+<li>DAG 上的動態規劃</li>
+</ul>
+<p>如果圖中存在有向環，就無法完成拓樸排序。</p>
+<hr><h3 id="入度-Indegree">入度 Indegree</h3>
+<p>入度是指向某個節點的邊數。</p>
+<p>Kahn 演算法會先把所有入度為 0 的節點放入 Queue。</p>
+<hr><h3 id="Kahn-演算法">Kahn 演算法</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+
+def topological_sort(n, edges):
+    graph = [[] for _ in range(n)]
+    indegree = [0] * n
+
+    for start, end in edges:
+        graph[start].append(end)
+        indegree[end] += 1
+
+    queue = deque()
+
+    for node in range(n):
+        if indegree[node] == 0:
+            queue.append(node)
+
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+
+        for next_node in graph[node]:
+            indegree[next_node] -= 1
+
+            if indegree[next_node] == 0:
+                queue.append(next_node)
+
+    if len(order) != n:
+        return []
+
+    return order
+
+
+edges = [
+    (0, 1),
+    (0, 2),
+    (1, 3),
+    (2, 3)
+]
+
+print(topological_sort(4, edges))
+</code></pre>
+      </div>
+<p>可能輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[0, 1, 2, 3]
+</code></pre>
+      </div>
+<p>拓樸排序可能不只一種。時間複雜度是 <code>O(V + E)</code>。</p>
+<hr><h3 id="判斷是否有環">判斷是否有環</h3>
+<p>如果最後得到的節點數量少於 <code>n</code>，代表仍有節點無法將入度降到 0，圖中存在有向環。</p>
+<hr><h3 id="字典序最小拓樸排序">字典序最小拓樸排序</h3>
+<p>若題目要求每次選編號最小的節點，可以將 Queue 改成 Heap。</p>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+
+def smallest_topological_sort(n, edges):
+    graph = [[] for _ in range(n)]
+    indegree = [0] * n
+
+    for start, end in edges:
+        graph[start].append(end)
+        indegree[end] += 1
+
+    heap = []
+
+    for node in range(n):
+        if indegree[node] == 0:
+            heapq.heappush(heap, node)
+
+    order = []
+
+    while heap:
+        node = heapq.heappop(heap)
+        order.append(node)
+
+        for next_node in graph[node]:
+            indegree[next_node] -= 1
+
+            if indegree[next_node] == 0:
+                heapq.heappush(heap, next_node)
+
+    return order if len(order) == n else []
+</code></pre>
+      </div>
+<h2 id="17並查集-Union-Find">17.並查集 Union Find</h2>
+<blockquote>
+<h3 id="對應題目259">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g598" target="_blank" rel="noopener ugc nofollow">g598 4. 真假子圖</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=j243" target="_blank" rel="noopener ugc nofollow">j243 111北二2a.資料分組問題</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=k715" target="_blank" rel="noopener ugc nofollow">k715 糧食便道 (Supply)</a></li>
+</ul>
+
+</blockquote><p>並查集也稱為 Disjoint Set Union，簡稱 DSU。</p>
+<p>它用來維護多個互不重疊的集合，常見操作有：</p>
+<ul>
+<li><code>find(x)</code>：找到 <code>x</code> 所屬集合的代表</li>
+<li><code>union(a, b)</code>：合併 <code>a</code> 與 <code>b</code> 所屬集合</li>
+<li>判斷兩個節點是否連通</li>
+</ul>
+<p>常用在 Kruskal 最小生成樹、動態連通性與判斷是否形成環。</p>
+<hr><h3 id="基本結構">基本結構</h3>
+<div>
+        <pre><code class="python hljs raw">class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+
+        return self.parent[x]
+
+    def union(self, a, b):
+        root_a = self.find(a)
+        root_b = self.find(b)
+
+        if root_a == root_b:
+            return False
+
+        if self.size[root_a] &lt; self.size[root_b]:
+            root_a, root_b = root_b, root_a
+
+        self.parent[root_b] = root_a
+        self.size[root_a] += self.size[root_b]
+        return True
+
+    def connected(self, a, b):
+        return self.find(a) == self.find(b)
+
+
+uf = UnionFind(5)
+uf.union(0, 1)
+uf.union(1, 2)
+
+print(uf.connected(0, 2))
+print(uf.connected(0, 4))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">True
+False
+</code></pre>
+      </div>
+<hr><h3 id="路徑壓縮">路徑壓縮</h3>
+<p><code>find()</code> 時讓路徑上的節點直接指向根節點，可以縮短之後的查詢路徑。</p>
+<div>
+        <pre><code class="python hljs raw">self.parent[x] = self.find(self.parent[x])
+</code></pre>
+      </div>
+<hr><h3 id="按大小合併">按大小合併</h3>
+<p>將較小的樹接到較大的樹下方，可以避免樹變得太高。</p>
+<p>同時使用路徑壓縮與按大小合併後，每次操作的平均時間非常接近 <code>O(1)</code>。</p>
+<hr><h3 id="使用-DSU-判斷無向圖是否有環">使用 DSU 判斷無向圖是否有環</h3>
+<div>
+        <pre><code class="python hljs raw">def has_cycle(n, edges):
+    uf = UnionFind(n)
+
+    for a, b in edges:
+        if not uf.union(a, b):
+            return True
+
+    return False
+</code></pre>
+      </div>
+<p>如果一條邊的兩端原本已經在同一集合，再加入這條邊就會形成環。</p>
+<h2 id="18Dijkstra-最短路徑">18.Dijkstra 最短路徑</h2>
+<blockquote>
+<h3 id="對應題目265">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=h988" target="_blank" rel="noopener ugc nofollow">h988 嗯呀喜歡這個</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f413" target="_blank" rel="noopener ugc nofollow">f413 Shortest Path Without x</a>－最短路徑與分治</li>
+</ul>
+
+</blockquote><p>Dijkstra 用來求「邊權重皆非負」的圖中，單一起點到其他節點的最短距離。</p>
+<p>它使用 Greedy 與 Priority Queue：</p>
+<ol>
+<li>每次取出目前距離最小的節點</li>
+<li>嘗試用這個節點更新相鄰節點距離</li>
+<li>重複直到 Heap 為空</li>
+</ol>
+<hr><h3 id="Relaxation-鬆弛">Relaxation 鬆弛</h3>
+<p>如果：</p>
+<div>
+        <pre><code class="text hljs raw">起點到 now 的距離 + now 到 next 的邊權重
+</code></pre>
+      </div>
+<p>比目前紀錄的 <code>distance[next]</code> 更小，就更新距離。</p>
+<hr><h3 id="Dijkstra-程式">Dijkstra 程式</h3>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+
+def dijkstra(graph, start):
+    n = len(graph)
+    distance = [float("inf")] * n
+    distance[start] = 0
+
+    heap = [(0, start)]
+
+    while heap:
+        current_distance, node = heapq.heappop(heap)
+
+        if current_distance != distance[node]:
+            continue
+
+        for next_node, weight in graph[node]:
+            new_distance = current_distance + weight
+
+            if new_distance &lt; distance[next_node]:
+                distance[next_node] = new_distance
+                heapq.heappush(
+                    heap,
+                    (new_distance, next_node)
+                )
+
+    return distance
+
+
+graph = [
+    [(1, 4), (2, 1)],
+    [(3, 1)],
+    [(1, 2), (3, 5)],
+    []
+]
+
+print(dijkstra(graph, 0))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[0, 3, 1, 4]
+</code></pre>
+      </div>
+<p>使用鄰接串列與 Heap 時，時間複雜度約為 <code>O((V + E) log V)</code>。</p>
+<hr><h3 id="過期資料">過期資料</h3>
+<p>同一節點可能多次被放入 Heap，所以取出後要檢查：</p>
+<div>
+        <pre><code class="python hljs raw">if current_distance != distance[node]:
+    continue
+</code></pre>
+      </div>
+<hr><h3 id="使用限制">使用限制</h3>
+<p>Dijkstra 不能正確處理負權重邊。若圖中有負邊，需要考慮 Bellman-Ford 等演算法。</p>
+<h2 id="19最小生成樹-Minimum-Spanning-Tree">19.最小生成樹 Minimum Spanning Tree</h2>
+<blockquote>
+<h3 id="對應題目271">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=e509" target="_blank" rel="noopener ugc nofollow">e509 Conscription</a>－Kruskal</li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f506" target="_blank" rel="noopener ugc nofollow">f506 11747 - Heavy Cycle Edges</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=k715" target="_blank" rel="noopener ugc nofollow">k715 糧食便道 (Supply)</a></li>
+</ul>
+
+</blockquote><p>生成樹會連接無向連通圖中的所有節點，而且沒有環。</p>
+<p>最小生成樹 MST 是總邊權重最小的生成樹。</p>
+<p>常見演算法：</p>
+<ul>
+<li>Kruskal：將邊排序，搭配 Union Find</li>
+<li>Prim：從節點出發，搭配 Priority Queue</li>
+</ul>
+<hr><h3 id="Kruskal-演算法">Kruskal 演算法</h3>
+<div>
+        <pre><code class="python hljs raw">def kruskal(n, edges):
+    edges.sort(key=lambda edge: edge[2])
+    uf = UnionFind(n)
+
+    total_weight = 0
+    edge_count = 0
+
+    for a, b, weight in edges:
+        if uf.union(a, b):
+            total_weight += weight
+            edge_count += 1
+
+            if edge_count == n - 1:
+                break
+
+    if edge_count != n - 1:
+        return None
+
+    return total_weight
+
+
+edges = [
+    (0, 1, 4),
+    (0, 2, 1),
+    (1, 2, 2),
+    (1, 3, 1),
+    (2, 3, 5)
+]
+
+print(kruskal(4, edges))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">4
+</code></pre>
+      </div>
+<p>排序邊的時間是 <code>O(E log E)</code>。</p>
+<hr><h3 id="Prim-演算法">Prim 演算法</h3>
+<div>
+        <pre><code class="python hljs raw">import heapq
+
+
+def prim(graph, start=0):
+    n = len(graph)
+    visited = [False] * n
+    heap = [(0, start)]
+    total_weight = 0
+    visited_count = 0
+
+    while heap:
+        weight, node = heapq.heappop(heap)
+
+        if visited[node]:
+            continue
+
+        visited[node] = True
+        visited_count += 1
+        total_weight += weight
+
+        for next_node, edge_weight in graph[node]:
+            if not visited[next_node]:
+                heapq.heappush(
+                    heap,
+                    (edge_weight, next_node)
+                )
+
+    if visited_count != n:
+        return None
+
+    return total_weight
+</code></pre>
+      </div>
+<p>Kruskal 適合以邊為主的資料；Prim 適合已建立鄰接串列的圖。</p>
+<h2 id="20樹-Tree">20.樹 Tree</h2>
+<blockquote>
+<h3 id="對應題目275">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b967" target="_blank" rel="noopener ugc nofollow">b967 4. 血緣關係</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g277" target="_blank" rel="noopener ugc nofollow">g277 3. 幸運數字</a>－笛卡爾樹與遞迴</li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=h839" target="_blank" rel="noopener ugc nofollow">h839 磷酸距離</a></li>
+</ul>
+
+</blockquote><p>樹是一種連通而且沒有環的無向圖。</p>
+<p>若一棵樹有 <code>n</code> 個節點，一定有 <code>n - 1</code> 條邊。</p>
+<p>常見名詞：</p>
+<ul>
+<li>Root：根節點</li>
+<li>Parent：父節點</li>
+<li>Child：子節點</li>
+<li>Leaf：沒有子節點的葉節點</li>
+<li>Depth：根到節點的邊數</li>
+<li>Subtree：以某節點為根的子樹</li>
+<li>Height：節點到最深葉節點的距離</li>
+</ul>
+<hr><h3 id="建立樹的鄰接串列">建立樹的鄰接串列</h3>
+<div>
+        <pre><code class="python hljs raw">n = 5
+edges = [
+    (0, 1),
+    (0, 2),
+    (1, 3),
+    (1, 4)
+]
+
+tree = [[] for _ in range(n)]
+
+for a, b in edges:
+    tree[a].append(b)
+    tree[b].append(a)
+
+print(tree)
+</code></pre>
+      </div>
+<hr><h3 id="找父節點與深度">找父節點與深度</h3>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+
+def build_rooted_tree(tree, root):
+    n = len(tree)
+    parent = [-1] * n
+    depth = [-1] * n
+    depth[root] = 0
+
+    queue = deque([root])
+
+    while queue:
+        node = queue.popleft()
+
+        for next_node in tree[node]:
+            if next_node == parent[node]:
+                continue
+
+            parent[next_node] = node
+            depth[next_node] = depth[node] + 1
+            queue.append(next_node)
+
+    return parent, depth
+</code></pre>
+      </div>
+<p>在樹上只要避開父節點，就不需要另外使用 <code>visited</code>。</p>
+<hr><h3 id="樹的直徑">樹的直徑</h3>
+<p>樹的直徑是兩個節點之間最長的簡單路徑。</p>
+<p>求法：</p>
+<ol>
+<li>從任意節點做 BFS/DFS，找到最遠節點 <code>a</code></li>
+<li>從 <code>a</code> 再做一次 BFS/DFS</li>
+<li>第二次找到的最遠距離就是直徑</li>
+</ol>
+<div>
+        <pre><code class="python hljs raw">from collections import deque
+
+
+def farthest(tree, start):
+    distance = [-1] * len(tree)
+    distance[start] = 0
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+
+        for next_node in tree[node]:
+            if distance[next_node] == -1:
+                distance[next_node] = distance[node] + 1
+                queue.append(next_node)
+
+    farthest_node = max(
+        range(len(tree)),
+        key=lambda node: distance[node]
+    )
+
+    return farthest_node, distance[farthest_node]
+</code></pre>
+      </div>
+<h2 id="21Tree-DFS">21.Tree DFS</h2>
+<blockquote>
+<h3 id="對應題目280">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b967" target="_blank" rel="noopener ugc nofollow">b967 4. 血緣關係</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=g277" target="_blank" rel="noopener ugc nofollow">g277 3. 幸運數字</a></li>
+</ul>
+
+</blockquote><p>Tree DFS 常用來計算子樹大小、深度、父節點與節點進出時間。</p>
+<hr><h3 id="計算子樹大小">計算子樹大小</h3>
+<div>
+        <pre><code class="python hljs raw">def calculate_subtree_size(tree, root):
+    n = len(tree)
+    subtree_size = [0] * n
+
+    def dfs(node, parent):
+        subtree_size[node] = 1
+
+        for next_node in tree[node]:
+            if next_node == parent:
+                continue
+
+            dfs(next_node, node)
+            subtree_size[node] += subtree_size[next_node]
+
+    dfs(root, -1)
+    return subtree_size
+</code></pre>
+      </div>
+<p><code>subtree_size[node]</code> 包含節點自己。</p>
+<hr><h3 id="Euler-Tour-進出時間">Euler Tour 進出時間</h3>
+<p>DFS 進入節點時記錄 <code>tin</code>，離開時記錄 <code>tout</code>。</p>
+<div>
+        <pre><code class="python hljs raw">def euler_tour(tree, root):
+    n = len(tree)
+    tin = [0] * n
+    tout = [0] * n
+    order = []
+    timer = 0
+
+    def dfs(node, parent):
+        nonlocal timer
+
+        tin[node] = timer
+        order.append(node)
+        timer += 1
+
+        for next_node in tree[node]:
+            if next_node != parent:
+                dfs(next_node, node)
+
+        tout[node] = timer
+
+    dfs(root, -1)
+    return tin, tout, order
+</code></pre>
+      </div>
+<p>節點 <code>x</code> 的子樹會對應到 Euler Tour 中的連續區間 <code>[tin[x], tout[x])</code>。</p>
+<hr><h3 id="避免遞迴深度問題">避免遞迴深度問題</h3>
+<p>節點很多而且樹接近鏈狀時，Python 遞迴可能超過限制。可以調整：</p>
+<div>
+        <pre><code class="python hljs raw">import sys
+
+sys.setrecursionlimit(10 ** 6)
+</code></pre>
+      </div>
+<p>但仍要注意記憶體，也可以改用 Stack 實作。</p>
+<h2 id="22Tree-DP">22.Tree DP</h2>
+<blockquote>
+<h3 id="對應題目285">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=h839" target="_blank" rel="noopener ugc nofollow">h839 磷酸距離</a>－圖論、DP 與最短路徑</li>
+</ul>
+
+</blockquote><p>Tree DP 是在樹上進行動態規劃。</p>
+<p>常見流程：</p>
+<ol>
+<li>選定根節點</li>
+<li>DFS 先計算子節點</li>
+<li>用子節點狀態合併出父節點狀態</li>
+</ol>
+<hr><h3 id="樹上最大獨立集">樹上最大獨立集</h3>
+<p>選擇一些節點，使相鄰節點不能同時被選，並讓選到的節點數量最大。</p>
+<p>狀態：</p>
+<div>
+        <pre><code class="text hljs raw">dp[node][0]：不選 node 的最大值
+dp[node][1]：選 node 的最大值
+</code></pre>
+      </div>
+<div>
+        <pre><code class="python hljs raw">def maximum_independent_set(tree, root=0):
+    n = len(tree)
+    dp = [[0, 0] for _ in range(n)]
+
+    def dfs(node, parent):
+        dp[node][0] = 0
+        dp[node][1] = 1
+
+        for child in tree[node]:
+            if child == parent:
+                continue
+
+            dfs(child, node)
+
+            dp[node][0] += max(
+                dp[child][0],
+                dp[child][1]
+            )
+
+            dp[node][1] += dp[child][0]
+
+    dfs(root, -1)
+    return max(dp[root])
+</code></pre>
+      </div>
+<p>如果選擇父節點，就不能選子節點；如果不選父節點，子節點可以選或不選。</p>
+<hr><h3 id="樹上距離總和">樹上距離總和</h3>
+<p>先用一次 DFS 計算子樹大小與根到所有節點的距離總和，再用換根 DP 計算其他節點答案。</p>
+<p>換根公式：</p>
+<div>
+        <pre><code class="text hljs raw">answer[child]
+= answer[parent]
+ n - 2 × subtree_size[child]
+</code></pre>
+      </div>
+<p>這類技巧稱為 Rerooting DP。</p>
+<h2 id="23座標壓縮-Coordinate-Compression">23.座標壓縮 Coordinate Compression</h2>
+<blockquote>
+<h3 id="對應題目289">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=k648" target="_blank" rel="noopener ugc nofollow">k648 教室配置 (Classroom)</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b342" target="_blank" rel="noopener ugc nofollow">b342 等高線</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=b966" target="_blank" rel="noopener ugc nofollow">b966 3. 線段覆蓋長度</a></li>
+</ul>
+
+</blockquote><p>當資料值很大，但實際出現的不同值不多時，可以將它們映射成連續的小編號。</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">原座標：100、5000、1000000000
+壓縮後：0、1、2
+</code></pre>
+      </div>
+<p>座標壓縮保留大小順序，但通常不保留原本的距離。</p>
+<hr><h3 id="基本寫法290">基本寫法</h3>
+<div>
+        <pre><code class="python hljs raw">values = [100, 5000, 100, 10 ** 9]
+
+sorted_values = sorted(set(values))
+index = {
+    value: i
+    for i, value in enumerate(sorted_values)
+}
+
+compressed = [index[value] for value in values]
+
+print(sorted_values)
+print(compressed)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[100, 5000, 1000000000]
+[0, 1, 0, 2]
+</code></pre>
+      </div>
+<hr><h3 id="使用-bisect-壓縮">使用 bisect 壓縮</h3>
+<div>
+        <pre><code class="python hljs raw">from bisect import bisect_left
+
+compressed = [
+    bisect_left(sorted_values, value)
+    for value in values
+]
+</code></pre>
+      </div>
+<hr><h3 id="常見用途">常見用途</h3>
+<ul>
+<li>座標範圍很大的差分陣列</li>
+<li>掃描線</li>
+<li>Fenwick Tree 或 Segment Tree</li>
+<li>計算排名</li>
+<li>將離散資料轉成陣列索引</li>
+</ul>
+<p>如果題目需要保留區間長度，掃描時仍要使用原始座標差。</p>
+<h2 id="24折半枚舉-Meet-in-the-Middle">24.折半枚舉 Meet in the Middle</h2>
+<blockquote>
+<h3 id="對應題目294">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=q381" target="_blank" rel="noopener ugc nofollow">q381 角色升級 (Upgrade)</a></li>
+</ul>
+
+</blockquote><p>Meet in the Middle，簡稱 MITM，適合 <code>n</code> 約 30 到 40、直接枚舉 <code>2ⁿ</code> 太慢的問題。</p>
+<p>核心想法：</p>
+<ol>
+<li>將資料分成左右兩半</li>
+<li>分別枚舉兩半的所有可能</li>
+<li>排序、二分搜尋或雙指標合併結果</li>
+</ol>
+<p>原本的 <code>O(2ⁿ)</code> 可以降成約 <code>O(2^(n/2))</code>。</p>
+<hr><h3 id="子集合和是否等於-target">子集合和是否等於 target</h3>
+<div>
+        <pre><code class="python hljs raw">from bisect import bisect_left
+
+
+def subset_sums(numbers):
+    sums = [0]
+
+    for number in numbers:
+        sums += [
+            current + number
+            for current in sums
+        ]
+
+    return sums
+
+
+def has_subset_sum(numbers, target):
+    middle = len(numbers) // 2
+    left_sums = subset_sums(numbers[:middle])
+    right_sums = sorted(
+        subset_sums(numbers[middle:])
+    )
+
+    for left_sum in left_sums:
+        need = target - left_sum
+        index = bisect_left(right_sums, need)
+
+        if (
+            index &lt; len(right_sums)
+            and right_sums[index] == need
+        ):
+            return True
+
+    return False
+
+
+print(has_subset_sum([3, 7, 11, 20], 18))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">True
+</code></pre>
+      </div>
+<hr><h3 id="最大不超過限制的子集合和">最大不超過限制的子集合和</h3>
+<p>將右半部所有和排序，對每個左半部的和，用二分搜尋找不超過剩餘限制的最大值。</p>
+<p>MITM 常用在子集合和、背包與組合枚舉。</p>
+<h2 id="25快速冪-Fast-Power">25.快速冪 Fast Power</h2>
+<blockquote>
+<h3 id="對應題目298">對應題目</h3>
+
+<ul>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=d636" target="_blank" rel="noopener ugc nofollow">d636 大爆炸bomb</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=f372" target="_blank" rel="noopener ugc nofollow">f372 崑棋的臭豆腐</a></li>
+<li><a href="https://zerojudge.tw/ShowProblem?problemid=a451" target="_blank" rel="noopener ugc nofollow">a451 10229 - Modular Fibonacci</a>－矩陣快速冪</li>
+</ul>
+
+</blockquote><p>直接計算 <code>a</code> 的 <code>n</code> 次方需要乘法 <code>n</code> 次，時間複雜度是 <code>O(n)</code>。</p>
+<p>快速冪利用：</p>
+<div>
+        <pre><code class="text hljs raw">aⁿ = (a^(n/2))²                 n 是偶數
+aⁿ = a × (a^((n-1)/2))²         n 是奇數
+</code></pre>
+      </div>
+<p>每次把指數減半，時間複雜度是 <code>O(log n)</code>。</p>
+<hr><h3 id="迭代寫法">迭代寫法</h3>
+<div>
+        <pre><code class="python hljs raw">def fast_power(base, exponent):
+    result = 1
+
+    while exponent &gt; 0:
+        if exponent % 2 == 1:
+            result *= base
+
+        base *= base
+        exponent //= 2
+
+    return result
+
+
+print(fast_power(2, 10))
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">1024
+</code></pre>
+      </div>
+<hr><h3 id="模快速冪">模快速冪</h3>
+<p>數字很大時，題目常要求答案對 <code>mod</code> 取餘數。</p>
+<div>
+        <pre><code class="python hljs raw">def modular_power(base, exponent, mod):
+    result = 1
+    base %= mod
+
+    while exponent &gt; 0:
+        if exponent &amp; 1:
+            result = result * base % mod
+
+        base = base * base % mod
+        exponent &gt;&gt;= 1
+
+    return result
+
+
+print(modular_power(2, 100, 1_000_000_007))
+</code></pre>
+      </div>
+<p>Python 也可以直接使用：</p>
+<div>
+        <pre><code class="python hljs raw">answer = pow(base, exponent, mod)
+</code></pre>
+      </div>
+<hr><h3 id="矩陣快速冪概念">矩陣快速冪概念</h3>
+<p>如果遞迴關係可以寫成矩陣乘法，就能用快速冪將線性遞推從 <code>O(n)</code> 降到 <code>O(log n)</code>。</p>
+<p>例如費波那契數列：</p>
+<div>
+        <pre><code class="text hljs raw">[F(n+1)]   [1 1]ⁿ [F(1)]
+[F(n)  ] = [1 0]  [F(0)]
+</code></pre>
+      </div>
+<p></p>

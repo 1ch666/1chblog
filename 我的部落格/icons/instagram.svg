@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 26 168 168" role="img" aria-labelledby="title desc">
+  <title id="title">Instagram</title>
+  <desc id="desc">前往 Instagram 聯絡 1ch</desc>
+  <rect x="54" y="45" width="130" height="130" rx="34" fill="none" stroke="#111" stroke-width="12"/>
+  <circle cx="119" cy="110" r="31" fill="none" stroke="#111" stroke-width="12"/>
+  <circle cx="155" cy="74" r="9" fill="#111"/>
+</svg>

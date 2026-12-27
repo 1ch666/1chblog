@@ -1,0 +1,3606 @@
+<h1 id="1-機器學習方法論">1. 機器學習方法論</h1>
+<p>機器學習（Machine Learning，簡稱 ML）是人工智慧（Artificial Intelligence，簡稱 AI）的一個分支</p>
+<p>其核心概念是讓電腦透過資料學習規律，再利用學到的規律對新的資料進行預測、分類或其他任務</p>
+<p>與傳統程式設計直接由開發者指定判斷規則不同，機器學習可以透過演算法，從資料中學習模型參數</p>
+<p>例如：</p>
+<p>假設希望利用房屋面積預測房價</p>
+<p>我們可以蒐集：</p>
+<table>
+<thead>
+<tr>
+<th>房屋面積（坪）</th>
+<th>房價（萬元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>600</td>
+</tr>
+<tr>
+<td>30</td>
+<td>900</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1500</td>
+</tr>
+</tbody>
+</table>
+<p>模型可以根據這些資料學習房屋面積與房價之間的關係</p>
+<p>當輸入新的房屋面積時，模型就能利用學到的規律預測房價</p>
+<p>但需要注意，模型的預測不一定正確，因為真實房價還可能受到地點、屋齡、交通等因素影響</p>
+<hr><h2 id="11-機器學習的基本原理">1.1. 機器學習的基本原理</h2>
+<p>機器學習的基本概念是透過資料建立模型，再使用訓練完成的模型處理新資料</p>
+<p>以監督式學習為例：</p>
+<div>
+        <pre><code class="text hljs raw">蒐集資料
+    ↓
+資料前處理
+    ↓
+選擇機器學習模型
+    ↓
+模型訓練
+    ↓
+學習資料中的規律
+    ↓
+得到訓練完成的模型
+    ↓
+輸入新的資料
+    ↓
+產生預測結果
+</code></pre>
+      </div>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+房屋面積 = 35 坪
+
+        ↓
+
+房價預測模型
+
+        ↓
+
+輸出：
+
+預測房價 = 1050 萬元
+</code></pre>
+      </div>
+<p>模型的預測結果是根據資料中學習到的規律推算出來的，並不代表一定符合真實情況</p>
+<hr><h2 id="12-監督式學習（Supervised-Learning）">1.2. 監督式學習（Supervised Learning）</h2>
+<p>監督式學習是使用具有正確答案（標籤）的資料訓練模型，讓模型學習輸入特徵與目標答案之間的關係</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>房屋面積（坪）</th>
+<th>房價（萬元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>600</td>
+</tr>
+<tr>
+<td>30</td>
+<td>900</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1200</td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<ul>
+<li>房屋面積：特徵（Feature）</li>
+<li>房價：標籤（Label）</li>
+</ul>
+<p>模型透過這些具有已知答案的資料學習規律，再預測其他房屋的價格</p>
+<p>監督式學習常見的任務包括：</p>
+<ul>
+<li>回歸（Regression）：預測連續數值</li>
+<li>分類（Classification）：預測資料所屬的類別</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">監督式學習
+│
+├── 回歸（Regression）
+│   └── 預測房價、溫度、收入金額
+│
+└── 分類（Classification）
+    └── 判斷垃圾郵件、收入類別
+</code></pre>
+      </div>
+<hr><h2 id="13-非監督式學習（Unsupervised-Learning）">1.3. 非監督式學習（Unsupervised Learning）</h2>
+<p>非監督式學習是使用沒有提供目標標籤的資料，讓模型從資料中尋找隱藏的結構、相似性或分布規律</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>顧客</th>
+<th>年齡</th>
+<th>每月消費金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>18</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>B</td>
+<td>20</td>
+<td>2500</td>
+</tr>
+<tr>
+<td>C</td>
+<td>45</td>
+<td>15000</td>
+</tr>
+<tr>
+<td>D</td>
+<td>48</td>
+<td>17000</td>
+</tr>
+</tbody>
+</table>
+<p>這些資料沒有事先指定顧客所屬的群組</p>
+<p>模型可以根據：</p>
+<div>
+        <pre><code class="text hljs raw">年齡
+消費金額
+</code></pre>
+      </div>
+<p>等特徵，將相似的顧客分成不同群組</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">原始顧客資料
+      ↓
+非監督式學習
+      ↓
+尋找資料之間的相似性
+      ↓
+將資料分成不同群組
+</code></pre>
+      </div>
+<p>這種任務稱為分群（Clustering）</p>
+<p>非監督式學習常見的任務包括：</p>
+<ul>
+<li>分群（Clustering）：將相似的資料分成不同群組</li>
+<li>降維（Dimensionality Reduction）：將高維度資料轉換成較低維度的表示</li>
+</ul>
+<p>監督式與非監督式學習的主要差異，在於訓練資料是否提供目標標籤</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>監督式學習</th>
+<th>非監督式學習</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否提供標籤</td>
+<td>有</td>
+<td>沒有目標標籤</td>
+</tr>
+<tr>
+<td>學習目的</td>
+<td>學習特徵與答案的關係</td>
+<td>尋找資料中的結構</td>
+</tr>
+<tr>
+<td>常見任務</td>
+<td>回歸、分類</td>
+<td>分群、降維</td>
+</tr>
+<tr>
+<td>範例</td>
+<td>預測房價</td>
+<td>顧客分群</td>
+</tr>
+</tbody>
+</table>
+<p>需要注意，非監督式學習並不是完全不需要人工設定，而是不依賴每筆資料的目標標籤進行學習</p>
+<hr><h2 id="14-結構化資料（Structured-Data）">1.4. 結構化資料（Structured Data）</h2>
+<p>結構化資料是具有固定格式、明確欄位及資料結構的資料，通常可以使用表格表示</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>姓名</th>
+<th>年齡</th>
+<th>身高</th>
+<th>體重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tom</td>
+<td>18</td>
+<td>170</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Amy</td>
+<td>17</td>
+<td>160</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Jack</td>
+<td>19</td>
+<td>180</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<ul>
+<li>每一列（Row）：代表一筆資料</li>
+<li>每一欄（Column）：代表一種資料屬性</li>
+<li>每個欄位通常具有明確的資料型別</li>
+</ul>
+<p>常見的結構化資料儲存方式：</p>
+<ul>
+<li>CSV</li>
+<li>Excel</li>
+<li>SQL 關聯式資料庫</li>
+<li>Pandas DataFrame</li>
+</ul>
+<p>在機器學習中，結構化資料可以整理成特徵矩陣，提供給模型訓練</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import pandas as pd
+
+df = pd.DataFrame({
+    "Age": [18, 17, 19],
+    "Height": [170, 160, 180],
+    "Weight": [60, 50, 75]
+})
+
+print(df)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">   Age  Height  Weight
+0   18     170      60
+1   17     160      50
+2   19     180      75
+</code></pre>
+      </div>
+<p>結構化資料的特性：</p>
+<ul>
+<li>具有明確的資料格式</li>
+<li>容易查詢、篩選與統計</li>
+<li>方便使用 Pandas、NumPy 處理</li>
+<li>常見於金融、醫療及企業資料分析</li>
+</ul>
+<hr><h2 id="15-非結構化資料（Unstructured-Data）">1.5. 非結構化資料（Unstructured Data）</h2>
+<p>非結構化資料是指沒有預先定義的固定表格結構，無法直接使用一般資料表的列與欄完整表示內容的資料</p>
+<p>常見例子：</p>
+<ul>
+<li>圖片（Image）</li>
+<li>音訊（Audio）</li>
+<li>影片（Video）</li>
+<li>自然語言文字（Text）</li>
+<li>PDF 文件中的自由格式內容</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">文字：
+今天的天氣很好
+
+圖片：
+cat.jpg
+
+音訊：
+speech.wav
+
+影片：
+video.mp4
+</code></pre>
+      </div>
+<p>這些資料不像一般表格具有固定的特徵欄位</p>
+<p>因此通常需要先經過適當的資料轉換，才能交給機器學習模型進行運算</p>
+<p>例如圖片辨識：</p>
+<div>
+        <pre><code class="text hljs raw">原始圖片
+    ↓
+圖片前處理
+    ↓
+轉換成數值資料
+    ↓
+模型處理
+    ↓
+分類結果
+</code></pre>
+      </div>
+<p>文字分類：</p>
+<div>
+        <pre><code class="text hljs raw">原始文字
+    ↓
+文字前處理
+    ↓
+轉換成數值特徵
+    ↓
+模型處理
+    ↓
+分類結果
+</code></pre>
+      </div>
+<p>非結構化資料不代表完全沒有結構</p>
+<p>例如圖片有像素排列與尺寸，文字也具有語法與語意結構，只是它們通常不具有固定的表格欄位形式</p>
+<hr><h2 id="16-半結構化資料（Semi-Structured-Data）">1.6. 半結構化資料（Semi-Structured Data）</h2>
+<p>半結構化資料沒有傳統關聯式資料表那樣固定的欄位結構，但仍然具有標籤、鍵值或階層關係等組織方式</p>
+<p>常見格式：</p>
+<ul>
+<li>JSON</li>
+<li>XML</li>
+<li>HTML 文件</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="json hljs raw">{
+    "name": "Tom",
+    "age": 18,
+    "skills": ["Python", "C++"]
+}
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="text hljs raw">name
+age
+skills
+</code></pre>
+      </div>
+<p>都是具有明確意義的鍵（Key）</p>
+<p>但是不同資料物件不一定要具有完全相同的欄位</p>
+<p>因此 JSON 通常被歸類為半結構化資料格式</p>
+<h3 id="161-三種資料類型的差異">1.6.1. 三種資料類型的差異</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>結構化資料</th>
+<th>半結構化資料</th>
+<th>非結構化資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定欄位</td>
+<td>通常有</td>
+<td>不一定</td>
+<td>通常沒有</td>
+</tr>
+<tr>
+<td>資料結構</td>
+<td>表格結構</td>
+<td>鍵值、階層結構</td>
+<td>格式較自由</td>
+</tr>
+<tr>
+<td>常見格式</td>
+<td>CSV、SQL 資料表</td>
+<td>JSON、XML</td>
+<td>圖片、影片、文字</td>
+</tr>
+<tr>
+<td>處理方法</td>
+<td>表格與數值運算</td>
+<td>解析並提取資料</td>
+<td>特徵提取或數值轉換</td>
+</tr>
+</tbody>
+</table>
+<p>需要注意，檔案格式不一定能完全決定資料類型</p>
+<p>例如 PDF 可以包含表格，也可能包含自由排列的文字與圖片</p>
+<hr><h2 id="17-傳統機器學習與深度學習處理資料的差異">1.7. 傳統機器學習與深度學習處理資料的差異</h2>
+<p>傳統機器學習（Traditional Machine Learning）與深度學習（Deep Learning）都能處理結構化與非結構化資料</p>
+<p>主要差異通常在於特徵提取的方式</p>
+<h3 id="171-傳統機器學習">1.7.1. 傳統機器學習</h3>
+<p>傳統機器學習常用於結構化資料</p>
+<p>例如：</p>
+<ul>
+<li>房價預測</li>
+<li>銷售量預測</li>
+<li>金融資料分析</li>
+<li>顧客分類</li>
+</ul>
+<p>基本流程：</p>
+<div>
+        <pre><code class="text hljs raw">結構化資料
+    ↓
+資料前處理
+    ↓
+特徵工程
+    ↓
+傳統機器學習模型
+    ↓
+預測結果
+</code></pre>
+      </div>
+<p>傳統機器學習也可以處理非結構化資料，但通常需要先進行特徵提取</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">原始文字
+    ↓
+TF-IDF 特徵提取
+    ↓
+數值特徵
+    ↓
+傳統機器學習模型
+    ↓
+分類結果
+</code></pre>
+      </div>
+<p>因此不能認為傳統機器學習只能處理結構化資料</p>
+<h3 id="172-深度學習">1.7.2. 深度學習</h3>
+<p>深度學習可以處理結構化與非結構化資料</p>
+<p>例如：</p>
+<ul>
+<li>表格資料</li>
+<li>圖片</li>
+<li>文字</li>
+<li>音訊</li>
+<li>影片</li>
+</ul>
+<p>深度學習可以透過神經網路，在訓練過程中學習資料的特徵表示</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">原始圖片
+    ↓
+資料前處理
+    ↓
+深度神經網路
+    ↓
+學習影像特徵
+    ↓
+分類結果
+</code></pre>
+      </div>
+<p>相較於部分傳統機器學習方法，深度學習通常可以減少人工設計特徵的需求</p>
+<p>但不代表深度學習完全不需要資料前處理，也不代表一定比傳統機器學習準確</p>
+<hr><h2 id="18-機器學習模型（Model）">1.8. 機器學習模型（Model）</h2>
+<p>模型是機器學習系統中，負責將輸入資料轉換成預測結果的數學或計算結構</p>
+<p>可以使用函數表示：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=f(x;\theta)
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(x\)</span>：輸入資料</li>
+<li><span class="mathjax raw">\(f\)</span>：模型使用的函數</li>
+<li><span class="mathjax raw">\(\theta\)</span>：模型需要學習的參數</li>
+<li><span class="mathjax raw">\(\hat{y}\)</span>：模型的預測結果</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+房屋面積 = 30 坪
+
+模型預測：
+
+房價 = 900 萬元
+</code></pre>
+      </div>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=900
+\]</span></p>
+<p>其中：</p>
+<p><span class="mathjax raw">\[
+y
+\]</span></p>
+<p>通常表示真實值</p>
+<p>而：</p>
+<p><span class="mathjax raw">\[
+\hat{y}
+\]</span></p>
+<p>表示模型預測值</p>
+<p>不同模型可能使用不同的數學結構，即使使用相同資料，也可能得到不同的預測結果</p>
+<hr><h2 id="19-機器學習的主要流程">1.9. 機器學習的主要流程</h2>
+<h3 id="191-資料蒐集（Data-Collection）">1.9.1. 資料蒐集（Data Collection）</h3>
+<p>取得與預測目標相關的資料</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">房屋面積
+房屋價格
+房屋屋齡
+房屋地點
+</code></pre>
+      </div>
+<p>資料可能來自：</p>
+<ul>
+<li>CSV</li>
+<li>Excel</li>
+<li>資料庫</li>
+<li>API</li>
+<li>公開資料集</li>
+</ul>
+<p>資料品質與代表性會直接影響模型的學習結果</p>
+<h3 id="192-資料前處理（Data-Preprocessing）">1.9.2. 資料前處理（Data Preprocessing）</h3>
+<p>原始資料可能包含：</p>
+<ul>
+<li>遺漏值</li>
+<li>重複資料</li>
+<li>不正確的資料</li>
+<li>格式不一致的資料</li>
+</ul>
+<p>因此通常需要先進行資料清理與轉換</p>
+<div>
+        <pre><code class="text hljs raw">原始資料
+    ↓
+檢查資料
+    ↓
+清理資料
+    ↓
+資料轉換
+    ↓
+準備訓練資料
+</code></pre>
+      </div>
+<p>詳細方法已在前面的「Python 資料處理與分析」筆記介紹</p>
+<h3 id="193-模型選擇（Model-Selection）">1.9.3. 模型選擇（Model Selection）</h3>
+<p>不同問題需要使用不同類型的模型</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">預測房價
+→ 回歸模型
+
+預測收入類別
+→ 分類模型
+</code></pre>
+      </div>
+<p>模型的選擇需要考慮資料特性與預測目標</p>
+<h3 id="194-模型訓練（Model-Training）">1.9.4. 模型訓練（Model Training）</h3>
+<p>模型訓練是讓演算法根據資料學習適當的參數或規則</p>
+<p>不同模型的訓練方式不一定相同</p>
+<p>例如：</p>
+<ul>
+<li>有些模型透過數學方法求解參數</li>
+<li>有些模型透過反覆最佳化調整參數</li>
+<li>有些模型透過資料分割建立判斷規則</li>
+</ul>
+<h3 id="195-模型預測（Prediction）">1.9.5. 模型預測（Prediction）</h3>
+<p>模型訓練完成後，可以接收新的資料並產生預測結果</p>
+<div>
+        <pre><code class="text hljs raw">新的輸入資料
+      ↓
+訓練完成的模型
+      ↓
+模型進行運算
+      ↓
+預測結果
+</code></pre>
+      </div>
+<p>模型的預測結果不一定等於真實答案</p>
+<hr><h2 id="110-特徵（Feature）與標籤（Label）">1.10. 特徵（Feature）與標籤（Label）</h2>
+<p>在監督式學習中，資料通常分成特徵與標籤</p>
+<p><strong>特徵（Feature）</strong></p>
+<p>模型使用的輸入資訊</p>
+<p><strong>標籤（Label）</strong></p>
+<p>模型需要學習預測的真實答案</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>面積</th>
+<th>屋齡</th>
+<th>房價</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>10</td>
+<td>600</td>
+</tr>
+<tr>
+<td>30</td>
+<td>5</td>
+<td>900</td>
+</tr>
+<tr>
+<td>40</td>
+<td>15</td>
+<td>1200</td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<div>
+        <pre><code class="text hljs raw">面積 → 特徵
+屋齡 → 特徵
+房價 → 標籤
+</code></pre>
+      </div>
+<p>通常使用：</p>
+<p><span class="mathjax raw">\[
+X
+\]</span></p>
+<p>表示特徵矩陣</p>
+<p>使用：</p>
+<p><span class="mathjax raw">\[
+y
+\]</span></p>
+<p>表示真實標籤或目標值</p>
+<p>使用：</p>
+<p><span class="mathjax raw">\[
+\hat{y}
+\]</span></p>
+<p>表示模型的預測結果</p>
+<hr><h2 id="111-模型參數與超參數">1.11. 模型參數與超參數</h2>
+<p>模型參數（Parameters）是模型透過資料學習得到的數值</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=wx+b
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(w\)</span>：權重（Weight）</li>
+<li><span class="mathjax raw">\(b\)</span>：偏差（Bias）</li>
+</ul>
+<p>這兩個數值是模型參數</p>
+<p>超參數（Hyperparameters）則是用來控制模型架構或訓練方式的設定</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">樹模型最大深度
+神經網路學習率
+神經網路層數
+</code></pre>
+      </div>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型參數</td>
+<td>根據訓練資料學習得到</td>
+</tr>
+<tr>
+<td>超參數</td>
+<td>在訓練前設定，或透過模型選擇程序決定</td>
+</tr>
+</tbody>
+</table>
+<hr><h1 id="2-機器學習、深度學習與傳統程式設計的區別">2. 機器學習、深度學習與傳統程式設計的區別</h1>
+<p>傳統程式設計（Traditional Programming）、機器學習（Machine Learning）與深度學習（Deep Learning）都是利用電腦解決問題的方法</p>
+<p>三者的主要差異，在於如何建立處理資料的規則</p>
+<ul>
+<li>傳統程式設計：由開發者明確定義規則</li>
+<li>機器學習：透過資料學習模型中的規律</li>
+<li>深度學習：使用多層神經網路學習特徵與模型參數</li>
+</ul>
+<p>深度學習本身就是機器學習的一個分支</p>
+<hr><h2 id="21-傳統程式設計（Traditional-Programming）">2.1. 傳統程式設計（Traditional Programming）</h2>
+<p>傳統程式設計由程式設計師明確指定規則，再由電腦依照規則執行</p>
+<p>基本流程：</p>
+<div>
+        <pre><code class="text hljs raw">輸入資料
+    +
+人工定義規則
+    ↓
+程式執行
+    ↓
+輸出結果
+</code></pre>
+      </div>
+<p>例如：</p>
+<p>判斷數字是否為偶數</p>
+<div>
+        <pre><code class="python hljs raw">n = 10
+
+if n % 2 == 0:
+    print("偶數")
+else:
+    print("奇數")
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">偶數
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">n % 2 == 0
+</code></pre>
+      </div>
+<p>是開發者事先定義的規則</p>
+<p>電腦並沒有透過資料學習這個判斷條件</p>
+<p>傳統程式設計適合規則明確的問題</p>
+<p>例如：</p>
+<ul>
+<li>排序演算法</li>
+<li>搜尋演算法</li>
+<li>數學計算</li>
+<li>資料庫操作</li>
+<li>檔案處理</li>
+</ul>
+<hr><h2 id="22-機器學習（Machine-Learning）">2.2. 機器學習（Machine Learning）</h2>
+<p>機器學習利用資料與演算法學習模型，而不是由開發者人工指定所有預測規則</p>
+<p>基本流程：</p>
+<div>
+        <pre><code class="text hljs raw">訓練資料
+    +
+學習演算法
+    ↓
+模型訓練
+    ↓
+學習資料規律
+    ↓
+產生模型
+    ↓
+輸入新資料
+    ↓
+預測結果
+</code></pre>
+      </div>
+<p>例如：</p>
+<p>希望判斷電子郵件是否為垃圾郵件</p>
+<p>傳統程式設計可能使用：</p>
+<div>
+        <pre><code class="text hljs raw">如果包含指定關鍵字
+→ 判定為垃圾郵件
+</code></pre>
+      </div>
+<p>而機器學習可以利用大量已標記的郵件資料，學習文字特徵與分類結果之間的關係</p>
+<p>但模型仍然可能產生錯誤的預測結果</p>
+<hr><h2 id="23-深度學習（Deep-Learning）">2.3. 深度學習（Deep Learning）</h2>
+<p>深度學習是機器學習的一個分支</p>
+<p>主要使用具有多層結構的人工神經網路（Artificial Neural Network）進行學習</p>
+<p>基本流程：</p>
+<div>
+        <pre><code class="text hljs raw">輸入資料
+    ↓
+神經網路
+    ↓
+多層特徵轉換
+    ↓
+輸出結果
+</code></pre>
+      </div>
+<p>例如影像辨識：</p>
+<div>
+        <pre><code class="text hljs raw">輸入圖片
+    ↓
+神經網路處理
+    ↓
+學習影像特徵
+    ↓
+整合特徵
+    ↓
+分類結果
+</code></pre>
+      </div>
+<p>深度學習可以透過多層神經網路學習複雜的特徵表示</p>
+<p>常見架構包括：</p>
+<ul>
+<li>CNN（卷積神經網路）</li>
+<li>RNN（循環神經網路）</li>
+<li>LSTM（長短期記憶網路）</li>
+<li>Transformer</li>
+</ul>
+<p>不過，深度學習通常需要較多運算資源，而且不一定適合所有問題</p>
+<hr><h2 id="24-三者的主要差異">2.4. 三者的主要差異</h2>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>傳統程式設計</th>
+<th>傳統機器學習</th>
+<th>深度學習</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心方法</td>
+<td>人工定義規則</td>
+<td>從資料學習模型</td>
+<td>使用多層神經網路</td>
+</tr>
+<tr>
+<td>規則來源</td>
+<td>開發者</td>
+<td>訓練資料與演算法</td>
+<td>訓練資料與神經網路</td>
+</tr>
+<tr>
+<td>是否需要訓練</td>
+<td>通常不需要</td>
+<td>通常需要</td>
+<td>通常需要</td>
+</tr>
+<tr>
+<td>特徵工程</td>
+<td>視需求而定</td>
+<td>經常重要</td>
+<td>可自動學習部分特徵</td>
+</tr>
+<tr>
+<td>資料需求</td>
+<td>依任務而定</td>
+<td>依模型而定</td>
+<td>複雜模型通常需要較多資料</td>
+</tr>
+<tr>
+<td>運算資源</td>
+<td>依演算法而定</td>
+<td>常使用 CPU</td>
+<td>大型模型常使用 GPU</td>
+</tr>
+<tr>
+<td>可解釋性</td>
+<td>規則通常容易追蹤</td>
+<td>依模型而定</td>
+<td>複雜模型通常較難解釋</td>
+</tr>
+<tr>
+<td>常見用途</td>
+<td>明確規則與演算法</td>
+<td>表格資料預測</td>
+<td>圖片、語音、文字處理</td>
+</tr>
+</tbody>
+</table>
+<p>深度學習不一定比傳統機器學習準確</p>
+<p>不同資料與任務可能適合不同的方法</p>
+<hr><h2 id="25-三者的相似之處">2.5. 三者的相似之處</h2>
+<h3 id="251-都需要演算法">2.5.1. 都需要演算法</h3>
+<p>三者都需要透過演算法處理資料</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">傳統程式：
+排序、搜尋、數學計算
+
+機器學習：
+參數學習、資料分類
+
+深度學習：
+神經網路運算、參數更新
+</code></pre>
+      </div>
+<h3 id="252-都需要程式設計">2.5.2. 都需要程式設計</h3>
+<p>機器學習與深度學習仍然需要透過程式設計完成：</p>
+<ul>
+<li>資料讀取</li>
+<li>資料處理</li>
+<li>模型建立</li>
+<li>流程控制</li>
+<li>錯誤處理</li>
+<li>系統部署</li>
+</ul>
+<h3 id="253-都可能使用數學">2.5.3. 都可能使用數學</h3>
+<p>三者都可能使用：</p>
+<ul>
+<li>代數</li>
+<li>函數</li>
+<li>統計</li>
+<li>機率</li>
+<li>線性代數</li>
+<li>微積分</li>
+</ul>
+<p>不同任務對數學的需求程度不同</p>
+<hr><h2 id="26-三者在實際系統中的關係">2.6. 三者在實際系統中的關係</h2>
+<p>實際軟體系統可以同時使用傳統程式設計與機器學習</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">使用者輸入資料
+        ↓
+傳統程式檢查輸入
+        ↓
+資料前處理
+        ↓
+機器學習模型
+        ↓
+產生預測結果
+        ↓
+傳統程式處理結果
+        ↓
+顯示給使用者
+</code></pre>
+      </div>
+<p>因此三者不是互相排斥的技術，而是可以依照需求搭配使用的方法</p>
+<hr><h1 id="3-回歸-or-分類（Regression-vs-Classification）">3. 回歸 or 分類（Regression vs Classification）</h1>
+<p>回歸（Regression）與分類（Classification）是監督式機器學習中常見的兩種任務</p>
+<p>兩者都使用具有正確答案的資料進行學習</p>
+<p><strong>主要差異在於預測目標的類型</strong></p>
+<ul>
+<li>回歸：預測連續數值</li>
+<li>分類：預測資料所屬的類別</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">預測房屋價格是多少
+→ 回歸
+
+預測房屋屬於高價或低價
+→ 分類
+</code></pre>
+      </div>
+<p>因此，同一份資料可能因為預測目標不同，而使用不同類型的模型</p>
+<hr><h2 id="31-回歸（Regression）">3.1. 回歸（Regression）</h2>
+<p>回歸是監督式學習的一種任務，主要用來預測連續數值</p>
+<p>例如：</p>
+<ul>
+<li>房價預測</li>
+<li>氣溫預測</li>
+<li>銷售量預測</li>
+<li>年收入金額預測</li>
+</ul>
+<h3 id="311-房價預測範例">3.1.1. 房價預測範例</h3>
+<p>假設希望根據房屋面積預測房價</p>
+<table>
+<thead>
+<tr>
+<th>房屋面積（坪）</th>
+<th>房價（萬元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>600</td>
+</tr>
+<tr>
+<td>30</td>
+<td>900</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1500</td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<div>
+        <pre><code class="text hljs raw">輸入特徵 X：
+房屋面積
+
+目標值 y：
+房屋價格
+</code></pre>
+      </div>
+<p>模型需要學習房屋面積與價格之間的關係</p>
+<p>例如這份假設資料可以表示成：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=30x
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(x\)</span>：房屋面積</li>
+<li><span class="mathjax raw">\(\hat{y}\)</span>：預測房價，單位為萬元</li>
+<li><span class="mathjax raw">\(30\)</span>：每坪對應的價格係數</li>
+</ul>
+<p>假設輸入：</p>
+<p><span class="mathjax raw">\[
+x=35
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=30\times35=1050
+\]</span></p>
+<p>預測結果：</p>
+<div>
+        <pre><code class="text hljs raw">1050 萬元
+</code></pre>
+      </div>
+<p>這個結果是一個具體的數值，而不是分類標籤</p>
+<p>因此屬於回歸問題</p>
+<h3 id="312-回歸模型的輸出特性">3.1.2. 回歸模型的輸出特性</h3>
+<p>回歸模型通常輸出連續數值</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">500
+750.5
+1200
+1680.8
+</code></pre>
+      </div>
+<p>這些數字可以表示：</p>
+<div>
+        <pre><code class="text hljs raw">房價
+收入
+溫度
+銷售金額
+</code></pre>
+      </div>
+<p>回歸模型不一定只能使用直線表示</p>
+<p>例如資料之間可能存在曲線關係，因此不同回歸模型可以使用不同的數學結構</p>
+<hr><h2 id="32-分類（Classification）">3.2. 分類（Classification）</h2>
+<p>分類同樣是監督式學習的一種任務，但主要目的是預測資料所屬的類別</p>
+<p>例如：</p>
+<ul>
+<li>收入等級分類</li>
+<li>垃圾郵件分類</li>
+<li>疾病檢測</li>
+<li>圖片類別辨識</li>
+</ul>
+<h3 id="321-收入分類範例">3.2.1. 收入分類範例</h3>
+<p>假設希望根據個人資料，判斷年收入是否超過 100 萬元</p>
+<p>訓練資料：</p>
+<table>
+<thead>
+<tr>
+<th>年齡</th>
+<th>每週工作時數</th>
+<th>學歷</th>
+<th>年收入是否超過 100 萬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>40</td>
+<td>大學</td>
+<td>否</td>
+</tr>
+<tr>
+<td>35</td>
+<td>50</td>
+<td>碩士</td>
+<td>是</td>
+</tr>
+<tr>
+<td>28</td>
+<td>35</td>
+<td>大學</td>
+<td>否</td>
+</tr>
+<tr>
+<td>45</td>
+<td>55</td>
+<td>碩士</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>輸入特徵：</p>
+<div>
+        <pre><code class="text hljs raw">年齡
+每週工作時數
+學歷
+</code></pre>
+      </div>
+<p>目標標籤：</p>
+<div>
+        <pre><code class="text hljs raw">年收入是否超過 100 萬元
+</code></pre>
+      </div>
+<p>可以將標籤編碼成：</p>
+<div>
+        <pre><code class="text hljs raw">0 = 未超過 100 萬元
+1 = 超過 100 萬元
+</code></pre>
+      </div>
+<p>假設輸入新的資料：</p>
+<div>
+        <pre><code class="text hljs raw">年齡：32 歲
+每週工作：45 小時
+學歷：碩士
+</code></pre>
+      </div>
+<p>模型可能預測：</p>
+<div>
+        <pre><code class="text hljs raw">1
+</code></pre>
+      </div>
+<p>代表模型認為此人屬於年收入超過 100 萬元的類別</p>
+<p>注意：</p>
+<p>這裡的 <code>1</code> 是分類標籤，不是模型預測的收入金額</p>
+<hr><h2 id="33-二元分類（Binary-Classification）">3.3. 二元分類（Binary Classification）</h2>
+<p>二元分類是指模型需要在兩個類別之間進行預測</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">0 = 否
+1 = 是
+</code></pre>
+      </div>
+<p>常見任務：</p>
+<ul>
+<li>是否為垃圾郵件</li>
+<li>是否患有疾病</li>
+<li>是否超過收入門檻</li>
+<li>是否發生某個事件</li>
+</ul>
+<p>數學上可以表示為：</p>
+<p><span class="mathjax raw">\[
+y\in\{0,1\}
+\]</span></p>
+<p>其中：</p>
+<p><span class="mathjax raw">\[
+y=0
+\]</span></p>
+<p>代表第一個類別</p>
+<p><span class="mathjax raw">\[
+y=1
+\]</span></p>
+<p>代表第二個類別</p>
+<p>即使使用 0 和 1 表示標籤，這仍然是分類問題</p>
+<hr><h2 id="34-多類別分類（Multiclass-Classification）">3.4. 多類別分類（Multiclass Classification）</h2>
+<p>分類不一定只有兩個類別</p>
+<p>如果需要從三個或更多互斥類別中選擇一個結果，就稱為多類別分類</p>
+<p>例如：</p>
+<p>將收入分成三個區間</p>
+<table>
+<thead>
+<tr>
+<th>類別</th>
+<th>收入區間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>未滿 50 萬元</td>
+</tr>
+<tr>
+<td>1</td>
+<td>50 萬元以上，未滿 100 萬元</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100 萬元以上</td>
+</tr>
+</tbody>
+</table>
+<p>模型輸出的結果可能是：</p>
+<div>
+        <pre><code class="text hljs raw">0
+1
+2
+</code></pre>
+      </div>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">輸入個人資料
+      ↓
+分類模型
+      ↓
+預測類別：2
+</code></pre>
+      </div>
+<p>代表模型預測此人屬於第三個收入區間</p>
+<p>類別編號不代表數值大小之間一定具有數學關係</p>
+<hr><h2 id="35-回歸與分類的主要差異">3.5. 回歸與分類的主要差異</h2>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>回歸（Regression）</th>
+<th>分類（Classification）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要目的</td>
+<td>預測連續數值</td>
+<td>預測類別</td>
+</tr>
+<tr>
+<td>目標資料</td>
+<td>數值</td>
+<td>類別標籤</td>
+</tr>
+<tr>
+<td>輸出結果</td>
+<td>具體數值</td>
+<td>類別</td>
+</tr>
+<tr>
+<td>範例</td>
+<td>預測房價</td>
+<td>預測收入類別</td>
+</tr>
+<tr>
+<td>輸出示例</td>
+<td>1050 萬元</td>
+<td>高收入</td>
+</tr>
+<tr>
+<td>監督式學習</td>
+<td>是</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>例如使用相同的個人資料：</p>
+<p><strong>回歸問題：</strong></p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+年齡
+學歷
+工作時數
+工作年資
+
+       ↓
+
+回歸模型
+
+       ↓
+
+預測年收入：
+
+120 萬元
+</code></pre>
+      </div>
+<p><strong>分類問題：</strong></p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+年齡
+學歷
+工作時數
+工作年資
+
+       ↓
+
+分類模型
+
+       ↓
+
+預測收入類別：
+
+高收入
+</code></pre>
+      </div>
+<p>兩者的輸入資料可以相同，但因為預測目標不同，因此需要使用不同類型的模型</p>
+<hr><h2 id="36-如何判斷回歸或分類">3.6. 如何判斷回歸或分類</h2>
+<p>判斷方法是觀察模型需要預測什麼</p>
+<h3 id="361-預測數值">3.6.1. 預測數值</h3>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">房價：1200 萬元
+收入：85 萬元
+溫度：28.5°C
+</code></pre>
+      </div>
+<p>這些任務通常屬於回歸</p>
+<p>因為模型需要預測連續數值</p>
+<h3 id="362-預測類別">3.6.2. 預測類別</h3>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">房價：高價或低價
+收入：高收入或低收入
+郵件：正常或垃圾郵件
+</code></pre>
+      </div>
+<p>這些任務屬於分類</p>
+<p>因為模型需要判斷資料所屬的類別</p>
+<h3 id="363-數字不一定代表回歸">3.6.3. 數字不一定代表回歸</h3>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">0 = 貓
+1 = 狗
+2 = 鳥
+</code></pre>
+      </div>
+<p>即使標籤使用數字表示，仍然是分類問題</p>
+<p>因為這些數字只是類別編號</p>
+<p>不能只根據資料是不是數字，決定要使用回歸還是分類</p>
+<hr><h1 id="4-機器學習套件-Scikit-learn">4. 機器學習套件 Scikit-learn</h1>
+<p>Scikit-learn（又稱 sklearn）是 Python 常用的開源機器學習套件</p>
+<p>提供多種機器學習演算法與資料處理工具，讓開發者不需要從零實作所有機器學習演算法，就能建立、訓練及使用模型</p>
+<p>Scikit-learn 主要提供：</p>
+<ul>
+<li>回歸（Regression）</li>
+<li>分類（Classification）</li>
+<li>分群（Clustering）</li>
+<li>資料前處理（Preprocessing）</li>
+<li>特徵選擇（Feature Selection）</li>
+<li>降維（Dimensionality Reduction）</li>
+<li>模型選擇（Model Selection）</li>
+<li>模型評估（Model Evaluation）</li>
+</ul>
+<p>Scikit-learn 主要用於傳統機器學習</p>
+<p>深度學習通常會使用 PyTorch、TensorFlow 等框架</p>
+<hr><h2 id="41-Scikit-learn-的安裝與匯入">4.1. Scikit-learn 的安裝與匯入</h2>
+<p>安裝：</p>
+<div>
+        <pre><code class="bash hljs raw">pip install scikit-learn
+</code></pre>
+      </div>
+<p>也可以使用：</p>
+<div>
+        <pre><code class="bash hljs raw">python -m pip install scikit-learn
+</code></pre>
+      </div>
+<p>安裝完成後：</p>
+<div>
+        <pre><code class="python hljs raw">import sklearn
+</code></pre>
+      </div>
+<p>查看版本：</p>
+<div>
+        <pre><code class="python hljs raw">print(sklearn.__version__)
+</code></pre>
+      </div>
+<p>注意：</p>
+<p>安裝名稱：</p>
+<div>
+        <pre><code class="text hljs raw">scikit-learn
+</code></pre>
+      </div>
+<p>匯入名稱：</p>
+<div>
+        <pre><code class="text hljs raw">sklearn
+</code></pre>
+      </div>
+<p>Scikit-learn 通常會根據所需功能，從對應模組匯入類別</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.linear_model import LinearRegression
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>sklearn</code>：套件名稱</li>
+<li><code>linear_model</code>：線性模型模組</li>
+<li><code>LinearRegression</code>：線性回歸模型類別</li>
+</ul>
+<hr><h2 id="42-Scikit-learn-的回歸與分類模型">4.2. Scikit-learn 的回歸與分類模型</h2>
+<p>Scikit-learn 提供多種回歸模型與分類模型</p>
+<p>雖然這些模型使用不同的數學原理，但通常都能透過相似的 API 進行訓練與預測</p>
+<p>最常見的是：</p>
+<div>
+        <pre><code class="python hljs raw">fit()
+</code></pre>
+      </div>
+<p>和：</p>
+<div>
+        <pre><code class="python hljs raw">predict()
+</code></pre>
+      </div>
+<p>但在選擇模型之前，必須先確認任務屬於回歸還是分類</p>
+<h3 id="421-回歸模型（Regressor）">4.2.1. 回歸模型（Regressor）</h3>
+<p>回歸模型用來預測連續數值</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">房價
+收入金額
+銷售額
+溫度
+</code></pre>
+      </div>
+<p>常見的 Scikit-learn 回歸模型：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>英文名稱</th>
+<th>Scikit-learn 類別</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>線性回歸</td>
+<td>Linear Regression</td>
+<td><code>LinearRegression</code></td>
+</tr>
+<tr>
+<td>支援向量回歸</td>
+<td>Support Vector Regression</td>
+<td><code>SVR</code></td>
+</tr>
+<tr>
+<td>決策樹回歸</td>
+<td>Decision Tree Regression</td>
+<td><code>DecisionTreeRegressor</code></td>
+</tr>
+<tr>
+<td>隨機森林回歸</td>
+<td>Random Forest Regression</td>
+<td><code>RandomForestRegressor</code></td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.linear_model import LinearRegression
+</code></pre>
+      </div>
+<p>代表匯入線性回歸模型</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.svm import SVR
+</code></pre>
+      </div>
+<p>代表匯入支援向量回歸模型</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.ensemble import RandomForestRegressor
+</code></pre>
+      </div>
+<p>代表匯入隨機森林回歸模型</p>
+<p>這些模型都屬於回歸模型</p>
+<p>它們的共同特性是：</p>
+<p><strong>預測結果主要是連續數值，而不是類別標籤</strong></p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+房屋面積 = 35 坪
+
+        ↓
+
+回歸模型
+
+        ↓
+
+輸出：
+
+1050.5 萬元
+</code></pre>
+      </div>
+<p>模型預測的是房屋價格，而不是房屋的價格類別</p>
+<hr><h3 id="422-分類模型（Classifier）">4.2.2. 分類模型（Classifier）</h3>
+<p>分類模型用來預測資料所屬的類別</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">垃圾郵件或正常郵件
+
+高收入或低收入
+
+患病或未患病
+</code></pre>
+      </div>
+<p>常見的 Scikit-learn 分類模型：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>英文名稱</th>
+<th>Scikit-learn 類別</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邏輯斯回歸</td>
+<td>Logistic Regression</td>
+<td><code>LogisticRegression</code></td>
+</tr>
+<tr>
+<td>支援向量分類</td>
+<td>Support Vector Classification</td>
+<td><code>SVC</code></td>
+</tr>
+<tr>
+<td>決策樹分類</td>
+<td>Decision Tree Classification</td>
+<td><code>DecisionTreeClassifier</code></td>
+</tr>
+<tr>
+<td>隨機森林分類</td>
+<td>Random Forest Classification</td>
+<td><code>RandomForestClassifier</code></td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.linear_model import LogisticRegression
+</code></pre>
+      </div>
+<p>代表匯入邏輯斯回歸分類模型</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.svm import SVC
+</code></pre>
+      </div>
+<p>代表匯入支援向量分類器</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.ensemble import RandomForestClassifier
+</code></pre>
+      </div>
+<p>代表匯入隨機森林分類器</p>
+<p>這些模型都屬於分類模型</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">輸入：
+
+年齡 = 35
+每週工作時數 = 50
+
+        ↓
+
+分類模型
+
+        ↓
+
+輸出：
+
+1
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="text hljs raw">0 = 低收入
+1 = 高收入
+</code></pre>
+      </div>
+<p>模型輸出的是類別標籤，而不是實際收入金額</p>
+<hr><h3 id="423-模型名稱中的-Regressor-與-Classifier">4.2.3. 模型名稱中的 <code>Regressor</code> 與 <code>Classifier</code></h3>
+<p>Scikit-learn 許多模型會使用類別名稱區分任務</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">RandomForestRegressor
+</code></pre>
+      </div>
+<p>代表：</p>
+<div>
+        <pre><code class="text hljs raw">隨機森林回歸
+</code></pre>
+      </div>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">RandomForestClassifier
+</code></pre>
+      </div>
+<p>代表：</p>
+<div>
+        <pre><code class="text hljs raw">隨機森林分類
+</code></pre>
+      </div>
+<p>兩者都屬於隨機森林模型，但解決的任務不同</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">RandomForest
+│
+├── RandomForestRegressor
+│   └── 預測連續數值
+│
+└── RandomForestClassifier
+    └── 預測類別
+</code></pre>
+      </div>
+<p>同樣地：</p>
+<div>
+        <pre><code class="python hljs raw">SVR
+</code></pre>
+      </div>
+<p>代表支援向量回歸</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">SVC
+</code></pre>
+      </div>
+<p>代表支援向量分類</p>
+<p>需要注意：</p>
+<p>不是所有模型都直接在名稱後面加入 <code>Regressor</code> 或 <code>Classifier</code></p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">LinearRegression
+</code></pre>
+      </div>
+<p>是回歸模型</p>
+<p>但：</p>
+<div>
+        <pre><code class="python hljs raw">LogisticRegression
+</code></pre>
+      </div>
+<p>雖然名稱包含 <code>Regression</code>，實際上卻是分類模型</p>
+<p>因此不能只靠模型名稱中的 <code>Regression</code> 判斷模型用途</p>
+<hr><h2 id="43-Scikit-learn-的模組架構">4.3. Scikit-learn 的模組架構</h2>
+<p>Scikit-learn 將不同功能分類到不同模組中</p>
+<table>
+<thead>
+<tr>
+<th>模組</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sklearn.linear_model</code></td>
+<td>線性模型</td>
+</tr>
+<tr>
+<td><code>sklearn.svm</code></td>
+<td>支援向量回歸與分類</td>
+</tr>
+<tr>
+<td><code>sklearn.ensemble</code></td>
+<td>隨機森林等集成學習模型</td>
+</tr>
+<tr>
+<td><code>sklearn.tree</code></td>
+<td>決策樹</td>
+</tr>
+<tr>
+<td><code>sklearn.neighbors</code></td>
+<td>K 最近鄰</td>
+</tr>
+<tr>
+<td><code>sklearn.cluster</code></td>
+<td>分群演算法</td>
+</tr>
+<tr>
+<td><code>sklearn.preprocessing</code></td>
+<td>資料前處理</td>
+</tr>
+<tr>
+<td><code>sklearn.model_selection</code></td>
+<td>模型選擇與資料切分</td>
+</tr>
+<tr>
+<td><code>sklearn.metrics</code></td>
+<td>模型表現評估</td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.svm import SVR
+</code></pre>
+      </div>
+<p>代表從：</p>
+<div>
+        <pre><code class="text hljs raw">sklearn.svm
+</code></pre>
+      </div>
+<p>模組匯入：</p>
+<div>
+        <pre><code class="text hljs raw">SVR
+</code></pre>
+      </div>
+<p>模型</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.svm import SVC
+</code></pre>
+      </div>
+<p>代表匯入分類模型</p>
+<p>同一個模組中可能包含不同用途的模型</p>
+<p>因此必須根據實際任務選擇適合的類別</p>
+<hr><h2 id="44-Estimator-估計器">4.4. Estimator 估計器</h2>
+<p>Estimator（估計器）是 Scikit-learn 的核心概念之一</p>
+<p>它通常是一個可以根據資料學習參數的物件</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">LinearRegression()
+</code></pre>
+      </div>
+<p>負責建立線性回歸模型物件</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">model
+</code></pre>
+      </div>
+<p>是儲存模型物件的變數</p>
+<p>此時模型只是被建立，還沒有使用訓練資料進行學習</p>
+<p>基本流程：</p>
+<div>
+        <pre><code class="text hljs raw">選擇模型
+    ↓
+建立模型物件
+    ↓
+準備訓練資料
+    ↓
+fit()
+    ↓
+模型完成訓練
+    ↓
+predict()
+    ↓
+預測結果
+</code></pre>
+      </div>
+<p>Scikit-learn 不同模型通常具有一致的操作介面</p>
+<p>但不是所有 Estimator 都具有 <code>predict()</code>，例如部分資料轉換器主要使用 <code>transform()</code></p>
+<hr><h2 id="45-fit-模型訓練">4.5. <code>fit()</code> 模型訓練</h2>
+<p><code>fit()</code> 是 Scikit-learn 中常見的模型訓練方法</p>
+<p>對於監督式學習，基本寫法通常為：</p>
+<div>
+        <pre><code class="python hljs raw">model.fit(X, y)
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>model</code>：模型物件</li>
+<li><code>X</code>：輸入特徵</li>
+<li><code>y</code>：真實標籤或目標值</li>
+</ul>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5]
+])
+
+y = np.array([10, 20, 30, 40, 50])
+
+model = LinearRegression()
+
+model.fit(X, y)
+</code></pre>
+      </div>
+<p>這段程式會使用訓練資料建立線性回歸模型</p>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">model.fit(X, y)
+</code></pre>
+      </div>
+<p>代表讓模型根據資料學習適當的參數</p>
+<p>不同演算法的 <code>fit()</code> 內部實作不同，不一定使用相同的訓練方式</p>
+<hr><h2 id="46-predict-模型預測">4.6. <code>predict()</code> 模型預測</h2>
+<p><code>predict()</code> 用來讓已經訓練完成的模型，根據新的輸入資料進行預測</p>
+<p>基本寫法：</p>
+<div>
+        <pre><code class="python hljs raw">model.predict(X_new)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">X_new
+</code></pre>
+      </div>
+<p>代表新的輸入資料</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">prediction = model.predict([[6]])
+
+print(prediction)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[60.]
+</code></pre>
+      </div>
+<p>因為訓練資料具有：</p>
+<div>
+        <pre><code class="text hljs raw">輸入 1 → 10
+輸入 2 → 20
+輸入 3 → 30
+輸入 4 → 40
+輸入 5 → 50
+</code></pre>
+      </div>
+<p>模型學習到這個數值關係後，對輸入 6 進行預測</p>
+<p>也可以一次預測多筆資料：</p>
+<div>
+        <pre><code class="python hljs raw">prediction = model.predict([
+    [6],
+    [7],
+    [8]
+])
+
+print(prediction)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[60. 70. 80.]
+</code></pre>
+      </div>
+<p>需要注意：</p>
+<div>
+        <pre><code class="python hljs raw">model.predict([[6]])
+</code></pre>
+      </div>
+<p>使用兩層中括號，是因為一般 Scikit-learn 表格模型通常要求輸入資料為二維結構</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">[[6]]
+</code></pre>
+      </div>
+<p>代表：</p>
+<div>
+        <pre><code class="text hljs raw">1 筆資料
+1 個特徵
+</code></pre>
+      </div>
+<p>其形狀為：</p>
+<div>
+        <pre><code class="text hljs raw">(1, 1)
+</code></pre>
+      </div>
+<hr><h2 id="47-回歸模型與分類模型的-predict-差異">4.7. 回歸模型與分類模型的 <code>predict()</code> 差異</h2>
+<p>雖然回歸模型與分類模型都可以使用：</p>
+<div>
+        <pre><code class="python hljs raw">fit()
+</code></pre>
+      </div>
+<p>以及：</p>
+<div>
+        <pre><code class="python hljs raw">predict()
+</code></pre>
+      </div>
+<p>但它們的輸出結果不同</p>
+<h3 id="471-回歸模型實作">4.7.1. 回歸模型實作</h3>
+<p>使用線性回歸：</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+
+X = np.array([
+    [20],
+    [30],
+    [40],
+    [50]
+])
+
+y = np.array([
+    600,
+    900,
+    1200,
+    1500
+])
+
+model = LinearRegression()
+
+model.fit(X, y)
+
+prediction = model.predict([[35]])
+
+print(prediction)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[1050.]
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">X
+</code></pre>
+      </div>
+<p>代表房屋面積</p>
+<div>
+        <pre><code class="python hljs raw">y
+</code></pre>
+      </div>
+<p>代表房屋價格</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">model.predict([[35]])
+</code></pre>
+      </div>
+<p>代表預測 35 坪房屋的價格</p>
+<p>最後輸出：</p>
+<div>
+        <pre><code class="text hljs raw">1050 萬元
+</code></pre>
+      </div>
+<p>這是一個連續數值，因此屬於回歸任務</p>
+<hr><h3 id="472-分類模型實作">4.7.2. 分類模型實作</h3>
+<p>使用邏輯斯回歸建立簡單的二元分類模型</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+from sklearn.linear_model import LogisticRegression
+
+X = np.array([
+    [10],
+    [20],
+    [30],
+    [40],
+    [50],
+    [60]
+])
+
+y = np.array([
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+])
+
+model = LogisticRegression()
+
+model.fit(X, y)
+
+prediction = model.predict([[45]])
+
+print(prediction)
+</code></pre>
+      </div>
+<p>預測結果：</p>
+<div>
+        <pre><code class="text hljs raw">[1]
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">X
+</code></pre>
+      </div>
+<p>代表輸入數值</p>
+<div>
+        <pre><code class="python hljs raw">y
+</code></pre>
+      </div>
+<p>代表對應的分類標籤</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">0 = 第一種類別
+1 = 第二種類別
+</code></pre>
+      </div>
+<p>因此：</p>
+<div>
+        <pre><code class="python hljs raw">model.predict([[45]])
+</code></pre>
+      </div>
+<p>不是預測具體數值 45 對應多少金額</p>
+<p>而是判斷這筆資料屬於哪個類別</p>
+<p>這就是分類模型與回歸模型在輸出上的主要差異</p>
+<hr><h2 id="48-Scikit-learn-的資料格式">4.8. Scikit-learn 的資料格式</h2>
+<p>Scikit-learn 中大部分傳統機器學習模型使用：</p>
+<div>
+        <pre><code class="python hljs raw">X
+</code></pre>
+      </div>
+<p>表示特徵矩陣</p>
+<p>通常形狀為：</p>
+<div>
+        <pre><code class="text hljs raw">(樣本數量, 特徵數量)
+</code></pre>
+      </div>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+X = np.array([
+    [170, 60],
+    [180, 80],
+    [160, 50]
+])
+
+print(X.shape)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">(3, 2)
+</code></pre>
+      </div>
+<p>代表：</p>
+<div>
+        <pre><code class="text hljs raw">3 筆資料
+2 個特徵
+</code></pre>
+      </div>
+<p>每一列代表一筆資料</p>
+<p>每一欄代表一個特徵</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">y
+</code></pre>
+      </div>
+<p>通常代表目標值</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">y = np.array([0, 1, 0])
+
+print(y.shape)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">(3,)
+</code></pre>
+      </div>
+<p>代表 3 筆資料對應的標籤</p>
+<p>一般單一目標的監督式學習常使用：</p>
+<div>
+        <pre><code class="text hljs raw">X.shape = (n_samples, n_features)
+
+y.shape = (n_samples,)
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>n_samples</code>：樣本數量</li>
+<li><code>n_features</code>：每筆資料的特徵數量</li>
+</ul>
+<p>回歸與分類模型通常都可以使用這種資料形式</p>
+<p>不同之處是：</p>
+<div>
+        <pre><code class="text hljs raw">回歸：
+
+y = [600, 900, 1200]
+</code></pre>
+      </div>
+<p>代表連續數值</p>
+<p>而：</p>
+<div>
+        <pre><code class="text hljs raw">分類：
+
+y = [0, 1, 0]
+</code></pre>
+      </div>
+<p>代表類別標籤</p>
+<hr><h2 id="49-train_test_split-資料切分">4.9. <code>train_test_split()</code> 資料切分</h2>
+<p>Scikit-learn 提供：</p>
+<div>
+        <pre><code class="python hljs raw">train_test_split()
+</code></pre>
+      </div>
+<p>可以將資料切分成訓練集與測試集</p>
+<p>基本寫法：</p>
+<div>
+        <pre><code class="python hljs raw">from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>X_train</code>：訓練特徵</li>
+<li><code>X_test</code>：測試特徵</li>
+<li><code>y_train</code>：訓練標籤</li>
+<li><code>y_test</code>：測試標籤</li>
+</ul>
+<p>參數：</p>
+<div>
+        <pre><code class="python hljs raw">test_size=0.2
+</code></pre>
+      </div>
+<p>代表將 20% 的資料分配給測試集</p>
+<div>
+        <pre><code class="python hljs raw">random_state=42
+</code></pre>
+      </div>
+<p>代表設定隨機種子，讓切分結果可以重現</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+from sklearn.model_selection import train_test_split
+
+X = np.arange(1, 11).reshape(-1, 1)
+
+y = np.arange(10, 110, 10)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+print(X_train.shape)
+print(X_test.shape)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">(8, 1)
+(2, 1)
+</code></pre>
+      </div>
+<p>因為原本有 10 筆資料</p>
+<p>切分後：</p>
+<div>
+        <pre><code class="text hljs raw">訓練集：8 筆
+測試集：2 筆
+</code></pre>
+      </div>
+<p>需要注意，隨機切分不一定適合時間序列資料</p>
+<p>例如股票價格預測，通常需要保留時間先後順序，以免訓練時取得未來資訊</p>
+<hr><h2 id="410-Scikit-learn-的模型建立流程">4.10. Scikit-learn 的模型建立流程</h2>
+<p>以下使用線性回歸示範建立、訓練及預測的完整流程</p>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
+    [8],
+    [9],
+    [10]
+])
+
+y = np.array([
+    10, 20, 30, 40, 50,
+    60, 70, 80, 90, 100
+])
+
+# 切分資料
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# 建立回歸模型
+model = LinearRegression()
+
+# 訓練模型
+model.fit(X_train, y_train)
+
+# 預測
+predictions = model.predict(X_test)
+
+print("測試資料：", X_test.flatten())
+print("真實答案：", y_test)
+print("預測結果：", predictions)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">LinearRegression()
+</code></pre>
+      </div>
+<p>建立回歸模型物件</p>
+<div>
+        <pre><code class="python hljs raw">model.fit(X_train, y_train)
+</code></pre>
+      </div>
+<p>使用訓練集進行模型訓練</p>
+<div>
+        <pre><code class="python hljs raw">model.predict(X_test)
+</code></pre>
+      </div>
+<p>使用測試資料產生預測結果</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">X_test.flatten()
+</code></pre>
+      </div>
+<p>只是將二維測試資料展平成一維，方便列印</p>
+<p>這個範例使用人工建立的線性資料，主要目的是熟悉 Scikit-learn 的基本操作</p>
+<p>不同的回歸模型與分類模型雖然採用不同的演算法，但通常都可以依照這種基本介面建立模型、訓練及預測</p>
+<h1 id="5-多項式回歸（Polynomial-Regression）">5. 多項式回歸（Polynomial Regression）</h1>
+<p>多項式回歸（Polynomial Regression）是一種回歸分析方法，主要用來描述輸入特徵與目標數值之間的非線性關係</p>
+<p>在前面介紹的線性回歸（Linear Regression）中，模型通常使用直線描述資料之間的關係</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=wx+b
+\]</span></p>
+<p>但在實際情況中，資料不一定呈現直線關係</p>
+<p>例如：</p>
+<ul>
+<li>房屋面積與房價的關係</li>
+<li>車輛速度與煞車距離的關係</li>
+<li>溫度與電力消耗的關係</li>
+</ul>
+<p>這些資料可能呈現彎曲的變化趨勢</p>
+<p>因此，可以使用多項式回歸，讓模型透過多項式函數擬合資料</p>
+<p>多項式回歸可以使用平方、立方或更高次方的特徵，建立比單純直線更有彈性的模型</p>
+<hr><h2 id="51-線性回歸與多項式回歸的差異">5.1. 線性回歸與多項式回歸的差異</h2>
+<p>線性回歸通常使用一次函數表示輸入與輸出之間的關係</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=wx+b
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(x\)</span>：輸入特徵</li>
+<li><span class="mathjax raw">\(w\)</span>：權重</li>
+<li><span class="mathjax raw">\(b\)</span>：偏差</li>
+<li><span class="mathjax raw">\(\hat{y}\)</span>：預測值</li>
+</ul>
+<p>假設：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=2x+1
+\]</span></p>
+<p>當輸入不同的 <span class="mathjax raw">\(x\)</span> 時：</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>預測值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>可以發現，當 <span class="mathjax raw">\(x\)</span> 每增加 1，預測值都固定增加 2</p>
+<p>因此這個函數的圖形是一條直線</p>
+<p>但如果資料呈現曲線關係，例如：</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16</td>
+</tr>
+<tr>
+<td>5</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>可以觀察到：</p>
+<p><span class="mathjax raw">\[
+y=x^2
+\]</span></p>
+<p>這些資料並不符合一次函數的固定變化率</p>
+<p>如果只使用直線擬合，可能無法充分描述資料中的彎曲趨勢</p>
+<p>因此可以使用二次多項式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>讓模型具有描述曲線關係的能力</p>
+<p>需要注意，多項式回歸不一定比線性回歸準確，仍然需要根據資料特性選擇適合的模型</p>
+<hr><h2 id="52-多項式回歸的數學公式">5.2. 多項式回歸的數學公式</h2>
+<p>多項式回歸可以表示成：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_0+w_1x+w_2x^2+\cdots+w_dx^d
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(x\)</span>：輸入特徵</li>
+<li><span class="mathjax raw">\(\hat{y}\)</span>：模型預測值</li>
+<li><span class="mathjax raw">\(w_0\)</span>：常數項，也可以表示成偏差 <span class="mathjax raw">\(b\)</span></li>
+<li><span class="mathjax raw">\(w_1,w_2,\ldots,w_d\)</span>：模型需要學習的權重</li>
+<li><span class="mathjax raw">\(d\)</span>：多項式的最高次數（Degree）</li>
+</ul>
+<p>例如：</p>
+<p>一次多項式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_1x+b
+\]</span></p>
+<p>二次多項式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>三次多項式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_3x^3+w_2x^2+w_1x+b
+\]</span></p>
+<p>四次多項式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_4x^4+w_3x^3+w_2x^2+w_1x+b
+\]</span></p>
+<p>多項式的最高次數越高，模型通常可以表示越複雜的函數形狀</p>
+<p>但這不代表次數越高，模型的預測能力就一定越好</p>
+<hr><h2 id="53-多項式的次數（Degree）">5.3. 多項式的次數（Degree）</h2>
+<p>Degree 是多項式回歸中非常重要的概念</p>
+<p>它代表多項式的最高次方</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=3x+2
+\]</span></p>
+<p>最高次方為：</p>
+<p><span class="mathjax raw">\[
+x^1
+\]</span></p>
+<p>因此是一次多項式</p>
+<p>而：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=2x^2+3x+1
+\]</span></p>
+<p>最高次方為：</p>
+<p><span class="mathjax raw">\[
+x^2
+\]</span></p>
+<p>因此是二次多項式</p>
+<p>同樣地：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=x^3+2x^2+3x+1
+\]</span></p>
+<p>最高次方為：</p>
+<p><span class="mathjax raw">\[
+x^3
+\]</span></p>
+<p>因此是三次多項式</p>
+<h3 id="531-一次多項式">5.3.1. 一次多項式</h3>
+<p>公式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_1x+b
+\]</span></p>
+<p>通常呈現直線關係</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=2x+1
+\]</span></p>
+<p>當 <span class="mathjax raw">\(x\)</span> 增加時，<span class="mathjax raw">\(y\)</span> 會按照固定斜率變化</p>
+<h3 id="532-二次多項式">5.3.2. 二次多項式</h3>
+<p>公式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=x^2
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=2
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=2^2=4
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=3
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=3^2=9
+\]</span></p>
+<p>二次函數的圖形通常呈現拋物線</p>
+<p>如果二次項係數大於 0，拋物線開口向上</p>
+<p>如果二次項係數小於 0，拋物線開口向下</p>
+<h3 id="533-三次多項式">5.3.3. 三次多項式</h3>
+<p>公式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_3x^3+w_2x^2+w_1x+b
+\]</span></p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=x^3-3x
+\]</span></p>
+<p>三次多項式可以表示比二次多項式更複雜的彎曲關係</p>
+<p>根據係數不同，函數可能出現局部極大值與局部極小值</p>
+<p>但是三次多項式不一定會具有兩個轉折點，仍需要根據實際係數判斷</p>
+<hr><h2 id="54-多項式回歸的計算方式">5.4. 多項式回歸的計算方式</h2>
+<p>假設有以下資料：</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+</tr>
+<tr>
+<td>4</td>
+<td>21</td>
+</tr>
+</tbody>
+</table>
+<p>我們可以觀察這些資料可能符合：</p>
+<p><span class="mathjax raw">\[
+y=x^2+x+1
+\]</span></p>
+<p>這是一個二次多項式</p>
+<p>使用公式：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>假設模型學習到：</p>
+<p><span class="mathjax raw">\[
+w_2=1
+\]</span></p>
+<p><span class="mathjax raw">\[
+w_1=1
+\]</span></p>
+<p><span class="mathjax raw">\[
+b=1
+\]</span></p>
+<p>因此：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=x^2+x+1
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=2
+\]</span></p>
+<p>代入：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=2^2+2+1=7
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=3
+\]</span></p>
+<p>代入：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=3^2+3+1=13
+\]</span></p>
+<p>如果希望預測：</p>
+<p><span class="mathjax raw">\[
+x=5
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=5^2+5+1
+\]</span></p>
+<p>得到：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=31
+\]</span></p>
+<p>因此模型預測：</p>
+<div>
+        <pre><code class="text hljs raw">31
+</code></pre>
+      </div>
+<p>這個例子只是使用已知係數說明多項式的計算方式</p>
+<p>真正的多項式回歸會利用訓練資料估計適當的係數，而不是直接由開發者指定所有權重</p>
+<hr><h2 id="55-為什麼多項式回歸仍然屬於線性模型">5.5. 為什麼多項式回歸仍然屬於線性模型</h2>
+<p>雖然多項式回歸可以產生彎曲的函數圖形，但它仍然可以視為對模型參數呈線性的回歸模型</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>雖然包含：</p>
+<p><span class="mathjax raw">\[
+x^2
+\]</span></p>
+<p>但模型需要學習的參數仍然是：</p>
+<p><span class="mathjax raw">\[
+w_2,\ w_1,\ b
+\]</span></p>
+<p>而這些參數在公式中都是一次方</p>
+<p>也就是說，模型對輸入 <span class="mathjax raw">\(x\)</span> 可以是非線性的，但對權重參數仍然是線性的</p>
+<p>可以將：</p>
+<p><span class="mathjax raw">\[
+x
+\]</span></p>
+<p>轉換成新的特徵：</p>
+<p><span class="mathjax raw">\[
+x,\ x^2
+\]</span></p>
+<p>例如原本的輸入：</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>經過二次多項式特徵轉換：</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>x²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>原本只有一個輸入特徵：</p>
+<p><span class="mathjax raw">\[
+x
+\]</span></p>
+<p>現在變成兩個輸入特徵：</p>
+<p><span class="mathjax raw">\[
+x,\ x^2
+\]</span></p>
+<p>模型可以寫成：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_1x+w_2x^2+b
+\]</span></p>
+<p>這就是多項式回歸可以使用線性模型求解方法的原因</p>
+<p>需要注意：</p>
+<p><strong>線性模型中的「線性」，指的是模型對參數的線性關係，不一定代表輸入與輸出的圖形必須是一條直線</strong></p>
+<hr><h2 id="56-多項式回歸的曲線擬合（Curve-Fitting）">5.6. 多項式回歸的曲線擬合（Curve Fitting）</h2>
+<p>曲線擬合（Curve Fitting）是利用數學函數描述資料點之間的關係</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">訓練資料
+    ↓
+選擇多項式次數
+    ↓
+建立多項式形式
+    ↓
+根據資料學習係數
+    ↓
+得到擬合曲線
+</code></pre>
+      </div>
+<p>假設原始資料呈現彎曲趨勢</p>
+<p>如果使用一次函數：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_1x+b
+\]</span></p>
+<p>可能無法描述資料的彎曲變化</p>
+<p>如果使用二次函數：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_2x^2+w_1x+b
+\]</span></p>
+<p>則可以表示拋物線形狀</p>
+<p>若使用更高次數的多項式，模型通常能表示更複雜的曲線</p>
+<p>但曲線越複雜，不一定代表模型越適合預測新的資料</p>
+<hr><h2 id="57-多項式次數與模型複雜度">5.7. 多項式次數與模型複雜度</h2>
+<p>多項式的次數會影響模型能夠表示的函數形狀</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>Degree</th>
+<th>模型形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>一次函數</td>
+</tr>
+<tr>
+<td>2</td>
+<td>二次函數</td>
+</tr>
+<tr>
+<td>3</td>
+<td>三次函數</td>
+</tr>
+<tr>
+<td>4</td>
+<td>四次函數</td>
+</tr>
+<tr>
+<td>5</td>
+<td>五次函數</td>
+</tr>
+</tbody>
+</table>
+<p>一般而言，次數越高，模型可以使用的多項式特徵越多，也就具有更大的表示能力</p>
+<p>但如果模型過於簡單，可能無法學習資料中的重要規律</p>
+<p>反過來，如果模型過於複雜，也可能過度貼合訓練資料中的雜訊</p>
+<h3 id="571-欠擬合（Underfitting）">5.7.1. 欠擬合（Underfitting）</h3>
+<p>欠擬合是指模型過於簡單，無法充分學習資料中的關係</p>
+<p>例如：</p>
+<p>原始資料具有明顯的二次曲線趨勢</p>
+<p>但模型只使用：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=w_1x+b
+\]</span></p>
+<p>這時可能無法充分描述資料</p>
+<p>欠擬合通常會造成：</p>
+<ul>
+<li>訓練資料上的預測誤差較大</li>
+<li>模型無法學習資料中的重要規律</li>
+<li>對新資料的預測表現也可能不好</li>
+</ul>
+<h3 id="572-過度擬合（Overfitting）">5.7.2. 過度擬合（Overfitting）</h3>
+<p>過度擬合是指模型過度配合訓練資料中的細節或雜訊，導致對新資料的預測能力變差</p>
+<p>例如：</p>
+<p>只有少量訓練資料，卻使用非常高次數的多項式</p>
+<p>模型可能產生複雜曲線，甚至通過所有訓練資料點</p>
+<p>但當輸入新的資料時，預測結果可能出現很大的偏差</p>
+<p>過度擬合的常見情況：</p>
+<ul>
+<li>訓練資料表現很好</li>
+<li>新資料的預測表現較差</li>
+<li>模型學習了不具有代表性的雜訊</li>
+</ul>
+<p>因此多項式的次數需要根據資料特性與驗證結果選擇，而不是一味增加次數</p>
+<hr><h2 id="58-多項式回歸的適用情境">5.8. 多項式回歸的適用情境</h2>
+<p>當輸入特徵與目標數值之間存在彎曲的關係，而且可以使用多項式進行合理近似時，可以考慮多項式回歸</p>
+<p>例如：</p>
+<p><strong>車輛速度與煞車距離</strong></p>
+<p>在簡化物理條件下，煞車距離可能近似與速度平方成正比：</p>
+<p><span class="mathjax raw">\[
+d=kv^2
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(d\)</span>：煞車距離</li>
+<li><span class="mathjax raw">\(v\)</span>：車輛速度</li>
+<li><span class="mathjax raw">\(k\)</span>：與路面摩擦、減速度等因素有關的係數</li>
+</ul>
+<p>這種平方關係可以使用二次多項式表示</p>
+<p><strong>溫度與能源消耗</strong></p>
+<p>某些情況下，溫度過低或過高都可能增加能源消耗</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">溫度過低 → 暖氣消耗增加
+
+溫度適中 → 能源消耗較低
+
+溫度過高 → 冷氣消耗增加
+</code></pre>
+      </div>
+<p>這種彎曲趨勢有時可以利用二次多項式近似</p>
+<p>不過，實際資料可能受到多種因素影響，並不保證一定符合多項式關係</p>
+<hr><h2 id="59-多項式回歸的限制">5.9. 多項式回歸的限制</h2>
+<p>多項式回歸雖然可以描述非線性關係，但仍然存在限制</p>
+<p><strong>1. 次數選擇</strong></p>
+<p>次數過低可能無法充分描述資料，次數過高可能造成過度擬合</p>
+<p><strong>2. 對異常值敏感</strong></p>
+<p>使用一般最小平方法擬合多項式時，極端值可能對估計結果產生明顯影響</p>
+<p><strong>3. 高次多項式可能產生數值問題</strong></p>
+<p>隨著次數提高，特徵值可能變得非常大</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+10^2=100
+\]</span></p>
+<p><span class="mathjax raw">\[
+10^5=100000
+\]</span></p>
+<p>這可能增加數值計算的不穩定性</p>
+<p><strong>4. 對訓練範圍以外的預測可能不可靠</strong></p>
+<p>例如：</p>
+<p>模型只使用：</p>
+<div>
+        <pre><code class="text hljs raw">20～50 坪
+</code></pre>
+      </div>
+<p>的房屋資料進行訓練</p>
+<p>如果直接預測：</p>
+<div>
+        <pre><code class="text hljs raw">200 坪
+</code></pre>
+      </div>
+<p>的房屋價格，就屬於外插（Extrapolation）</p>
+<p>高次多項式在訓練範圍外可能快速上升或下降，因此預測結果不一定可靠</p>
+<h1 id="7-實作">7. 實作</h1>
+<h2 id="71-建立線性資料">7.1. 建立線性資料</h2>
+<p>線性函數可以表示為：</p>
+<p><span class="mathjax raw">\[
+y=ax+b
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(x\)</span>：輸入數值</li>
+<li><span class="mathjax raw">\(y\)</span>：輸出數值</li>
+<li><span class="mathjax raw">\(a\)</span>：斜率（Slope）</li>
+<li><span class="mathjax raw">\(b\)</span>：截距（Intercept）</li>
+</ul>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+y=2x+3
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=1
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+y=2(1)+3=5
+\]</span></p>
+<p>當：</p>
+<p><span class="mathjax raw">\[
+x=2
+\]</span></p>
+<p>則：</p>
+<p><span class="mathjax raw">\[
+y=2(2)+3=7
+\]</span></p>
+<p>使用 Python 產生線性資料：</p>
+<div>
+        <pre><code class="python hljs raw">a = 2
+b = 3
+
+x_positions = [1, 2, 3, 4, 5]
+
+y_position_correct_list = []
+
+for x in x_positions:
+    y_position = a * x + b
+    y_position_correct_list.append(y_position)
+
+print(y_position_correct_list)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[5, 7, 9, 11, 13]
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">y_position = a * x + b
+</code></pre>
+      </div>
+<p>根據線性函數計算每個 <span class="mathjax raw">\(x\)</span> 對應的 <span class="mathjax raw">\(y\)</span> 值</p>
+<div>
+        <pre><code class="python hljs raw">y_position_correct_list.append(y_position)
+</code></pre>
+      </div>
+<p>將計算結果加入串列</p>
+<hr><h2 id="72-使用-randomrandom-產生隨機資料">7.2. 使用 <code>random.random()</code> 產生隨機資料</h2>
+<p>真實資料通常不會完全落在同一條直線上</p>
+<p>因此可以在原本的線性函數中加入隨機誤差，模擬具有雜訊的資料</p>
+<p>原始公式：</p>
+<p><span class="mathjax raw">\[
+y=ax+b
+\]</span></p>
+<p>加入隨機誤差後：</p>
+<p><span class="mathjax raw">\[
+y=ax+b+\varepsilon
+\]</span></p>
+<p>其中：</p>
+<p><span class="mathjax raw">\[
+\varepsilon
+\]</span></p>
+<p>代表隨機誤差（Noise）</p>
+<p>匯入隨機數模組：</p>
+<div>
+        <pre><code class="python hljs raw">import random
+</code></pre>
+      </div>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">random.random()
+</code></pre>
+      </div>
+<p>可以產生介於 0（包含）與 1（不包含）之間的偽隨機浮點數</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import random
+
+print(random.random())
+</code></pre>
+      </div>
+<p>可能輸出：</p>
+<div>
+        <pre><code class="text hljs raw">0.726351
+</code></pre>
+      </div>
+<p>每次執行通常會得到不同的數值</p>
+<h3 id="721-調整隨機數範圍">7.2.1. 調整隨機數範圍</h3>
+<div>
+        <pre><code class="python hljs raw">(random.random() - 0.5) * 10
+</code></pre>
+      </div>
+<p>首先：</p>
+<div>
+        <pre><code class="python hljs raw">random.random()
+</code></pre>
+      </div>
+<p>產生：</p>
+<p><span class="mathjax raw">\[
+0\leq r&lt;1
+\]</span></p>
+<p>接著減去：</p>
+<p><span class="mathjax raw">\[
+0.5
+\]</span></p>
+<p>得到：</p>
+<p><span class="mathjax raw">\[
+-0.5\leq r-0.5&lt;0.5
+\]</span></p>
+<p>最後乘以：</p>
+<p><span class="mathjax raw">\[
+10
+\]</span></p>
+<p>得到：</p>
+<p><span class="mathjax raw">\[
+-5\leq10(r-0.5)&lt;5
+\]</span></p>
+<p>因此這段程式會產生介於 -5（包含）與 5（不包含）之間的隨機誤差</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import random
+
+noise = (random.random() - 0.5) * 10
+
+print(noise)
+</code></pre>
+      </div>
+<p>可能輸出：</p>
+<div>
+        <pre><code class="text hljs raw">3.254
+</code></pre>
+      </div>
+<p>也可能輸出：</p>
+<div>
+        <pre><code class="text hljs raw">-2.781
+</code></pre>
+      </div>
+<p>這些隨機數可以用來模擬資料在原始直線附近的偏移</p>
+<hr><h2 id="73-建立隨機資料與基準線資料">7.3. 建立隨機資料與基準線資料</h2>
+<p>使用兩個串列：</p>
+<div>
+        <pre><code class="python hljs raw">y_position_list
+</code></pre>
+      </div>
+<p>儲存加入隨機誤差後的資料</p>
+<div>
+        <pre><code class="python hljs raw">y_position_correct_list
+</code></pre>
+      </div>
+<p>儲存沒有加入隨機誤差的基準線資料</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import random
+
+a = 2
+b = 3
+
+x_positions = [1, 2, 3, 4, 5]
+
+y_position_list = []
+y_position_correct_list = []
+
+for x in x_positions:
+
+    # 原始線性函數
+    y_position = a * x + b
+
+    # 加入隨機誤差
+    y_position_list.append(
+        y_position + (random.random() - 0.5) * 10
+    )
+
+    # 儲存基準線資料
+    y_position_correct_list.append(y_position)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">y_position = a * x + b
+</code></pre>
+      </div>
+<p>計算原始直線上的數值</p>
+<div>
+        <pre><code class="python hljs raw">y_position_list.append(
+    y_position + (random.random() - 0.5) * 10
+)
+</code></pre>
+      </div>
+<p>將隨機誤差加入原始數值，再儲存至串列</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">y_position_correct_list.append(y_position)
+</code></pre>
+      </div>
+<p>則儲存沒有加入隨機誤差的數值</p>
+<p>因此：</p>
+<div>
+        <pre><code class="text hljs raw">y_position_list
+</code></pre>
+      </div>
+<p>代表模擬觀測資料</p>
+<p>而：</p>
+<div>
+        <pre><code class="text hljs raw">y_position_correct_list
+</code></pre>
+      </div>
+<p>代表原始線性函數的數值</p>
+<p>這裡的基準線是事先指定的，並不是機器學習模型透過訓練求出的回歸線</p>
+<hr><h2 id="74-使用-zip-同時遍歷兩個串列">7.4. 使用 <code>zip()</code> 同時遍歷兩個串列</h2>
+<p>Python 的 <code>zip()</code> 可以將多個可迭代物件中對應位置的元素配對</p>
+<p>基本寫法：</p>
+<div>
+        <pre><code class="python hljs raw">zip(串列1, 串列2)
+</code></pre>
+      </div>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">a = [1, 2, 3]
+b = [4, 5, 6]
+
+for x, y in zip(a, b):
+    print(x, y)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">1 4
+2 5
+3 6
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">zip(a, b)
+</code></pre>
+      </div>
+<p>會依序將兩個串列中的對應元素配對</p>
+<p>相當於：</p>
+<div>
+        <pre><code class="text hljs raw">a[0] 搭配 b[0]
+a[1] 搭配 b[1]
+a[2] 搭配 b[2]
+</code></pre>
+      </div>
+<h3 id="741-比較隨機資料與基準資料">7.4.1. 比較隨機資料與基準資料</h3>
+<div>
+        <pre><code class="python hljs raw">for y_random, y_correct in zip(
+    y_position_list,
+    y_position_correct_list
+):
+    print(y_random, y_correct)
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>y_random</code>：加入隨機誤差後的數值</li>
+<li><code>y_correct</code>：原始直線上的數值</li>
+</ul>
+<p>可能輸出：</p>
+<div>
+        <pre><code class="text hljs raw">7.15 5
+5.32 7
+11.76 9
+9.48 11
+14.21 13
+</code></pre>
+      </div>
+<p>每次執行產生的隨機資料可能不同</p>
+<p>但基準資料會保持不變，因為它們是根據固定的線性公式產生</p>
+<p>如果兩個串列長度不同，<code>zip()</code> 預設只會配對到較短串列的最後一個元素</p>
+<hr><h2 id="75-使用-Matplotlib-繪製線性資料">7.5. 使用 Matplotlib 繪製線性資料</h2>
+<p>Matplotlib 是 Python 常用的資料視覺化套件</p>
+<p>匯入：</p>
+<div>
+        <pre><code class="python hljs raw">import matplotlib.pyplot as plt
+</code></pre>
+      </div>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">plt.figure()
+</code></pre>
+      </div>
+<p>建立圖表畫布</p>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">plt.plot()
+</code></pre>
+      </div>
+<p>繪製資料點或線條</p>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">plt.show()
+</code></pre>
+      </div>
+<p>顯示圖表</p>
+<h3 id="751-pltfigure-建立畫布">7.5.1. <code>plt.figure()</code> 建立畫布</h3>
+<div>
+        <pre><code class="python hljs raw">plt.figure(figsize=(8, 6))
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">figsize=(8, 6)
+</code></pre>
+      </div>
+<p>代表建立寬 8 英吋、高 6 英吋的圖表</p>
+<p>單位是英吋（inch），不是像素</p>
+<p>實際輸出的像素數量還會受到 DPI 影響</p>
+<h3 id="752-pltplot-繪製資料點">7.5.2. <code>plt.plot()</code> 繪製資料點</h3>
+<div>
+        <pre><code class="python hljs raw">plt.plot(x_positions, y_position_list, "o")
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>x_positions</code>：X 軸資料</li>
+<li><code>y_position_list</code>：Y 軸資料</li>
+<li><code>"o"</code>：使用圓形標記表示資料點</li>
+</ul>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">"o"
+</code></pre>
+      </div>
+<p>而沒有指定線條樣式時，會顯示分散的圓形資料點，不會將它們連成線</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [5, 7, 9, 11, 13]
+
+plt.plot(x, y, "o")
+
+plt.show()
+</code></pre>
+      </div>
+<p>會建立具有五個資料點的圖表</p>
+<h3 id="753-繪製基準直線">7.5.3. 繪製基準直線</h3>
+<div>
+        <pre><code class="python hljs raw">plt.plot(
+    x_positions,
+    y_position_correct_list,
+    label=f"y={str(a)}x+{str(b)}"
+)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions
+</code></pre>
+      </div>
+<p>代表 X 軸資料</p>
+<div>
+        <pre><code class="python hljs raw">y_position_correct_list
+</code></pre>
+      </div>
+<p>代表原始線性公式計算出的 Y 軸數值</p>
+<p>Matplotlib 會將這些資料點依序連接成一條線</p>
+<p>由於所有資料都符合：</p>
+<p><span class="mathjax raw">\[
+y=ax+b
+\]</span></p>
+<p>所以圖形會形成直線</p>
+<hr><h2 id="76-f-string-字串格式化">7.6. f-string 字串格式化</h2>
+<div>
+        <pre><code class="python hljs raw">label=f"y={str(a)}x+{str(b)}"
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">f"..."
+</code></pre>
+      </div>
+<p>稱為 f-string（格式化字串）</p>
+<p>可以在字串中直接插入變數</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">a = 2
+b = 3
+
+text = f"y={a}x+{b}"
+
+print(text)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">y=2x+3
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">{a}
+</code></pre>
+      </div>
+<p>會被替換成變數 <code>a</code> 的值</p>
+<div>
+        <pre><code class="python hljs raw">{b}
+</code></pre>
+      </div>
+<p>會被替換成變數 <code>b</code> 的值</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">str(a)
+</code></pre>
+      </div>
+<p>是將數值轉換成字串</p>
+<p>但在 f-string 中，通常可以直接使用：</p>
+<div>
+        <pre><code class="python hljs raw">f"y={a}x+{b}"
+</code></pre>
+      </div>
+<p>不需要額外使用 <code>str()</code></p>
+<p>如果希望負數截距也能正常顯示，例如：</p>
+<div>
+        <pre><code class="text hljs raw">y=2x-3
+</code></pre>
+      </div>
+<p>可以使用：</p>
+<div>
+        <pre><code class="python hljs raw">label=f"y={a}x{b:+}"
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">{b:+}
+</code></pre>
+      </div>
+<p>會根據 <code>b</code> 的正負號，自動顯示 <code>+</code> 或 <code>-</code></p>
+<hr><h2 id="77-設定圖表標題與座標軸">7.7. 設定圖表標題與座標軸</h2>
+<p>設定圖表標題：</p>
+<div>
+        <pre><code class="python hljs raw">plt.title("2D &amp; Linear Data Points", fontsize=24)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">fontsize=24
+</code></pre>
+      </div>
+<p>代表字體大小</p>
+<p>設定 X 軸名稱：</p>
+<div>
+        <pre><code class="python hljs raw">plt.xlabel("X-axis", fontsize=20)
+</code></pre>
+      </div>
+<p>設定 Y 軸名稱：</p>
+<div>
+        <pre><code class="python hljs raw">plt.ylabel("Y-axis", fontsize=20)
+</code></pre>
+      </div>
+<p>設定 X 軸刻度文字大小：</p>
+<div>
+        <pre><code class="python hljs raw">plt.xticks(fontsize=16)
+</code></pre>
+      </div>
+<p>設定 Y 軸刻度文字大小：</p>
+<div>
+        <pre><code class="python hljs raw">plt.yticks(fontsize=16)
+</code></pre>
+      </div>
+<p>設定圖例：</p>
+<div>
+        <pre><code class="python hljs raw">plt.legend(fontsize=16)
+</code></pre>
+      </div>
+<p><code>legend()</code> 會顯示具有有效 <code>label</code> 的圖形物件所對應的圖例</p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">plt.plot(
+    x_positions,
+    y_position_correct_list,
+    label="Linear Function"
+)
+
+plt.legend()
+</code></pre>
+      </div>
+<p>圖例會顯示：</p>
+<div>
+        <pre><code class="text hljs raw">Linear Function
+</code></pre>
+      </div>
+<hr><h2 id="78-完整程式實作">7.8. 完整程式實作</h2>
+<div>
+        <pre><code class="python hljs raw">import random
+import matplotlib.pyplot as plt
+
+# 設定斜率與截距
+a = 2
+b = 3
+
+# 建立 X 軸資料
+x_positions = list(range(1, 21))
+
+# 儲存加入隨機誤差的資料
+y_position_list = []
+
+# 儲存基準線資料
+y_position_correct_list = []
+
+for x in x_positions:
+
+    # y = ax + b
+    y_position = a * x + b
+
+    # 加入隨機誤差
+    y_position_list.append(
+        y_position + (random.random() - 0.5) * 10
+    )
+
+    # 儲存基準線數值
+    y_position_correct_list.append(y_position)
+
+
+# 查看隨機資料與基準線資料
+for y_random, y_correct in zip(
+    y_position_list,
+    y_position_correct_list
+):
+    print(y_random, y_correct)
+
+
+# 建立畫布
+plt.figure(figsize=(8, 6))
+
+# 繪製隨機資料點
+plt.plot(
+    x_positions,
+    y_position_list,
+    "o"
+)
+
+# 繪製基準直線
+plt.plot(
+    x_positions,
+    y_position_correct_list,
+    label=f"y={a}x{b:+}"
+)
+
+# 設定標題
+plt.title(
+    "2D &amp; Linear Data Points",
+    fontsize=24
+)
+
+# 設定座標軸名稱
+plt.xlabel("X-axis", fontsize=20)
+plt.ylabel("Y-axis", fontsize=20)
+
+# 設定刻度字體
+plt.xticks(fontsize=16)
+plt.yticks(fontsize=16)
+
+# 顯示圖例
+plt.legend(fontsize=16)
+
+# 顯示圖表
+plt.show()
+</code></pre>
+      </div>
+<p>執行後，圖表會包含：</p>
+<ul>
+<li>圓形資料點：加入隨機誤差的模擬資料</li>
+<li>直線：根據原始函數 <span class="mathjax raw">\(y=ax+b\)</span> 計算的基準線</li>
+</ul>
+<p>這個程式只是在建立資料並繪製圖表，尚未利用機器學習演算法訓練回歸模型</p>
+<hr><h2 id="79-使用線性回歸演算法訓練模型">7.9. 使用線性回歸演算法訓練模型</h2>
+<p>線性回歸（Linear Regression）是一種監督式學習的回歸演算法，可以根據訓練資料找出適合的線性關係</p>
+<p>前面建立的資料是根據：</p>
+<p><span class="mathjax raw">\[
+y=ax+b+\varepsilon
+\]</span></p>
+<p>產生的</p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(a\)</span>：原始直線的斜率</li>
+<li><span class="mathjax raw">\(b\)</span>：原始直線的截距</li>
+<li><span class="mathjax raw">\(\varepsilon\)</span>：隨機誤差</li>
+</ul>
+<p>先前的直線是由程式直接指定 <code>a</code> 和 <code>b</code>，而不是利用資料訓練得出來的</p>
+<p>現在使用 Scikit-learn 的 <code>LinearRegression</code>，讓模型根據具有隨機誤差的資料，學習出適合的斜率與截距</p>
+<h3 id="791-匯入-LinearRegression">7.9.1. 匯入 <code>LinearRegression</code></h3>
+<div>
+        <pre><code class="python hljs raw">from sklearn.linear_model import LinearRegression
+</code></pre>
+      </div>
+<p>其中：</p>
+<ul>
+<li><code>sklearn</code>：Scikit-learn 套件</li>
+<li><code>linear_model</code>：線性模型模組</li>
+<li><code>LinearRegression</code>：線性回歸模型類別</li>
+</ul>
+<p><code>LinearRegression</code> 主要使用最小平方法（Least Squares）尋找適合的回歸係數</p>
+<p>它會嘗試讓模型的預測值與觀測值之間的平方誤差總和最小</p>
+<p>數學上可以表示為：</p>
+<p><span class="mathjax raw">\[
+\min_{a,b}\sum_{i=1}^{n}(y_i-(ax_i+b))^2
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(n\)</span>：資料筆數</li>
+<li><span class="mathjax raw">\(x_i\)</span>：第 <span class="mathjax raw">\(i\)</span> 筆輸入資料</li>
+<li><span class="mathjax raw">\(y_i\)</span>：第 <span class="mathjax raw">\(i\)</span> 筆觀測值</li>
+<li><span class="mathjax raw">\(a\)</span>：模型需要學習的斜率</li>
+<li><span class="mathjax raw">\(b\)</span>：模型需要學習的截距</li>
+</ul>
+<p>模型會利用資料估計 <span class="mathjax raw">\(a\)</span> 和 <span class="mathjax raw">\(b\)</span>，而不是直接使用原本人工指定的數值</p>
+<hr><h3 id="792-使用-reshape-調整資料形狀">7.9.2. 使用 <code>reshape()</code> 調整資料形狀</h3>
+<p>Scikit-learn 的線性回歸模型要求輸入特徵 <code>X</code> 為二維資料<br>
+<mark><strong><code>reshape()</code> 中只有 <code>-1</code> 可以作為負數維度，且最多只能出現一次，其他負數（如 <code>-2</code>、<code>-3</code>）皆不合法。NumPy 會根據原始陣列的元素總數與其他已指定的維度大小，自動推算 <code>-1</code> 所代表的維度大小（例如二維陣列的列數或行數），並確保轉換前後的元素總數相同。</strong></mark></p>
+<p>一般形式：</p>
+<div>
+        <pre><code class="text hljs raw">(樣本數量, 特徵數量)
+</code></pre>
+      </div>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions = np.array([1, 2, 3, 4, 5])
+</code></pre>
+      </div>
+<p>原本形狀：</p>
+<div>
+        <pre><code class="text hljs raw">(5,)
+</code></pre>
+      </div>
+<p>代表具有 5 個元素的一維陣列</p>
+<p>但目前每筆資料只有一個特徵，因此需要轉換成：</p>
+<div>
+        <pre><code class="text hljs raw">(5, 1)
+</code></pre>
+      </div>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions_reshape = x_positions.reshape(-1, 1)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">-1
+</code></pre>
+      </div>
+<p>代表讓 NumPy 自動推算該維度的大小</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">1
+</code></pre>
+      </div>
+<p>代表每筆資料只有 1 個特徵</p>
+<p>因此：</p>
+<div>
+        <pre><code class="python hljs raw">print(x_positions_reshape)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">[[1]
+ [2]
+ [3]
+ [4]
+ [5]]
+</code></pre>
+      </div>
+<p>查看形狀：</p>
+<div>
+        <pre><code class="python hljs raw">print(x_positions_reshape.shape)
+</code></pre>
+      </div>
+<p>輸出：</p>
+<div>
+        <pre><code class="text hljs raw">(5, 1)
+</code></pre>
+      </div>
+<p>注意：</p>
+<p>如果 <code>x_positions</code> 原本是 Python 串列（List），需要先轉換成 NumPy 陣列，才能直接使用 <code>reshape()</code></p>
+<p>例如：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions_reshape = np.array(x_positions).reshape(-1, 1)
+</code></pre>
+      </div>
+<hr><h3 id="793-調整-Y-軸資料形狀">7.9.3. 調整 Y 軸資料形狀</h3>
+<p>原本的：</p>
+<div>
+        <pre><code class="python hljs raw">y_position_list
+</code></pre>
+      </div>
+<p>是儲存加入隨機誤差後資料的 Python 串列</p>
+<p>可以使用：</p>
+<div>
+        <pre><code class="python hljs raw">y_positions_reshape = np.array(y_position_list).reshape(-1, 1)
+</code></pre>
+      </div>
+<p>首先：</p>
+<div>
+        <pre><code class="python hljs raw">np.array(y_position_list)
+</code></pre>
+      </div>
+<p>將 Python 串列轉換成 NumPy 陣列</p>
+<p>接著：</p>
+<div>
+        <pre><code class="python hljs raw">.reshape(-1, 1)
+</code></pre>
+      </div>
+<p>將一維陣列轉換成二維單欄陣列</p>
+<p>例如：</p>
+<div>
+        <pre><code class="text hljs raw">原本：
+
+[5.2, 7.4, 8.5]
+</code></pre>
+      </div>
+<p>轉換後：</p>
+<div>
+        <pre><code class="text hljs raw">[[5.2]
+ [7.4]
+ [8.5]]
+</code></pre>
+      </div>
+<p>對於 Scikit-learn 的單一目標回歸，<code>y</code> 可以使用：</p>
+<div>
+        <pre><code class="text hljs raw">(n_samples,)
+</code></pre>
+      </div>
+<p>或：</p>
+<div>
+        <pre><code class="text hljs raw">(n_samples, 1)
+</code></pre>
+      </div>
+<p>兩種形式</p>
+<p>因此，這裡將 <code>y</code> 轉成二維主要是為了配合目前的資料表示方式，並不是單一目標回歸的必要條件</p>
+<hr><h3 id="794-建立線性回歸模型">7.9.4. 建立線性回歸模型</h3>
+<p>使用：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Algorithm = LinearRegression()
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">LinearRegression()
+</code></pre>
+      </div>
+<p>是建立線性回歸模型物件</p>
+<p>這個過程稱為實例化（Instantiation）</p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Algorithm
+</code></pre>
+      </div>
+<p>是儲存模型物件的變數</p>
+<p>此時模型已經建立，但還沒有開始訓練</p>
+<hr><h3 id="795-使用-fit-訓練模型">7.9.5. 使用 <code>fit()</code> 訓練模型</h3>
+<div>
+        <pre><code class="python hljs raw">LR_Model = LR_Algorithm.fit(
+    x_positions_reshape,
+    y_positions_reshape
+)
+</code></pre>
+      </div>
+<p>其中：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions_reshape
+</code></pre>
+      </div>
+<p>代表輸入特徵 <code>X</code></p>
+<div>
+        <pre><code class="python hljs raw">y_positions_reshape
+</code></pre>
+      </div>
+<p>代表對應的觀測目標值 <code>y</code></p>
+<p>而：</p>
+<div>
+        <pre><code class="python hljs raw">.fit()
+</code></pre>
+      </div>
+<p>會利用訓練資料估計線性回歸模型的係數</p>
+<p>例如：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=\hat{a}x+\hat{b}
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="mathjax raw">\(\hat{a}\)</span>：模型估計的斜率</li>
+<li><span class="mathjax raw">\(\hat{b}\)</span>：模型估計的截距</li>
+<li><span class="mathjax raw">\(\hat{y}\)</span>：模型預測值</li>
+</ul>
+<p>由於觀測資料加入了隨機誤差，所以模型估計的係數不一定與原本指定的 <code>a</code>、<code>b</code> 完全相同</p>
+<p>另外：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Model = LR_Algorithm.fit(...)
+</code></pre>
+      </div>
+<p>會將訓練後的模型物件指派給：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Model
+</code></pre>
+      </div>
+<p>因為 Scikit-learn 的 <code>fit()</code> 通常會回傳模型物件本身</p>
+<p>所以：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Model
+</code></pre>
+      </div>
+<p>與：</p>
+<div>
+        <pre><code class="python hljs raw">LR_Algorithm
+</code></pre>
+      </div>
+<p>在這裡指向同一個模型物件</p>
+<hr><h3 id="796-完整程式">7.9.6. 完整程式</h3>
+<div>
+        <pre><code class="python hljs raw">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+# 將 X 軸資料轉換為二維陣列
+x_positions_reshape = np.array(x_positions).reshape(-1, 1)
+
+# 將 Y 軸資料轉換為二維陣列
+y_positions_reshape = np.array(y_position_list).reshape(-1, 1)
+
+# 建立線性回歸模型
+LR_Algorithm = LinearRegression()
+
+# 使用資料訓練模型
+LR_Model = LR_Algorithm.fit(
+    x_positions_reshape,
+    y_positions_reshape
+)
+</code></pre>
+      </div>
+<p>這段程式會使用先前建立的：</p>
+<div>
+        <pre><code class="python hljs raw">x_positions
+</code></pre>
+      </div>
+<p>與：</p>
+<div>
+        <pre><code class="python hljs raw">y_position_list
+</code></pre>
+      </div>
+<p>進行模型訓練</p>
+<p>其中 <code>y_position_list</code> 已經包含隨機誤差，因此訓練後的回歸線會根據這些資料點的位置決定</p>
+<p>原始直線：</p>
+<p><span class="mathjax raw">\[
+y=ax+b
+\]</span></p>
+<p>是人工指定的資料生成規則</p>
+<p>而訓練後的回歸線：</p>
+<p><span class="mathjax raw">\[
+\hat{y}=\hat{a}x+\hat{b}
+\]</span></p>
+<p>則是模型根據觀測資料估計得到的結果</p>
+<p>兩者不一定完全重合</p>
