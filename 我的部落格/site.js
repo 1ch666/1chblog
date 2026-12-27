@@ -12,11 +12,21 @@ addEventListener(
 
 const intro = document.querySelector(".intro");
 if (intro && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const lastLetter = intro.querySelector("b span:last-child");
+  let timer;
+  function finishTyping() {
+    clearTimeout(timer);
+    intro.classList.add("complete");
+    timer = setTimeout(() => intro.close(), 1400);
+  }
+  lastLetter.addEventListener("animationend", finishTyping, { once: true });
   intro.showModal();
-  const timer = setTimeout(() => intro.close(), 1750);
+  // Reveal the entire line if the browser suppresses animation events.
+  timer = setTimeout(finishTyping, 4000);
   intro.querySelector("button").onclick = () => intro.close();
   intro.addEventListener("close", () => {
     clearTimeout(timer);
+    lastLetter.removeEventListener("animationend", finishTyping);
     document.querySelector(".hero").classList.add("play");
   }, { once: true });
 }

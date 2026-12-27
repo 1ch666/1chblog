@@ -293,10 +293,20 @@ body:has(.intro[open]) { overflow: hidden; }
 }
 .intro b {
   font-size: min(7vw, 76px);
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.5;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
   border-right: .1em solid var(--blue);
 }
 .intro b span {
-  animation: reveal 1ms steps(1) calc(var(--i) * 110ms + 100ms) both;
+  display: inline-block;
+  animation: reveal 50ms linear calc(var(--i) * 110ms + 100ms) both;
+}
+.intro.complete b span {
+  animation: none;
+  opacity: 1;
 }
 @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
 .hero.play em {
