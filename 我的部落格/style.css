@@ -184,7 +184,6 @@ i,
 }
 .hero {
   padding: 14px 0 36px;
-  background: url(desktop.svg) right center/min(34%, 255px) auto no-repeat;
 }
 .hero small,
 .feature small {
@@ -285,6 +284,10 @@ body:has(.intro[open]) { overflow: hidden; }
   width: 100%;
   max-width: none;
   height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0 4vw;
+  grid-template-columns: minmax(0, 1fr);
   max-height: none;
   background: white;
   display: grid;
@@ -298,17 +301,16 @@ body:has(.intro[open]) { overflow: hidden; }
   line-height: 1.5;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  border-right: .1em solid var(--blue);
+  overflow-wrap: anywhere;
+  min-height: 1.5em;
 }
-.intro b span {
+.intro b::after {
+  content: "";
   display: inline-block;
-  animation: reveal 50ms linear calc(var(--i) * 110ms + 100ms) both;
+  height: 1em;
+  vertical-align: -.12em;
+  border-right: .09em solid var(--blue);
 }
-.intro.complete b span {
-  animation: none;
-  opacity: 1;
-}
-@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
 .hero.play em {
   display: inline-block;
   animation: drop .48s ease-out calc(var(--i) * 120ms) both;
@@ -490,10 +492,6 @@ th {
   .rail button[aria-expanded="true"] + div {
     display: block;
   }
-  .hero {
-    background-size: 24%;
-    background-position: right top;
-  }
 }
 @media (max-width: 820px) {
   .hub {
@@ -504,10 +502,6 @@ th {
   }
   .profile {
     position: static;
-  }
-  .hero {
-    background-size: 115px;
-    background-position: right 0;
   }
   .hero h1 {
     font-size: clamp(23px, 6.5vw, 40px);
@@ -560,9 +554,6 @@ th {
   }
 }
 @media (max-width: 400px) {
-  .hero {
-    background-size: 82px;
-  }
   nav {
     gap: 9px;
   }

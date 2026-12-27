@@ -73,7 +73,6 @@ for (const [page, title] of Object.entries(pages)) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>${title} | 1ch的部落格</title>
 <link rel="icon" href="${root}1ch.png">
-${page === "index" ? '<link rel="preload" href="desktop.svg" as="image" fetchpriority="high">' : ""}
 <link rel="stylesheet" href="${root}${asset("style.css")}">
 <script defer src="${root}${asset("site.js")}"></script>
 

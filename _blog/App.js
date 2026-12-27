@@ -36,7 +36,7 @@ export default {
    <div class="column">
     <template v-if="home">
      <dialog class="intro" aria-label="歡迎來到1ch的部落格">
-       <b aria-hidden="true"><span v-for="(letter,i) in '歡迎來到1ch的部落格'" :style="{'--i':i}">{{letter}}</span></b>
+       <b aria-hidden="true"></b>
        <button>Skip</button>
      </dialog>
      <section class="hero"><small>HELLO, WORLD!</small>

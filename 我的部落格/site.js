@@ -11,24 +11,34 @@ addEventListener(
 );
 
 const intro = document.querySelector(".intro");
-if (intro && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const lastLetter = intro.querySelector("b span:last-child");
+if (intro?.showModal && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const line = intro.querySelector("b");
+  const message = intro.getAttribute("aria-label");
+  let index = 0;
   let timer;
-  function finishTyping() {
+
+  function advance() {
     clearTimeout(timer);
-    intro.classList.add("complete");
-    timer = setTimeout(() => intro.close(), 1400);
+    if (!intro.open || document.hidden) return;
+    line.textContent = message.slice(0, index);
+    if (index === message.length) {
+      intro.classList.add("complete");
+      timer = setTimeout(() => intro.close(), 1400);
+    } else {
+      index++;
+      timer = setTimeout(advance, 110);
+    }
   }
-  lastLetter.addEventListener("animationend", finishTyping, { once: true });
-  intro.showModal();
-  // Reveal the entire line if the browser suppresses animation events.
-  timer = setTimeout(finishTyping, 4000);
+
   intro.querySelector("button").onclick = () => intro.close();
   intro.addEventListener("close", () => {
     clearTimeout(timer);
-    lastLetter.removeEventListener("animationend", finishTyping);
+    document.removeEventListener("visibilitychange", advance);
     document.querySelector(".hero").classList.add("play");
   }, { once: true });
+  intro.showModal();
+  document.addEventListener("visibilitychange", advance);
+  advance();
 }
 
 const search = document.querySelector("input[type=search]");
