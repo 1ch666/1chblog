@@ -27,5 +27,4 @@ export const chapters = [
 export const contacts = [
   ["instagram", "Instagram", "@10_yyyi", "https://www.instagram.com/10_yyyi/"],
   ["email", "Email", "yichengc869@gmail.com", "mailto:yichengc869@gmail.com"],
-  ["discord", "Discord", "加入伺服器", "https://discord.gg/eE3muFnU"],
 ];
