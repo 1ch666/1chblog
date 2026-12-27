@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>機器學習 | 1ch的部落格</title>
 <link rel="icon" href="../1ch.png">
-<link rel="stylesheet" href="../style.css?v=fedc493744">
-<script defer src="../site.js?v=14b9c457ce"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+<link rel="stylesheet" href="../style.css?v=70206c1887">
+<script defer src="../site.js?v=d3dcd76f94"></script>
+
 </head>
 <body><!--[--><header><nav><a class="logo" href="../index.html"><b>1ch</b> 的部落格</a><!--[--><a href="../index.html">首頁</a><a href="../posts/index.html" aria-current="page">文章</a><a href="../about.html">關於</a><a href="../contact.html">聯絡</a><!--]--></nav></header><main class="book reader"><aside class="rail books"><button aria-controls="books" aria-expanded="false">書籍</button><div id="books"><h2>書籍</h2><!--[--><a class="levelundefined" href="python-ml-dl-web.html">書本總覽</a><a class="levelundefined" href="python-basics.html">01　Python 基礎語法</a><a class="levelundefined" href="python-algorithms.html">02　Python 演算法基礎</a><a class="levelundefined" href="flask-web.html">03　Flask 網站開發</a><a class="levelundefined" href="python-data-analysis.html">04　Python 資料處理與分析</a><a class="levelundefined" href="machine-learning.html" aria-current="page">05　機器學習</a><!--]--></div></aside><article class="panel"><time>2026-11-25</time><h1>機器學習</h1><div id="doc"><h1 id="1-機器學習方法論">1. 機器學習方法論</h1>
 <p>機器學習（Machine Learning，簡稱 ML）是人工智慧（Artificial Intelligence，簡稱 AI）的一個分支</p>
@@ -490,15 +491,15 @@ TF-IDF 特徵提取
 <hr><h2 id="18-機器學習模型（Model）">1.8. 機器學習模型（Model）</h2>
 <p>模型是機器學習系統中，負責將輸入資料轉換成預測結果的數學或計算結構</p>
 <p>可以使用函數表示：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
 \hat{y}=f(x;\theta)
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(x\)</span>：輸入資料</li>
-<li><span class="mathjax raw">\(f\)</span>：模型使用的函數</li>
-<li><span class="mathjax raw">\(\theta\)</span>：模型需要學習的參數</li>
-<li><span class="mathjax raw">\(\hat{y}\)</span>：模型的預測結果</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：輸入資料</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span>：模型使用的函數</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>：模型需要學習的參數</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：模型的預測結果</li>
 </ul>
 <p>例如：</p>
 <div>
@@ -512,18 +513,18 @@ TF-IDF 特徵提取
 </code></pre>
       </div>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=900
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">
 y
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>通常表示真實值</p>
 <p>而：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">
 \hat{y}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>表示模型預測值</p>
 <p>不同模型可能使用不同的數學結構，即使使用相同資料，也可能得到不同的預測結果</p>
 <hr><h2 id="19-機器學習的主要流程">1.9. 機器學習的主要流程</h2>
@@ -643,30 +644,30 @@ y
 </code></pre>
       </div>
 <p>通常使用：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">
 X
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>表示特徵矩陣</p>
 <p>使用：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">
 y
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>表示真實標籤或目標值</p>
 <p>使用：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">
 \hat{y}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>表示模型的預測結果</p>
 <hr><h2 id="111-模型參數與超參數">1.11. 模型參數與超參數</h2>
 <p>模型參數（Parameters）是模型透過資料學習得到的數值</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=wx+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(w\)</span>：權重（Weight）</li>
-<li><span class="mathjax raw">\(b\)</span>：偏差（Bias）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>：權重（Weight）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：偏差（Bias）</li>
 </ul>
 <p>這兩個數值是模型參數</p>
 <p>超參數（Hyperparameters）則是用來控制模型架構或訓練方式的設定</p>
@@ -999,23 +1000,23 @@ else:
       </div>
 <p>模型需要學習房屋面積與價格之間的關係</p>
 <p>例如這份假設資料可以表示成：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>30</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=30x
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(x\)</span>：房屋面積</li>
-<li><span class="mathjax raw">\(\hat{y}\)</span>：預測房價，單位為萬元</li>
-<li><span class="mathjax raw">\(30\)</span>：每坪對應的價格係數</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：房屋面積</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：預測房價，單位為萬元</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn></mrow><annotation encoding="application/x-tex">30</annotation></semantics></math></span>：每坪對應的價格係數</li>
 </ul>
 <p>假設輸入：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">
 x=35
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>30</mn><mo>×</mo><mn>35</mn><mo>=</mo><mn>1050</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=30\times35=1050
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>預測結果：</p>
 <div>
         <pre><code class="text hljs raw">1050 萬元
@@ -1140,17 +1141,17 @@ x=35
 <li>是否發生某個事件</li>
 </ul>
 <p>數學上可以表示為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">
 y\in\{0,1\}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
 y=0
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代表第一個類別</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 y=1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代表第二個類別</p>
 <p>即使使用 0 和 1 表示標籤，這仍然是分類問題</p>
 <hr><h2 id="34-多類別分類（Multiclass-Classification）">3.4. 多類別分類（Multiclass Classification）</h2>
@@ -2213,9 +2214,9 @@ print("預測結果：", predictions)
 <p>多項式回歸（Polynomial Regression）是一種回歸分析方法，主要用來描述輸入特徵與目標數值之間的非線性關係</p>
 <p>在前面介紹的線性回歸（Linear Regression）中，模型通常使用直線描述資料之間的關係</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=wx+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>但在實際情況中，資料不一定呈現直線關係</p>
 <p>例如：</p>
 <ul>
@@ -2229,21 +2230,21 @@ print("預測結果：", predictions)
 <hr><h2 id="51-線性回歸與多項式回歸的差異">5.1. 線性回歸與多項式回歸的差異</h2>
 <p>線性回歸通常使用一次函數表示輸入與輸出之間的關係</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=wx+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(x\)</span>：輸入特徵</li>
-<li><span class="mathjax raw">\(w\)</span>：權重</li>
-<li><span class="mathjax raw">\(b\)</span>：偏差</li>
-<li><span class="mathjax raw">\(\hat{y}\)</span>：預測值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：輸入特徵</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>：權重</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：偏差</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：預測值</li>
 </ul>
 <p>假設：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=2x+1
-\]</span></p>
-<p>當輸入不同的 <span class="mathjax raw">\(x\)</span> 時：</p>
+</annotation></semantics></math></span></p>
+<p>當輸入不同的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 時：</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -2270,7 +2271,7 @@ print("預測結果：", predictions)
 </tr>
 </tbody>
 </table></div>
-<p>可以發現，當 <span class="mathjax raw">\(x\)</span> 每增加 1，預測值都固定增加 2</p>
+<p>可以發現，當 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 每增加 1，預測值都固定增加 2</p>
 <p>因此這個函數的圖形是一條直線</p>
 <p>但如果資料呈現曲線關係，例如：</p>
 <div class="table-scroll"><table>
@@ -2304,127 +2305,127 @@ print("預測結果：", predictions)
 </tbody>
 </table></div>
 <p>可以觀察到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 y=x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這些資料並不符合一次函數的固定變化率</p>
 <p>如果只使用直線擬合，可能無法充分描述資料中的彎曲趨勢</p>
 <p>因此可以使用二次多項式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>讓模型具有描述曲線關係的能力</p>
 <p>需要注意，多項式回歸不一定比線性回歸準確，仍然需要根據資料特性選擇適合的模型</p>
 <hr><h2 id="52-多項式回歸的數學公式">5.2. 多項式回歸的數學公式</h2>
 <p>多項式回歸可以表示成：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>w</mi><mi>d</mi></msub><msup><mi>x</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_0+w_1x+w_2x^2+\cdots+w_dx^d
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(x\)</span>：輸入特徵</li>
-<li><span class="mathjax raw">\(\hat{y}\)</span>：模型預測值</li>
-<li><span class="mathjax raw">\(w_0\)</span>：常數項，也可以表示成偏差 <span class="mathjax raw">\(b\)</span></li>
-<li><span class="mathjax raw">\(w_1,w_2,\ldots,w_d\)</span>：模型需要學習的權重</li>
-<li><span class="mathjax raw">\(d\)</span>：多項式的最高次數（Degree）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：輸入特徵</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：模型預測值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">w_0</annotation></semantics></math></span>：常數項，也可以表示成偏差 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>w</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>w</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">w_1,w_2,\ldots,w_d</annotation></semantics></math></span>：模型需要學習的權重</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>：多項式的最高次數（Degree）</li>
 </ul>
 <p>例如：</p>
 <p>一次多項式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>二次多項式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>三次多項式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_3x^3+w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>四次多項式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_4x^4+w_3x^3+w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>多項式的最高次數越高，模型通常可以表示越複雜的函數形狀</p>
 <p>但這不代表次數越高，模型的預測能力就一定越好</p>
 <hr><h2 id="53-多項式的次數（Degree）">5.3. 多項式的次數（Degree）</h2>
 <p>Degree 是多項式回歸中非常重要的概念</p>
 <p>它代表多項式的最高次方</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=3x+2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>最高次方為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">
 x^1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此是一次多項式</p>
 <p>而：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=2x^2+3x+1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>最高次方為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此是二次多項式</p>
 <p>同樣地：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=x^3+2x^2+3x+1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>最高次方為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">
 x^3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此是三次多項式</p>
 <h3 id="531-一次多項式">5.3.1. 一次多項式</h3>
 <p>公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>通常呈現直線關係</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=2x+1
-\]</span></p>
-<p>當 <span class="mathjax raw">\(x\)</span> 增加時，<span class="mathjax raw">\(y\)</span> 會按照固定斜率變化</p>
+</annotation></semantics></math></span></p>
+<p>當 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 增加時，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> 會按照固定斜率變化</p>
 <h3 id="532-二次多項式">5.3.2. 二次多項式</h3>
 <p>公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 \hat{y}=x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 x=2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=2^2=4
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 x=3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=3^2=9
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>二次函數的圖形通常呈現拋物線</p>
 <p>如果二次項係數大於 0，拋物線開口向上</p>
 <p>如果二次項係數小於 0，拋物線開口向下</p>
 <h3 id="533-三次多項式">5.3.3. 三次多項式</h3>
 <p>公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_3x^3+w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=x^3-3x
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>三次多項式可以表示比二次多項式更複雜的彎曲關係</p>
 <p>根據係數不同，函數可能出現局部極大值與局部極小值</p>
 <p>但是三次多項式不一定會具有兩個轉折點，仍需要根據實際係數判斷</p>
@@ -2457,56 +2458,56 @@ x=3
 </tbody>
 </table></div>
 <p>我們可以觀察這些資料可能符合：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 y=x^2+x+1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這是一個二次多項式</p>
 <p>使用公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>假設模型學習到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 w_2=1
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 w_1=1
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 b=1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=x^2+x+1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 x=2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代入：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=2^2+2+1=7
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 x=3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代入：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=3^2+3+1=13
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>如果希望預測：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">
 x=5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=5^2+5+1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>得到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">
 \hat{y}=31
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此模型預測：</p>
 <div>
         <pre><code class="text hljs raw">31
@@ -2517,27 +2518,27 @@ x=5
 <hr><h2 id="55-為什麼多項式回歸仍然屬於線性模型">5.5. 為什麼多項式回歸仍然屬於線性模型</h2>
 <p>雖然多項式回歸可以產生彎曲的函數圖形，但它仍然可以視為對模型參數呈線性的回歸模型</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>雖然包含：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>但模型需要學習的參數仍然是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo separator="true">,</mo><mtext>&nbsp;</mtext><msub><mi>w</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext>&nbsp;</mtext><mi>b</mi></mrow><annotation encoding="application/x-tex">
 w_2,\ w_1,\ b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>而這些參數在公式中都是一次方</p>
-<p>也就是說，模型對輸入 <span class="mathjax raw">\(x\)</span> 可以是非線性的，但對權重參數仍然是線性的</p>
+<p>也就是說，模型對輸入 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 可以是非線性的，但對權重參數仍然是線性的</p>
 <p>可以將：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">
 x
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>轉換成新的特徵：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mtext>&nbsp;</mtext><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 x,\ x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如原本的輸入：</p>
 <div class="table-scroll"><table>
 <thead>
@@ -2581,17 +2582,17 @@ x,\ x^2
 </tbody>
 </table></div>
 <p>原本只有一個輸入特徵：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">
 x
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>現在變成兩個輸入特徵：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mtext>&nbsp;</mtext><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 x,\ x^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>模型可以寫成：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_1x+w_2x^2+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這就是多項式回歸可以使用線性模型求解方法的原因</p>
 <p>需要注意：</p>
 <p><strong>線性模型中的「線性」，指的是模型對參數的線性關係，不一定代表輸入與輸出的圖形必須是一條直線</strong></p>
@@ -2612,14 +2613,14 @@ x,\ x^2
       </div>
 <p>假設原始資料呈現彎曲趨勢</p>
 <p>如果使用一次函數：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>可能無法描述資料的彎曲變化</p>
 <p>如果使用二次函數：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_2x^2+w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則可以表示拋物線形狀</p>
 <p>若使用更高次數的多項式，模型通常能表示更複雜的曲線</p>
 <p>但曲線越複雜，不一定代表模型越適合預測新的資料</p>
@@ -2664,9 +2665,9 @@ x,\ x^2
 <p>例如：</p>
 <p>原始資料具有明顯的二次曲線趨勢</p>
 <p>但模型只使用：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 \hat{y}=w_1x+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這時可能無法充分描述資料</p>
 <p>欠擬合通常會造成：</p>
 <ul>
@@ -2692,14 +2693,14 @@ x,\ x^2
 <p>例如：</p>
 <p><strong>車輛速度與煞車距離</strong></p>
 <p>在簡化物理條件下，煞車距離可能近似與速度平方成正比：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mi>k</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 d=kv^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(d\)</span>：煞車距離</li>
-<li><span class="mathjax raw">\(v\)</span>：車輛速度</li>
-<li><span class="mathjax raw">\(k\)</span>：與路面摩擦、減速度等因素有關的係數</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>：煞車距離</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>：車輛速度</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>：與路面摩擦、減速度等因素有關的係數</li>
 </ul>
 <p>這種平方關係可以使用二次多項式表示</p>
 <p><strong>溫度與能源消耗</strong></p>
@@ -2724,12 +2725,12 @@ d=kv^2
 <p><strong>3. 高次多項式可能產生數值問題</strong></p>
 <p>隨著次數提高，特徵值可能變得非常大</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">
 10^2=100
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>10</mn><mn>5</mn></msup><mo>=</mo><mn>100000</mn></mrow><annotation encoding="application/x-tex">
 10^5=100000
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這可能增加數值計算的不穩定性</p>
 <p><strong>4. 對訓練範圍以外的預測可能不可靠</strong></p>
 <p>例如：</p>
@@ -2749,36 +2750,36 @@ d=kv^2
 <h1 id="7-實作">7. 實作</h1>
 <h2 id="71-建立線性資料">7.1. 建立線性資料</h2>
 <p>線性函數可以表示為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(x\)</span>：輸入數值</li>
-<li><span class="mathjax raw">\(y\)</span>：輸出數值</li>
-<li><span class="mathjax raw">\(a\)</span>：斜率（Slope）</li>
-<li><span class="mathjax raw">\(b\)</span>：截距（Intercept）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：輸入數值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>：輸出數值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>：斜率（Slope）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：截距（Intercept）</li>
 </ul>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 y=2x+3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 x=1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">
 y=2(1)+3=5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>當：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 x=2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">
 y=2(2)+3=7
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>使用 Python 產生線性資料：</p>
 <div>
         <pre><code class="python hljs raw">a = 2
@@ -2805,7 +2806,7 @@ print(y_position_correct_list)
         <pre><code class="python hljs raw">y_position = a * x + b
 </code></pre>
       </div>
-<p>根據線性函數計算每個 <span class="mathjax raw">\(x\)</span> 對應的 <span class="mathjax raw">\(y\)</span> 值</p>
+<p>根據線性函數計算每個 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 對應的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> 值</p>
 <div>
         <pre><code class="python hljs raw">y_position_correct_list.append(y_position)
 </code></pre>
@@ -2815,17 +2816,17 @@ print(y_position_correct_list)
 <p>真實資料通常不會完全落在同一條直線上</p>
 <p>因此可以在原本的線性函數中加入隨機誤差，模擬具有雜訊的資料</p>
 <p>原始公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>加入隨機誤差後：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b+\varepsilon
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">
 \varepsilon
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代表隨機誤差（Noise）</p>
 <p>匯入隨機數模組：</p>
 <div>
@@ -2862,25 +2863,25 @@ print(random.random())
 </code></pre>
       </div>
 <p>產生：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 0\leq r&lt;1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>接著減去：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">
 0.5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>得到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mn>0.5</mn><mo>≤</mo><mi>r</mi><mo>−</mo><mn>0.5</mn><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">
 -0.5\leq r-0.5&lt;0.5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>最後乘以：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>10</mn></mrow><annotation encoding="application/x-tex">
 10
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>得到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mn>5</mn><mo>≤</mo><mn>10</mn><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">
 -5\leq10(r-0.5)&lt;5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此這段程式會產生介於 -5（包含）與 5（不包含）之間的隨機誤差</p>
 <p>例如：</p>
 <div>
@@ -3124,9 +3125,9 @@ plt.show()
 <p>代表原始線性公式計算出的 Y 軸數值</p>
 <p>Matplotlib 會將這些資料點依序連接成一條線</p>
 <p>由於所有資料都符合：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>所以圖形會形成直線</p>
 <hr><h2 id="76-f-string-字串格式化">7.6. f-string 字串格式化</h2>
 <div>
@@ -3329,21 +3330,21 @@ plt.show()
 <p>執行後，圖表會包含：</p>
 <ul>
 <li>圓形資料點：加入隨機誤差的模擬資料</li>
-<li>直線：根據原始函數 <span class="mathjax raw">\(y=ax+b\)</span> 計算的基準線</li>
+<li>直線：根據原始函數 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=ax+b</annotation></semantics></math></span> 計算的基準線</li>
 </ul>
 <p>這個程式只是在建立資料並繪製圖表，尚未利用機器學習演算法訓練回歸模型</p>
 <hr><h2 id="79-使用線性回歸演算法訓練模型">7.9. 使用線性回歸演算法訓練模型</h2>
 <p>線性回歸（Linear Regression）是一種監督式學習的回歸演算法，可以根據訓練資料找出適合的線性關係</p>
 <p>前面建立的資料是根據：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b+\varepsilon
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>產生的</p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(a\)</span>：原始直線的斜率</li>
-<li><span class="mathjax raw">\(b\)</span>：原始直線的截距</li>
-<li><span class="mathjax raw">\(\varepsilon\)</span>：隨機誤差</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>：原始直線的斜率</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：原始直線的截距</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>：隨機誤差</li>
 </ul>
 <p>先前的直線是由程式直接指定 <code>a</code> 和 <code>b</code>，而不是利用資料訓練得出來的</p>
 <p>現在使用 Scikit-learn 的 <code>LinearRegression</code>，讓模型根據具有隨機誤差的資料，學習出適合的斜率與截距</p>
@@ -3361,18 +3362,18 @@ y=ax+b+\varepsilon
 <p><code>LinearRegression</code> 主要使用最小平方法（Least Squares）尋找適合的回歸係數</p>
 <p>它會嘗試讓模型的預測值與觀測值之間的平方誤差總和最小</p>
 <p>數學上可以表示為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo stretchy="false">(</mo><mi>a</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 \min_{a,b}\sum_{i=1}^{n}(y_i-(ax_i+b))^2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(n\)</span>：資料筆數</li>
-<li><span class="mathjax raw">\(x_i\)</span>：第 <span class="mathjax raw">\(i\)</span> 筆輸入資料</li>
-<li><span class="mathjax raw">\(y_i\)</span>：第 <span class="mathjax raw">\(i\)</span> 筆觀測值</li>
-<li><span class="mathjax raw">\(a\)</span>：模型需要學習的斜率</li>
-<li><span class="mathjax raw">\(b\)</span>：模型需要學習的截距</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>：資料筆數</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span>：第 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 筆輸入資料</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span>：第 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 筆觀測值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>：模型需要學習的斜率</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：模型需要學習的截距</li>
 </ul>
-<p>模型會利用資料估計 <span class="mathjax raw">\(a\)</span> 和 <span class="mathjax raw">\(b\)</span>，而不是直接使用原本人工指定的數值</p>
+<p>模型會利用資料估計 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> 和 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>，而不是直接使用原本人工指定的數值</p>
 <hr><h3 id="792-使用-reshape-調整資料形狀">7.9.2. 使用 <code>reshape()</code> 調整資料形狀</h3>
 <p>Scikit-learn 的線性回歸模型要求輸入特徵 <code>X</code> 為二維資料<br>
 <mark><strong><code>reshape()</code> 中只有 <code>-1</code> 可以作為負數維度，且最多只能出現一次，其他負數（如 <code>-2</code>、<code>-3</code>）皆不合法。NumPy 會根據原始陣列的元素總數與其他已指定的維度大小，自動推算 <code>-1</code> 所代表的維度大小（例如二維陣列的列數或行數），並確保轉換前後的元素總數相同。</strong></mark></p>
@@ -3541,14 +3542,14 @@ y=ax+b+\varepsilon
       </div>
 <p>會利用訓練資料估計線性回歸模型的係數</p>
 <p>例如：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>a</mi><mo>^</mo></mover><mi>x</mi><mo>+</mo><mover accent="true"><mi>b</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">
 \hat{y}=\hat{a}x+\hat{b}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(\hat{a}\)</span>：模型估計的斜率</li>
-<li><span class="mathjax raw">\(\hat{b}\)</span>：模型估計的截距</li>
-<li><span class="mathjax raw">\(\hat{y}\)</span>：模型預測值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{a}</annotation></semantics></math></span>：模型估計的斜率</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>b</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{b}</annotation></semantics></math></span>：模型估計的截距</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：模型預測值</li>
 </ul>
 <p>由於觀測資料加入了隨機誤差，所以模型估計的係數不一定與原本指定的 <code>a</code>、<code>b</code> 完全相同</p>
 <p>另外：</p>
@@ -3607,15 +3608,15 @@ LR_Model = LR_Algorithm.fit(
 <p>進行模型訓練</p>
 <p>其中 <code>y_position_list</code> 已經包含隨機誤差，因此訓練後的回歸線會根據這些資料點的位置決定</p>
 <p>原始直線：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 y=ax+b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>是人工指定的資料生成規則</p>
 <p>而訓練後的回歸線：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>a</mi><mo>^</mo></mover><mi>x</mi><mo>+</mo><mover accent="true"><mi>b</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">
 \hat{y}=\hat{a}x+\hat{b}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>則是模型根據觀測資料估計得到的結果</p>
 <p>兩者不一定完全重合</p>
-</div><footer>訪問次數 <img src="https://count.getloli.com/@1chblog-machine-learning?theme=3d-num&amp;padding=6&amp;scale=0.8" alt="訪問次數" referrerpolicy="no-referrer"></footer></article><aside class="rail toc"><button aria-controls="toc" aria-expanded="false">目錄</button><div id="toc"><h2>目錄</h2><!--[--><a class="level1" href="#1-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%96%B9%E6%B3%95%E8%AB%96">1. 機器學習方法論</a><a class="level2" href="#11-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86">1.1. 機器學習的基本原理</a><a class="level2" href="#12-%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92%EF%BC%88Supervised-Learning%EF%BC%89">1.2. 監督式學習（Supervised Learning）</a><a class="level2" href="#13-%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92%EF%BC%88Unsupervised-Learning%EF%BC%89">1.3. 非監督式學習（Unsupervised Learning）</a><a class="level2" href="#14-%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Structured-Data%EF%BC%89">1.4. 結構化資料（Structured Data）</a><a class="level2" href="#15-%E9%9D%9E%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Unstructured-Data%EF%BC%89">1.5. 非結構化資料（Unstructured Data）</a><a class="level2" href="#16-%E5%8D%8A%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Semi-Structured-Data%EF%BC%89">1.6. 半結構化資料（Semi-Structured Data）</a><a class="level3" href="#161-%E4%B8%89%E7%A8%AE%E8%B3%87%E6%96%99%E9%A1%9E%E5%9E%8B%E7%9A%84%E5%B7%AE%E7%95%B0">1.6.1. 三種資料類型的差異</a><a class="level2" href="#17-%E5%82%B3%E7%B5%B1%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E8%88%87%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%99%95%E7%90%86%E8%B3%87%E6%96%99%E7%9A%84%E5%B7%AE%E7%95%B0">1.7. 傳統機器學習與深度學習處理資料的差異</a><a class="level3" href="#171-%E5%82%B3%E7%B5%B1%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92">1.7.1. 傳統機器學習</a><a class="level3" href="#172-%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92">1.7.2. 深度學習</a><a class="level2" href="#18-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%9E%8B%EF%BC%88Model%EF%BC%89">1.8. 機器學習模型（Model）</a><a class="level2" href="#19-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E4%B8%BB%E8%A6%81%E6%B5%81%E7%A8%8B">1.9. 機器學習的主要流程</a><a class="level3" href="#191-%E8%B3%87%E6%96%99%E8%92%90%E9%9B%86%EF%BC%88Data-Collection%EF%BC%89">1.9.1. 資料蒐集（Data Collection）</a><a class="level3" href="#192-%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%EF%BC%88Data-Preprocessing%EF%BC%89">1.9.2. 資料前處理（Data Preprocessing）</a><a class="level3" href="#193-%E6%A8%A1%E5%9E%8B%E9%81%B8%E6%93%87%EF%BC%88Model-Selection%EF%BC%89">1.9.3. 模型選擇（Model Selection）</a><a class="level3" href="#194-%E6%A8%A1%E5%9E%8B%E8%A8%93%E7%B7%B4%EF%BC%88Model-Training%EF%BC%89">1.9.4. 模型訓練（Model Training）</a><a class="level3" href="#195-%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC%EF%BC%88Prediction%EF%BC%89">1.9.5. 模型預測（Prediction）</a><a class="level2" href="#110-%E7%89%B9%E5%BE%B5%EF%BC%88Feature%EF%BC%89%E8%88%87%E6%A8%99%E7%B1%A4%EF%BC%88Label%EF%BC%89">1.10. 特徵（Feature）與標籤（Label）</a><a class="level2" href="#111-%E6%A8%A1%E5%9E%8B%E5%8F%83%E6%95%B8%E8%88%87%E8%B6%85%E5%8F%83%E6%95%B8">1.11. 模型參數與超參數</a><a class="level1" href="#2-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E3%80%81%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%88%87%E5%82%B3%E7%B5%B1%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88%E7%9A%84%E5%8D%80%E5%88%A5">2. 機器學習、深度學習與傳統程式設計的區別</a><a class="level2" href="#21-%E5%82%B3%E7%B5%B1%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88%EF%BC%88Traditional-Programming%EF%BC%89">2.1. 傳統程式設計（Traditional Programming）</a><a class="level2" href="#22-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%EF%BC%88Machine-Learning%EF%BC%89">2.2. 機器學習（Machine Learning）</a><a class="level2" href="#23-%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%EF%BC%88Deep-Learning%EF%BC%89">2.3. 深度學習（Deep Learning）</a><a class="level2" href="#24-%E4%B8%89%E8%80%85%E7%9A%84%E4%B8%BB%E8%A6%81%E5%B7%AE%E7%95%B0">2.4. 三者的主要差異</a><a class="level2" href="#25-%E4%B8%89%E8%80%85%E7%9A%84%E7%9B%B8%E4%BC%BC%E4%B9%8B%E8%99%95">2.5. 三者的相似之處</a><a class="level3" href="#251-%E9%83%BD%E9%9C%80%E8%A6%81%E6%BC%94%E7%AE%97%E6%B3%95">2.5.1. 都需要演算法</a><a class="level3" href="#252-%E9%83%BD%E9%9C%80%E8%A6%81%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88">2.5.2. 都需要程式設計</a><a class="level3" href="#253-%E9%83%BD%E5%8F%AF%E8%83%BD%E4%BD%BF%E7%94%A8%E6%95%B8%E5%AD%B8">2.5.3. 都可能使用數學</a><a class="level2" href="#26-%E4%B8%89%E8%80%85%E5%9C%A8%E5%AF%A6%E9%9A%9B%E7%B3%BB%E7%B5%B1%E4%B8%AD%E7%9A%84%E9%97%9C%E4%BF%82">2.6. 三者在實際系統中的關係</a><a class="level1" href="#3-%E5%9B%9E%E6%AD%B8-or-%E5%88%86%E9%A1%9E%EF%BC%88Regression-vs-Classification%EF%BC%89">3. 回歸 or 分類（Regression vs Classification）</a><a class="level2" href="#31-%E5%9B%9E%E6%AD%B8%EF%BC%88Regression%EF%BC%89">3.1. 回歸（Regression）</a><a class="level3" href="#311-%E6%88%BF%E5%83%B9%E9%A0%90%E6%B8%AC%E7%AF%84%E4%BE%8B">3.1.1. 房價預測範例</a><a class="level3" href="#312-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%BC%B8%E5%87%BA%E7%89%B9%E6%80%A7">3.1.2. 回歸模型的輸出特性</a><a class="level2" href="#32-%E5%88%86%E9%A1%9E%EF%BC%88Classification%EF%BC%89">3.2. 分類（Classification）</a><a class="level3" href="#321-%E6%94%B6%E5%85%A5%E5%88%86%E9%A1%9E%E7%AF%84%E4%BE%8B">3.2.1. 收入分類範例</a><a class="level2" href="#33-%E4%BA%8C%E5%85%83%E5%88%86%E9%A1%9E%EF%BC%88Binary-Classification%EF%BC%89">3.3. 二元分類（Binary Classification）</a><a class="level2" href="#34-%E5%A4%9A%E9%A1%9E%E5%88%A5%E5%88%86%E9%A1%9E%EF%BC%88Multiclass-Classification%EF%BC%89">3.4. 多類別分類（Multiclass Classification）</a><a class="level2" href="#35-%E5%9B%9E%E6%AD%B8%E8%88%87%E5%88%86%E9%A1%9E%E7%9A%84%E4%B8%BB%E8%A6%81%E5%B7%AE%E7%95%B0">3.5. 回歸與分類的主要差異</a><a class="level2" href="#36-%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%B7%E5%9B%9E%E6%AD%B8%E6%88%96%E5%88%86%E9%A1%9E">3.6. 如何判斷回歸或分類</a><a class="level3" href="#361-%E9%A0%90%E6%B8%AC%E6%95%B8%E5%80%BC">3.6.1. 預測數值</a><a class="level3" href="#362-%E9%A0%90%E6%B8%AC%E9%A1%9E%E5%88%A5">3.6.2. 預測類別</a><a class="level3" href="#363-%E6%95%B8%E5%AD%97%E4%B8%8D%E4%B8%80%E5%AE%9A%E4%BB%A3%E8%A1%A8%E5%9B%9E%E6%AD%B8">3.6.3. 數字不一定代表回歸</a><a class="level1" href="#4-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%A5%97%E4%BB%B6-Scikit-learn">4. 機器學習套件 Scikit-learn</a><a class="level2" href="#41-Scikit-learn-%E7%9A%84%E5%AE%89%E8%A3%9D%E8%88%87%E5%8C%AF%E5%85%A5">4.1. Scikit-learn 的安裝與匯入</a><a class="level2" href="#42-Scikit-learn-%E7%9A%84%E5%9B%9E%E6%AD%B8%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B">4.2. Scikit-learn 的回歸與分類模型</a><a class="level3" href="#421-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%EF%BC%88Regressor%EF%BC%89">4.2.1. 回歸模型（Regressor）</a><a class="level3" href="#422-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%EF%BC%88Classifier%EF%BC%89">4.2.2. 分類模型（Classifier）</a><a class="level3" href="#423-%E6%A8%A1%E5%9E%8B%E5%90%8D%E7%A8%B1%E4%B8%AD%E7%9A%84-Regressor-%E8%88%87-Classifier">4.2.3. 模型名稱中的 Regressor 與 Classifier</a><a class="level2" href="#43-Scikit-learn-%E7%9A%84%E6%A8%A1%E7%B5%84%E6%9E%B6%E6%A7%8B">4.3. Scikit-learn 的模組架構</a><a class="level2" href="#44-Estimator-%E4%BC%B0%E8%A8%88%E5%99%A8">4.4. Estimator 估計器</a><a class="level2" href="#45-fit-%E6%A8%A1%E5%9E%8B%E8%A8%93%E7%B7%B4">4.5. fit() 模型訓練</a><a class="level2" href="#46-predict-%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC">4.6. predict() 模型預測</a><a class="level2" href="#47-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E7%9A%84-predict-%E5%B7%AE%E7%95%B0">4.7. 回歸模型與分類模型的 predict() 差異</a><a class="level3" href="#471-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.1. 回歸模型實作</a><a class="level3" href="#472-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.2. 分類模型實作</a><a class="level2" href="#48-Scikit-learn-%E7%9A%84%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F">4.8. Scikit-learn 的資料格式</a><a class="level2" href="#49-train_test_split-%E8%B3%87%E6%96%99%E5%88%87%E5%88%86">4.9. train_test_split() 資料切分</a><a class="level2" href="#410-Scikit-learn-%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%BB%BA%E7%AB%8B%E6%B5%81%E7%A8%8B">4.10. Scikit-learn 的模型建立流程</a><a class="level1" href="#5-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%EF%BC%88Polynomial-Regression%EF%BC%89">5. 多項式回歸（Polynomial Regression）</a><a class="level2" href="#51-%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E8%88%87%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E5%B7%AE%E7%95%B0">5.1. 線性回歸與多項式回歸的差異</a><a class="level2" href="#52-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F">5.2. 多項式回歸的數學公式</a><a class="level2" href="#53-%E5%A4%9A%E9%A0%85%E5%BC%8F%E7%9A%84%E6%AC%A1%E6%95%B8%EF%BC%88Degree%EF%BC%89">5.3. 多項式的次數（Degree）</a><a class="level3" href="#531-%E4%B8%80%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.1. 一次多項式</a><a class="level3" href="#532-%E4%BA%8C%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.2. 二次多項式</a><a class="level3" href="#533-%E4%B8%89%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.3. 三次多項式</a><a class="level2" href="#54-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E8%A8%88%E7%AE%97%E6%96%B9%E5%BC%8F">5.4. 多項式回歸的計算方式</a><a class="level2" href="#55-%E7%82%BA%E4%BB%80%E9%BA%BC%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E4%BB%8D%E7%84%B6%E5%B1%AC%E6%96%BC%E7%B7%9A%E6%80%A7%E6%A8%A1%E5%9E%8B">5.5. 為什麼多項式回歸仍然屬於線性模型</a><a class="level2" href="#56-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E6%9B%B2%E7%B7%9A%E6%93%AC%E5%90%88%EF%BC%88Curve-Fitting%EF%BC%89">5.6. 多項式回歸的曲線擬合（Curve Fitting）</a><a class="level2" href="#57-%E5%A4%9A%E9%A0%85%E5%BC%8F%E6%AC%A1%E6%95%B8%E8%88%87%E6%A8%A1%E5%9E%8B%E8%A4%87%E9%9B%9C%E5%BA%A6">5.7. 多項式次數與模型複雜度</a><a class="level3" href="#571-%E6%AC%A0%E6%93%AC%E5%90%88%EF%BC%88Underfitting%EF%BC%89">5.7.1. 欠擬合（Underfitting）</a><a class="level3" href="#572-%E9%81%8E%E5%BA%A6%E6%93%AC%E5%90%88%EF%BC%88Overfitting%EF%BC%89">5.7.2. 過度擬合（Overfitting）</a><a class="level2" href="#58-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83">5.8. 多項式回歸的適用情境</a><a class="level2" href="#59-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E9%99%90%E5%88%B6">5.9. 多項式回歸的限制</a><a class="level1" href="#7-%E5%AF%A6%E4%BD%9C">7. 實作</a><a class="level2" href="#71-%E5%BB%BA%E7%AB%8B%E7%B7%9A%E6%80%A7%E8%B3%87%E6%96%99">7.1. 建立線性資料</a><a class="level2" href="#72-%E4%BD%BF%E7%94%A8-randomrandom-%E7%94%A2%E7%94%9F%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99">7.2. 使用 random.random() 產生隨機資料</a><a class="level3" href="#721-%E8%AA%BF%E6%95%B4%E9%9A%A8%E6%A9%9F%E6%95%B8%E7%AF%84%E5%9C%8D">7.2.1. 調整隨機數範圍</a><a class="level2" href="#73-%E5%BB%BA%E7%AB%8B%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99%E8%88%87%E5%9F%BA%E6%BA%96%E7%B7%9A%E8%B3%87%E6%96%99">7.3. 建立隨機資料與基準線資料</a><a class="level2" href="#74-%E4%BD%BF%E7%94%A8-zip-%E5%90%8C%E6%99%82%E9%81%8D%E6%AD%B7%E5%85%A9%E5%80%8B%E4%B8%B2%E5%88%97">7.4. 使用 zip() 同時遍歷兩個串列</a><a class="level3" href="#741-%E6%AF%94%E8%BC%83%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99%E8%88%87%E5%9F%BA%E6%BA%96%E8%B3%87%E6%96%99">7.4.1. 比較隨機資料與基準資料</a><a class="level2" href="#75-%E4%BD%BF%E7%94%A8-Matplotlib-%E7%B9%AA%E8%A3%BD%E7%B7%9A%E6%80%A7%E8%B3%87%E6%96%99">7.5. 使用 Matplotlib 繪製線性資料</a><a class="level3" href="#751-pltfigure-%E5%BB%BA%E7%AB%8B%E7%95%AB%E5%B8%83">7.5.1. plt.figure() 建立畫布</a><a class="level3" href="#752-pltplot-%E7%B9%AA%E8%A3%BD%E8%B3%87%E6%96%99%E9%BB%9E">7.5.2. plt.plot() 繪製資料點</a><a class="level3" href="#753-%E7%B9%AA%E8%A3%BD%E5%9F%BA%E6%BA%96%E7%9B%B4%E7%B7%9A">7.5.3. 繪製基準直線</a><a class="level2" href="#76-f-string-%E5%AD%97%E4%B8%B2%E6%A0%BC%E5%BC%8F%E5%8C%96">7.6. f-string 字串格式化</a><a class="level2" href="#77-%E8%A8%AD%E5%AE%9A%E5%9C%96%E8%A1%A8%E6%A8%99%E9%A1%8C%E8%88%87%E5%BA%A7%E6%A8%99%E8%BB%B8">7.7. 設定圖表標題與座標軸</a><a class="level2" href="#78-%E5%AE%8C%E6%95%B4%E7%A8%8B%E5%BC%8F%E5%AF%A6%E4%BD%9C">7.8. 完整程式實作</a><a class="level2" href="#79-%E4%BD%BF%E7%94%A8%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E6%BC%94%E7%AE%97%E6%B3%95%E8%A8%93%E7%B7%B4%E6%A8%A1%E5%9E%8B">7.9. 使用線性回歸演算法訓練模型</a><a class="level3" href="#791-%E5%8C%AF%E5%85%A5-LinearRegression">7.9.1. 匯入 LinearRegression</a><a class="level3" href="#792-%E4%BD%BF%E7%94%A8-reshape-%E8%AA%BF%E6%95%B4%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">7.9.2. 使用 reshape() 調整資料形狀</a><a class="level3" href="#793-%E8%AA%BF%E6%95%B4-Y-%E8%BB%B8%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">7.9.3. 調整 Y 軸資料形狀</a><a class="level3" href="#794-%E5%BB%BA%E7%AB%8B%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B">7.9.4. 建立線性回歸模型</a><a class="level3" href="#795-%E4%BD%BF%E7%94%A8-fit-%E8%A8%93%E7%B7%B4%E6%A8%A1%E5%9E%8B">7.9.5. 使用 fit() 訓練模型</a><a class="level3" href="#796-%E5%AE%8C%E6%95%B4%E7%A8%8B%E5%BC%8F">7.9.6. 完整程式</a><!--]--></div></aside></main><!--]--></body>
+</div><footer>訪問次數 <img src="https://count.getloli.com/@1chblog-machine-learning?theme=3d-num&amp;padding=6&amp;scale=0.8" width="86" height="20" alt="訪問次數" referrerpolicy="no-referrer"></footer></article><aside class="rail toc"><button aria-controls="toc" aria-expanded="false">目錄</button><div id="toc"><h2>目錄</h2><!--[--><a class="level1" href="#1-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%96%B9%E6%B3%95%E8%AB%96">1. 機器學習方法論</a><a class="level2" href="#11-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86">1.1. 機器學習的基本原理</a><a class="level2" href="#12-%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92%EF%BC%88Supervised-Learning%EF%BC%89">1.2. 監督式學習（Supervised Learning）</a><a class="level2" href="#13-%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92%EF%BC%88Unsupervised-Learning%EF%BC%89">1.3. 非監督式學習（Unsupervised Learning）</a><a class="level2" href="#14-%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Structured-Data%EF%BC%89">1.4. 結構化資料（Structured Data）</a><a class="level2" href="#15-%E9%9D%9E%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Unstructured-Data%EF%BC%89">1.5. 非結構化資料（Unstructured Data）</a><a class="level2" href="#16-%E5%8D%8A%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99%EF%BC%88Semi-Structured-Data%EF%BC%89">1.6. 半結構化資料（Semi-Structured Data）</a><a class="level3" href="#161-%E4%B8%89%E7%A8%AE%E8%B3%87%E6%96%99%E9%A1%9E%E5%9E%8B%E7%9A%84%E5%B7%AE%E7%95%B0">1.6.1. 三種資料類型的差異</a><a class="level2" href="#17-%E5%82%B3%E7%B5%B1%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E8%88%87%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%99%95%E7%90%86%E8%B3%87%E6%96%99%E7%9A%84%E5%B7%AE%E7%95%B0">1.7. 傳統機器學習與深度學習處理資料的差異</a><a class="level3" href="#171-%E5%82%B3%E7%B5%B1%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92">1.7.1. 傳統機器學習</a><a class="level3" href="#172-%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92">1.7.2. 深度學習</a><a class="level2" href="#18-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%9E%8B%EF%BC%88Model%EF%BC%89">1.8. 機器學習模型（Model）</a><a class="level2" href="#19-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E4%B8%BB%E8%A6%81%E6%B5%81%E7%A8%8B">1.9. 機器學習的主要流程</a><a class="level3" href="#191-%E8%B3%87%E6%96%99%E8%92%90%E9%9B%86%EF%BC%88Data-Collection%EF%BC%89">1.9.1. 資料蒐集（Data Collection）</a><a class="level3" href="#192-%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%EF%BC%88Data-Preprocessing%EF%BC%89">1.9.2. 資料前處理（Data Preprocessing）</a><a class="level3" href="#193-%E6%A8%A1%E5%9E%8B%E9%81%B8%E6%93%87%EF%BC%88Model-Selection%EF%BC%89">1.9.3. 模型選擇（Model Selection）</a><a class="level3" href="#194-%E6%A8%A1%E5%9E%8B%E8%A8%93%E7%B7%B4%EF%BC%88Model-Training%EF%BC%89">1.9.4. 模型訓練（Model Training）</a><a class="level3" href="#195-%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC%EF%BC%88Prediction%EF%BC%89">1.9.5. 模型預測（Prediction）</a><a class="level2" href="#110-%E7%89%B9%E5%BE%B5%EF%BC%88Feature%EF%BC%89%E8%88%87%E6%A8%99%E7%B1%A4%EF%BC%88Label%EF%BC%89">1.10. 特徵（Feature）與標籤（Label）</a><a class="level2" href="#111-%E6%A8%A1%E5%9E%8B%E5%8F%83%E6%95%B8%E8%88%87%E8%B6%85%E5%8F%83%E6%95%B8">1.11. 模型參數與超參數</a><a class="level1" href="#2-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E3%80%81%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%88%87%E5%82%B3%E7%B5%B1%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88%E7%9A%84%E5%8D%80%E5%88%A5">2. 機器學習、深度學習與傳統程式設計的區別</a><a class="level2" href="#21-%E5%82%B3%E7%B5%B1%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88%EF%BC%88Traditional-Programming%EF%BC%89">2.1. 傳統程式設計（Traditional Programming）</a><a class="level2" href="#22-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%EF%BC%88Machine-Learning%EF%BC%89">2.2. 機器學習（Machine Learning）</a><a class="level2" href="#23-%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%EF%BC%88Deep-Learning%EF%BC%89">2.3. 深度學習（Deep Learning）</a><a class="level2" href="#24-%E4%B8%89%E8%80%85%E7%9A%84%E4%B8%BB%E8%A6%81%E5%B7%AE%E7%95%B0">2.4. 三者的主要差異</a><a class="level2" href="#25-%E4%B8%89%E8%80%85%E7%9A%84%E7%9B%B8%E4%BC%BC%E4%B9%8B%E8%99%95">2.5. 三者的相似之處</a><a class="level3" href="#251-%E9%83%BD%E9%9C%80%E8%A6%81%E6%BC%94%E7%AE%97%E6%B3%95">2.5.1. 都需要演算法</a><a class="level3" href="#252-%E9%83%BD%E9%9C%80%E8%A6%81%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88">2.5.2. 都需要程式設計</a><a class="level3" href="#253-%E9%83%BD%E5%8F%AF%E8%83%BD%E4%BD%BF%E7%94%A8%E6%95%B8%E5%AD%B8">2.5.3. 都可能使用數學</a><a class="level2" href="#26-%E4%B8%89%E8%80%85%E5%9C%A8%E5%AF%A6%E9%9A%9B%E7%B3%BB%E7%B5%B1%E4%B8%AD%E7%9A%84%E9%97%9C%E4%BF%82">2.6. 三者在實際系統中的關係</a><a class="level1" href="#3-%E5%9B%9E%E6%AD%B8-or-%E5%88%86%E9%A1%9E%EF%BC%88Regression-vs-Classification%EF%BC%89">3. 回歸 or 分類（Regression vs Classification）</a><a class="level2" href="#31-%E5%9B%9E%E6%AD%B8%EF%BC%88Regression%EF%BC%89">3.1. 回歸（Regression）</a><a class="level3" href="#311-%E6%88%BF%E5%83%B9%E9%A0%90%E6%B8%AC%E7%AF%84%E4%BE%8B">3.1.1. 房價預測範例</a><a class="level3" href="#312-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%BC%B8%E5%87%BA%E7%89%B9%E6%80%A7">3.1.2. 回歸模型的輸出特性</a><a class="level2" href="#32-%E5%88%86%E9%A1%9E%EF%BC%88Classification%EF%BC%89">3.2. 分類（Classification）</a><a class="level3" href="#321-%E6%94%B6%E5%85%A5%E5%88%86%E9%A1%9E%E7%AF%84%E4%BE%8B">3.2.1. 收入分類範例</a><a class="level2" href="#33-%E4%BA%8C%E5%85%83%E5%88%86%E9%A1%9E%EF%BC%88Binary-Classification%EF%BC%89">3.3. 二元分類（Binary Classification）</a><a class="level2" href="#34-%E5%A4%9A%E9%A1%9E%E5%88%A5%E5%88%86%E9%A1%9E%EF%BC%88Multiclass-Classification%EF%BC%89">3.4. 多類別分類（Multiclass Classification）</a><a class="level2" href="#35-%E5%9B%9E%E6%AD%B8%E8%88%87%E5%88%86%E9%A1%9E%E7%9A%84%E4%B8%BB%E8%A6%81%E5%B7%AE%E7%95%B0">3.5. 回歸與分類的主要差異</a><a class="level2" href="#36-%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%B7%E5%9B%9E%E6%AD%B8%E6%88%96%E5%88%86%E9%A1%9E">3.6. 如何判斷回歸或分類</a><a class="level3" href="#361-%E9%A0%90%E6%B8%AC%E6%95%B8%E5%80%BC">3.6.1. 預測數值</a><a class="level3" href="#362-%E9%A0%90%E6%B8%AC%E9%A1%9E%E5%88%A5">3.6.2. 預測類別</a><a class="level3" href="#363-%E6%95%B8%E5%AD%97%E4%B8%8D%E4%B8%80%E5%AE%9A%E4%BB%A3%E8%A1%A8%E5%9B%9E%E6%AD%B8">3.6.3. 數字不一定代表回歸</a><a class="level1" href="#4-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%A5%97%E4%BB%B6-Scikit-learn">4. 機器學習套件 Scikit-learn</a><a class="level2" href="#41-Scikit-learn-%E7%9A%84%E5%AE%89%E8%A3%9D%E8%88%87%E5%8C%AF%E5%85%A5">4.1. Scikit-learn 的安裝與匯入</a><a class="level2" href="#42-Scikit-learn-%E7%9A%84%E5%9B%9E%E6%AD%B8%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B">4.2. Scikit-learn 的回歸與分類模型</a><a class="level3" href="#421-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%EF%BC%88Regressor%EF%BC%89">4.2.1. 回歸模型（Regressor）</a><a class="level3" href="#422-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%EF%BC%88Classifier%EF%BC%89">4.2.2. 分類模型（Classifier）</a><a class="level3" href="#423-%E6%A8%A1%E5%9E%8B%E5%90%8D%E7%A8%B1%E4%B8%AD%E7%9A%84-Regressor-%E8%88%87-Classifier">4.2.3. 模型名稱中的 Regressor 與 Classifier</a><a class="level2" href="#43-Scikit-learn-%E7%9A%84%E6%A8%A1%E7%B5%84%E6%9E%B6%E6%A7%8B">4.3. Scikit-learn 的模組架構</a><a class="level2" href="#44-Estimator-%E4%BC%B0%E8%A8%88%E5%99%A8">4.4. Estimator 估計器</a><a class="level2" href="#45-fit-%E6%A8%A1%E5%9E%8B%E8%A8%93%E7%B7%B4">4.5. fit() 模型訓練</a><a class="level2" href="#46-predict-%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC">4.6. predict() 模型預測</a><a class="level2" href="#47-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E7%9A%84-predict-%E5%B7%AE%E7%95%B0">4.7. 回歸模型與分類模型的 predict() 差異</a><a class="level3" href="#471-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.1. 回歸模型實作</a><a class="level3" href="#472-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.2. 分類模型實作</a><a class="level2" href="#48-Scikit-learn-%E7%9A%84%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F">4.8. Scikit-learn 的資料格式</a><a class="level2" href="#49-train_test_split-%E8%B3%87%E6%96%99%E5%88%87%E5%88%86">4.9. train_test_split() 資料切分</a><a class="level2" href="#410-Scikit-learn-%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%BB%BA%E7%AB%8B%E6%B5%81%E7%A8%8B">4.10. Scikit-learn 的模型建立流程</a><a class="level1" href="#5-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%EF%BC%88Polynomial-Regression%EF%BC%89">5. 多項式回歸（Polynomial Regression）</a><a class="level2" href="#51-%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E8%88%87%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E5%B7%AE%E7%95%B0">5.1. 線性回歸與多項式回歸的差異</a><a class="level2" href="#52-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F">5.2. 多項式回歸的數學公式</a><a class="level2" href="#53-%E5%A4%9A%E9%A0%85%E5%BC%8F%E7%9A%84%E6%AC%A1%E6%95%B8%EF%BC%88Degree%EF%BC%89">5.3. 多項式的次數（Degree）</a><a class="level3" href="#531-%E4%B8%80%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.1. 一次多項式</a><a class="level3" href="#532-%E4%BA%8C%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.2. 二次多項式</a><a class="level3" href="#533-%E4%B8%89%E6%AC%A1%E5%A4%9A%E9%A0%85%E5%BC%8F">5.3.3. 三次多項式</a><a class="level2" href="#54-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E8%A8%88%E7%AE%97%E6%96%B9%E5%BC%8F">5.4. 多項式回歸的計算方式</a><a class="level2" href="#55-%E7%82%BA%E4%BB%80%E9%BA%BC%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E4%BB%8D%E7%84%B6%E5%B1%AC%E6%96%BC%E7%B7%9A%E6%80%A7%E6%A8%A1%E5%9E%8B">5.5. 為什麼多項式回歸仍然屬於線性模型</a><a class="level2" href="#56-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E6%9B%B2%E7%B7%9A%E6%93%AC%E5%90%88%EF%BC%88Curve-Fitting%EF%BC%89">5.6. 多項式回歸的曲線擬合（Curve Fitting）</a><a class="level2" href="#57-%E5%A4%9A%E9%A0%85%E5%BC%8F%E6%AC%A1%E6%95%B8%E8%88%87%E6%A8%A1%E5%9E%8B%E8%A4%87%E9%9B%9C%E5%BA%A6">5.7. 多項式次數與模型複雜度</a><a class="level3" href="#571-%E6%AC%A0%E6%93%AC%E5%90%88%EF%BC%88Underfitting%EF%BC%89">5.7.1. 欠擬合（Underfitting）</a><a class="level3" href="#572-%E9%81%8E%E5%BA%A6%E6%93%AC%E5%90%88%EF%BC%88Overfitting%EF%BC%89">5.7.2. 過度擬合（Overfitting）</a><a class="level2" href="#58-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83">5.8. 多項式回歸的適用情境</a><a class="level2" href="#59-%E5%A4%9A%E9%A0%85%E5%BC%8F%E5%9B%9E%E6%AD%B8%E7%9A%84%E9%99%90%E5%88%B6">5.9. 多項式回歸的限制</a><a class="level1" href="#7-%E5%AF%A6%E4%BD%9C">7. 實作</a><a class="level2" href="#71-%E5%BB%BA%E7%AB%8B%E7%B7%9A%E6%80%A7%E8%B3%87%E6%96%99">7.1. 建立線性資料</a><a class="level2" href="#72-%E4%BD%BF%E7%94%A8-randomrandom-%E7%94%A2%E7%94%9F%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99">7.2. 使用 random.random() 產生隨機資料</a><a class="level3" href="#721-%E8%AA%BF%E6%95%B4%E9%9A%A8%E6%A9%9F%E6%95%B8%E7%AF%84%E5%9C%8D">7.2.1. 調整隨機數範圍</a><a class="level2" href="#73-%E5%BB%BA%E7%AB%8B%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99%E8%88%87%E5%9F%BA%E6%BA%96%E7%B7%9A%E8%B3%87%E6%96%99">7.3. 建立隨機資料與基準線資料</a><a class="level2" href="#74-%E4%BD%BF%E7%94%A8-zip-%E5%90%8C%E6%99%82%E9%81%8D%E6%AD%B7%E5%85%A9%E5%80%8B%E4%B8%B2%E5%88%97">7.4. 使用 zip() 同時遍歷兩個串列</a><a class="level3" href="#741-%E6%AF%94%E8%BC%83%E9%9A%A8%E6%A9%9F%E8%B3%87%E6%96%99%E8%88%87%E5%9F%BA%E6%BA%96%E8%B3%87%E6%96%99">7.4.1. 比較隨機資料與基準資料</a><a class="level2" href="#75-%E4%BD%BF%E7%94%A8-Matplotlib-%E7%B9%AA%E8%A3%BD%E7%B7%9A%E6%80%A7%E8%B3%87%E6%96%99">7.5. 使用 Matplotlib 繪製線性資料</a><a class="level3" href="#751-pltfigure-%E5%BB%BA%E7%AB%8B%E7%95%AB%E5%B8%83">7.5.1. plt.figure() 建立畫布</a><a class="level3" href="#752-pltplot-%E7%B9%AA%E8%A3%BD%E8%B3%87%E6%96%99%E9%BB%9E">7.5.2. plt.plot() 繪製資料點</a><a class="level3" href="#753-%E7%B9%AA%E8%A3%BD%E5%9F%BA%E6%BA%96%E7%9B%B4%E7%B7%9A">7.5.3. 繪製基準直線</a><a class="level2" href="#76-f-string-%E5%AD%97%E4%B8%B2%E6%A0%BC%E5%BC%8F%E5%8C%96">7.6. f-string 字串格式化</a><a class="level2" href="#77-%E8%A8%AD%E5%AE%9A%E5%9C%96%E8%A1%A8%E6%A8%99%E9%A1%8C%E8%88%87%E5%BA%A7%E6%A8%99%E8%BB%B8">7.7. 設定圖表標題與座標軸</a><a class="level2" href="#78-%E5%AE%8C%E6%95%B4%E7%A8%8B%E5%BC%8F%E5%AF%A6%E4%BD%9C">7.8. 完整程式實作</a><a class="level2" href="#79-%E4%BD%BF%E7%94%A8%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E6%BC%94%E7%AE%97%E6%B3%95%E8%A8%93%E7%B7%B4%E6%A8%A1%E5%9E%8B">7.9. 使用線性回歸演算法訓練模型</a><a class="level3" href="#791-%E5%8C%AF%E5%85%A5-LinearRegression">7.9.1. 匯入 LinearRegression</a><a class="level3" href="#792-%E4%BD%BF%E7%94%A8-reshape-%E8%AA%BF%E6%95%B4%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">7.9.2. 使用 reshape() 調整資料形狀</a><a class="level3" href="#793-%E8%AA%BF%E6%95%B4-Y-%E8%BB%B8%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">7.9.3. 調整 Y 軸資料形狀</a><a class="level3" href="#794-%E5%BB%BA%E7%AB%8B%E7%B7%9A%E6%80%A7%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B">7.9.4. 建立線性回歸模型</a><a class="level3" href="#795-%E4%BD%BF%E7%94%A8-fit-%E8%A8%93%E7%B7%B4%E6%A8%A1%E5%9E%8B">7.9.5. 使用 fit() 訓練模型</a><a class="level3" href="#796-%E5%AE%8C%E6%95%B4%E7%A8%8B%E5%BC%8F">7.9.6. 完整程式</a><!--]--></div></aside></main><!--]--></body>
 </html>

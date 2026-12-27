@@ -35,9 +35,12 @@ export default {
    <Profile v-if="!root"/>
    <div class="column">
     <template v-if="home">
-     <div class="intro" hidden><b>歡迎來到1ch的部落格</b><button>Skip</button></div>
+     <dialog class="intro" aria-label="歡迎來到1ch的部落格">
+       <b aria-hidden="true"><span v-for="(letter,i) in '歡迎來到1ch的部落格'" :style="{'--i':i}">{{letter}}</span></b>
+       <button>Skip</button>
+     </dialog>
      <section class="hero"><small>HELLO, WORLD!</small>
-       <h1>嗨，我是 <em>1ch</em><span>_</span></h1>
+       <h1 aria-label="1ch的部落格"><em v-for="(letter,i) in '1ch的部落格'" :style="{'--i':i}">{{letter}}</em><span>_</span></h1>
        <p>喜歡寫程式，正在探索 LLM 和網頁前後端。<br>這裡收錄我的自學筆記。</p>
        <a class="primary" href="about.html">關於我 →</a><a href="contact.html">聯絡我 ↗</a>
      </section>
@@ -50,7 +53,7 @@ export default {
     <p>大家好我是中二中電研副社✨，不會左腳踩右腳飛去你家敲代碼，也不會360度旋轉跳躍加滑鏟帶你從git入門到入土，本人熱愛學習程式相關的東西ex:LLM、網頁前後端。</p>
     <a class="primary" href="contact.html">聯絡我 →</a></section>
     <section class="panel info" v-else><h1>聯絡我</h1>
-     <a class="social" v-for="[id,name,label,url] in contacts" :href="url" rel="noreferrer"><img :src="'icons/'+id+'.svg'" alt="">{{name}} <span>{{label}} ↗</span></a>
+     <a class="social" v-for="[id,name,label,url] in contacts" :href="url" rel="noreferrer"><img :src="'icons/'+id+'.svg'" width="22" height="22" alt="">{{name}} <span>{{label}} ↗</span></a>
     </section>
    </div>
  </main>`,

@@ -17,12 +17,12 @@ export const Navigation = {
 export const Profile = {
   data: () => ({ contacts }),
   template: `<aside class="profile panel">
- <div class="sky"></div><img class="avatar" src="1ch.png" alt="1ch 頭像">
+ <div class="sky"></div><img class="avatar" width="108" height="108" src="1ch.png" alt="1ch 頭像">
  <div class="identity"><strong>1ch</strong><small>@1ch666</small>
  <p>中二中電研副社</p>
  <div class="tags"><span v-for="tag in ['Python','LLM','Web','Git']">{{tag}}</span></div>
  <a class="social" v-for="[id,name,label,url] in contacts" :href="url" rel="noreferrer">
- <img :src="'icons/'+id+'.svg'" alt="">{{name}} <span>↗</span></a></div></aside>`,
+ <img :src="'icons/'+id+'.svg'" width="22" height="22" alt="">{{name}} <span>↗</span></a></div></aside>`,
 };
 
 export const Archive = {
@@ -45,5 +45,5 @@ export const Rail = {
 
 export const Counter = {
   props: ["slug"],
-  template: `<footer>訪問次數 <img :src="'https://count.getloli.com/@1chblog-'+slug+'?theme=3d-num&padding=6&scale=0.8'" alt="訪問次數" referrerpolicy="no-referrer"></footer>`,
+  template: `<footer>訪問次數 <img :src="'https://count.getloli.com/@1chblog-'+slug+'?theme=3d-num&padding=6&scale=0.8'" width="86" height="20" alt="訪問次數" referrerpolicy="no-referrer"></footer>`,
 };

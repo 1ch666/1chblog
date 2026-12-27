@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Python 資料處理與分析 | 1ch的部落格</title>
 <link rel="icon" href="../1ch.png">
-<link rel="stylesheet" href="../style.css?v=fedc493744">
-<script defer src="../site.js?v=14b9c457ce"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+<link rel="stylesheet" href="../style.css?v=70206c1887">
+<script defer src="../site.js?v=d3dcd76f94"></script>
+
 </head>
 <body><!--[--><header><nav><a class="logo" href="../index.html"><b>1ch</b> 的部落格</a><!--[--><a href="../index.html">首頁</a><a href="../posts/index.html" aria-current="page">文章</a><a href="../about.html">關於</a><a href="../contact.html">聯絡</a><!--]--></nav></header><main class="book reader"><aside class="rail books"><button aria-controls="books" aria-expanded="false">書籍</button><div id="books"><h2>書籍</h2><!--[--><a class="levelundefined" href="python-ml-dl-web.html">書本總覽</a><a class="levelundefined" href="python-basics.html">01　Python 基礎語法</a><a class="levelundefined" href="python-algorithms.html">02　Python 演算法基礎</a><a class="levelundefined" href="flask-web.html">03　Flask 網站開發</a><a class="levelundefined" href="python-data-analysis.html" aria-current="page">04　Python 資料處理與分析</a><a class="levelundefined" href="machine-learning.html">05　機器學習</a><!--]--></div></aside><article class="panel"><time>2026-10-17</time><h1>Python 資料處理與分析</h1><div id="doc"><h1 id="1-矩陣">1. 矩陣</h1>
 <p>本章矩陣內容參考下方教材整理，僅作為個人學習筆記使用，部分圖片引用自原教材，若有侵權疑慮請聯絡我移除</p>
@@ -67,9 +68,9 @@ print(a)
 </code></pre>
       </div>
 <p>這是一個一維 NumPy 陣列，也可以用來表示向量：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
 [1,2,3,4]
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="222-二維陣列">2.2.2. 二維陣列</h3>
 <div>
         <pre><code class="python hljs raw">a = np.array([
@@ -87,17 +88,17 @@ print(a)
 </code></pre>
       </div>
 <p>也就是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1 &amp; 2 &amp; 3 \\
 4 &amp; 5 &amp; 6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這是一個：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2 \times 3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>矩陣</p>
 <h2 id="23-npdot-用法">2.3. <code>np.dot()</code> 用法</h2>
 <p><code>np.dot()</code> 用來計算兩個陣列的點積</p>
@@ -125,13 +126,13 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
 1 \times 4 + 2 \times 5 + 3 \times 6
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>所以：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">
 1 \times 4 + 2 \times 5 + 3 \times 6 = 32
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這就是向量的內積</p>
 <hr><h3 id="232-二維陣列的-npdot">2.3.2. 二維陣列的 <code>np.dot()</code></h3>
 <p>如果 <code>a</code> 和 <code>b</code> 都是二維陣列，<code>np.dot()</code> 會進行矩陣乘法</p>
@@ -166,39 +167,39 @@ b.shape = (3, 2)
 </code></pre>
       </div>
 <p>所以：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
 (2 \times 3)(3 \times 2)
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>可以相乘</p>
 <p>結果會是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 2 \times 2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>矩陣</p>
 <hr><h3 id="233-計算過程">2.3.3. 計算過程</h3>
 <p>第一個位置：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mn>11</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>×</mo><mn>7</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>11</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>58</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
 c_{11}
 &amp;=1\times7+2\times9+3\times11 \\
 &amp;=58
 \end{aligned}
-\]</span><br>
+</annotation></semantics></math></span><br>
 第二個位置：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mn>12</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>12</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>64</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
 c_{12}
 &amp;=1\times8+2\times10+3\times12 \\
 &amp;=64
 \end{aligned}
-\]</span><br>
+</annotation></semantics></math></span><br>
 最後得到：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>58</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>64</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>139</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>154</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 58 &amp; 64 \\
 139 &amp; 154
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <h2 id="24-reshape-用法">2.4. <code>reshape()</code> 用法</h2>
 <p><code>reshape()</code> 用來改變 NumPy 陣列的形狀</p>
 <p>它只會改變資料排列方式，不會改變元素內容</p>
@@ -236,9 +237,9 @@ print(b)
 </code></pre>
       </div>
 <p>也就是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2\times3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>矩陣</p>
 <hr><h3 id="242-改成不同形狀">2.4.2. 改成不同形狀</h3>
 <p>同樣 6 個元素，也可以改成：</p>
@@ -261,9 +262,9 @@ print(b)
 </code></pre>
       </div>
 <p>也就是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 3\times2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="243-元素總數必須相同">2.4.3. 元素總數必須相同</h3>
 <p>例如原本：</p>
 <div>
@@ -281,27 +282,27 @@ print(b)
 </code></pre>
       </div>
 <p>因為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
 2\times3=6
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>也可以：</p>
 <div>
         <pre><code class="python hljs raw">a.reshape(3, 2)
 </code></pre>
       </div>
 <p>因為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
 3\times2=6
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>但不能：</p>
 <div>
         <pre><code class="python hljs raw">a.reshape(2, 2)
 </code></pre>
       </div>
 <p>因為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">
 2\times2=4
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>原本有 6 個元素，無法變成只有 4 個位置的形狀</p>
 <p>執行時會出現錯誤</p>
 <hr><h2 id="25-dtype-用法">2.5. <code>dtype</code> 用法</h2>
@@ -468,13 +469,13 @@ print(b.nbytes)
       </div>
 <p>原因：</p>
 <p><code>int8</code> 每個元素占用 1 Byte</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>3</mn><mtext>&nbsp;Bytes</mtext></mrow><annotation encoding="application/x-tex">
 3\times1=3\text{ Bytes}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p><code>int64</code> 每個元素占用 8 Bytes</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>24</mn><mtext>&nbsp;Bytes</mtext></mrow><annotation encoding="application/x-tex">
 3\times8=24\text{ Bytes}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>所以在大量資料的機器學習運算中，選擇適當的 <code>dtype</code> 可以減少記憶體使用量</p>
 <p>但也要注意，較小的型別可能產生整數溢位或浮點數精度不足的問題</p>
 <hr><h3 id="255-float32-與-float64-的差異">2.5.5. <code>float32</code> 與 <code>float64</code> 的差異</h3>
@@ -598,9 +599,9 @@ print(a.ndim)
 <p><code>np.random.rand()</code> 是 NumPy 中用來產生隨機數的函式</p>
 <p>它會產生介於 0（包含）到 1（不包含）之間的隨機浮點數</p>
 <p>數學表示：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 0 \leq x &lt; 1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>基本寫法：</p>
 <div>
         <pre><code class="python hljs raw">np.random.rand(維度大小)
@@ -624,9 +625,9 @@ print(a)
       </div>
 <p>每次執行時，通常都會產生不同的隨機數</p>
 <p>這個隨機數會落在：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
 [0,1)
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>也就是包含 0，但不包含 1</p>
 <hr><h3 id="262-產生一維隨機陣列">2.6.2. 產生一維隨機陣列</h3>
 <p>例如：</p>
@@ -667,9 +668,9 @@ print(a)
 </code></pre>
       </div>
 <p>這代表建立了一個：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2 \times 3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>的隨機矩陣</p>
 <p>也就是 2 列、3 行</p>
 <p>可以使用 <code>shape</code> 查看：</p>
@@ -684,9 +685,9 @@ print(a)
       </div>
 <hr><h3 id="264-產生指定範圍的隨機數">2.6.4. 產生指定範圍的隨機數</h3>
 <p><code>np.random.rand()</code> 預設只能產生：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 0 \leq x &lt; 1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>但可以利用數學運算改變範圍</p>
 <p>例如：</p>
 <div>
@@ -703,13 +704,13 @@ print(a)
 </code></pre>
       </div>
 <p>因為原本：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 0 \leq x &lt; 1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>乘上 10 後：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mn>10</mn><mi>x</mi><mo>&lt;</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">
 0 \leq 10x &lt; 10
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>所以產生的隨機數會介於 0 到 10 之間，不包含 10</p>
 <p>如果希望產生 5 到 15 之間的隨機數：</p>
 <div>
@@ -717,13 +718,13 @@ print(a)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>5</mn><mo>≤</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>&lt;</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">
 5 \leq 10x+5 &lt; 15
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>通用公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi mathvariant="normal">rand</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">
 x = \operatorname{rand}() \times (b-a)+a
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
 <li><code>a</code>：範圍下限</li>
@@ -827,17 +828,17 @@ print(a)
 </code></pre>
       </div>
 <p>對應矩陣：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 0 &amp; 0 &amp; 0\\
 0 &amp; 0 &amp; 0
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這是一個：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2 \times 3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>的零矩陣</p>
 <p>注意：</p>
 <div>
@@ -941,13 +942,13 @@ print(b)
 </code></pre>
       </div>
 <p>因為原本的 <code>a</code> 是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2 \times 3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>所以 <code>b</code> 也會是：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
 2 \times 3
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>而且所有元素都會被初始化為 0</p>
 <hr><h3 id="276-npzeros-在機器學習中的用途">2.7.6. <code>np.zeros()</code> 在機器學習中的用途</h3>
 <p>在機器學習中，經常需要建立陣列來儲存運算結果</p>
@@ -1078,34 +1079,34 @@ print(a + b)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B=
 \begin{bmatrix}
 1&amp;1&amp;1\\
 1&amp;1&amp;1
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>5</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A+B=
 \begin{bmatrix}
 1+1&amp;2+1&amp;3+1\\
 4+1&amp;5+1&amp;6+1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 2&amp;3&amp;4\\
 5&amp;6&amp;7
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>矩陣加法需要兩個矩陣具有相同的形狀，或者符合 NumPy 的 Broadcasting（廣播）規則</p>
 <hr><h3 id="282-矩陣與純量加法">2.8.2. 矩陣與純量加法</h3>
 <p>純量（Scalar）就是單一數值，例如：</p>
@@ -1134,13 +1135,13 @@ print(a + 1)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>+</mo><mn>1</mn><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>5</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A+1=
 \begin{bmatrix}
 1+1&amp;2+1&amp;3+1\\
 4+1&amp;5+1&amp;6+1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>也就是將矩陣中的每個元素都加上 1</p>
 <p>這是 NumPy 的 Broadcasting（廣播）機制</p>
 <p>NumPy 會將純量 1 套用到整個矩陣的所有元素上</p>
@@ -1164,20 +1165,20 @@ print(a - 1)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>−</mo><mn>1</mn><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A-1=
 \begin{bmatrix}
 1-1&amp;2-1&amp;3-1\\
 4-1&amp;5-1&amp;6-1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 0&amp;1&amp;2\\
 3&amp;4&amp;5
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="284-矩陣與純量乘法">2.8.4. 矩陣與純量乘法</h3>
 <p>例如：</p>
 <div>
@@ -1198,20 +1199,20 @@ print(a * 2)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>5</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mo>×</mo><mn>2</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 2A=
 \begin{bmatrix}
 1\times2&amp;2\times2&amp;3\times2\\
 4\times2&amp;5\times2&amp;6\times2
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>10</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>12</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 2&amp;4&amp;6\\
 8&amp;10&amp;12
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這與前面學過的矩陣係數積相同</p>
 <hr><h3 id="285-矩陣與純量除法">2.8.5. 矩陣與純量除法</h3>
 <p>例如：</p>
@@ -1233,20 +1234,20 @@ print(a / 2)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>A</mi><mn>2</mn></mfrac><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>12</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 \frac{A}{2}=
 \begin{bmatrix}
 2/2&amp;4/2&amp;6/2\\
 8/2&amp;10/2&amp;12/2
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>注意：</p>
 <p>NumPy 的 <code>/</code> 是一般除法，即使原本是整數陣列，結果通常也會變成浮點數</p>
 <p>因此輸出會出現：</p>
@@ -1292,13 +1293,13 @@ print(a @ b)
 </code></pre>
       </div>
 <p>因為 <code>*</code> 會將對應位置的元素相乘</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>∗</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>×</mo><mn>5</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>×</mo><mn>6</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>×</mo><mn>7</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>×</mo><mn>8</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A*B=
 \begin{bmatrix}
 1\times5&amp;2\times6\\
 3\times7&amp;4\times8
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>第二個輸出：</p>
 <div>
         <pre><code class="text hljs raw">[[19 22]
@@ -1306,20 +1307,20 @@ A*B=
 </code></pre>
       </div>
 <p>因為 <code>@</code> 執行真正的矩陣乘法</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>×</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>7</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>8</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>×</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>7</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>8</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 AB=
 \begin{bmatrix}
 1\times5+2\times7&amp;1\times6+2\times8\\
 3\times5+4\times7&amp;3\times6+4\times8
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>19</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>22</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>43</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>50</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 19&amp;22\\
 43&amp;50
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這是機器學習中非常重要的差異</p>
 <hr><h3 id="287-Python-List-與-NumPy-Array-的差異">2.8.7. Python List 與 NumPy Array 的差異</h3>
 <p>圖片中的第二個變數使用了 Python List：</p>
@@ -1498,34 +1499,34 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>10</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>11</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>12</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B=
 \begin{bmatrix}
 7&amp;8&amp;9\\
 10&amp;11&amp;12
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>+</mo><mn>7</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>+</mo><mn>8</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>+</mo><mn>9</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>+</mo><mn>10</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>5</mn><mo>+</mo><mn>11</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>6</mn><mo>+</mo><mn>12</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A+B=
 \begin{bmatrix}
 1+7&amp;2+8&amp;3+9\\
 4+10&amp;5+11&amp;6+12
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>10</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>12</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>14</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>16</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>18</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 8&amp;10&amp;12\\
 14&amp;16&amp;18
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此：</p>
 <div>
         <pre><code class="python hljs raw">np.add(a, b)
@@ -1545,9 +1546,9 @@ A+B=
 </code></pre>
       </div>
 <p>代表：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">
 a-b
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
 <div>
         <pre><code class="python hljs raw">import numpy as np
@@ -1574,25 +1575,25 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>10</mn><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>20</mn><mo>−</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>30</mn><mo>−</mo><mn>3</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>40</mn><mo>−</mo><mn>4</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>50</mn><mo>−</mo><mn>5</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>60</mn><mo>−</mo><mn>6</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A-B=
 \begin{bmatrix}
 10-1&amp;20-2&amp;30-3\\
 40-4&amp;50-5&amp;60-6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>18</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>27</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>36</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>45</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>54</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 9&amp;18&amp;27\\
 36&amp;45&amp;54
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>注意：</p>
 <p>減法具有順序性</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo mathvariant="normal">≠</mo><mi>B</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">
 A-B\neq B-A
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>一般情況下，兩個矩陣交換順序會得到不同的結果</p>
 <hr><h3 id="293-npmultiply-乘法">2.9.3. <code>np.multiply()</code> 乘法</h3>
 <p><code>np.multiply()</code> 用來計算兩個陣列中對應位置的元素相乘</p>
@@ -1627,35 +1628,35 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;2\\
 3&amp;4
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B=
 \begin{bmatrix}
 5&amp;6\\
 7&amp;8
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>逐元素乘法：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>⊙</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>×</mo><mn>5</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>×</mo><mn>6</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>×</mo><mn>7</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>×</mo><mn>8</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A\odot B=
 \begin{bmatrix}
 1\times5&amp;2\times6\\
 3\times7&amp;4\times8
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>12</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>21</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>32</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 5&amp;12\\
 21&amp;32
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這種運算也稱為 Hadamard Product（哈達瑪積）</p>
 <p>注意：</p>
 <p><code>np.multiply()</code> 與真正的矩陣乘法不同</p>
@@ -1698,9 +1699,9 @@ A\odot B=
 </code></pre>
       </div>
 <p>代表：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow><annotation encoding="application/x-tex">
 \frac{a}{b}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
 <div>
         <pre><code class="python hljs raw">import numpy as np
@@ -1727,20 +1728,20 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>⊘</mo><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>30</mn><mi mathvariant="normal">/</mi><mn>5</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>40</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A\oslash B=
 \begin{bmatrix}
 10/2&amp;20/4\\
 30/5&amp;40/8
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 5&amp;5\\
 6&amp;5
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>注意：</p>
 <p><code>np.divide()</code> 執行的是逐元素除法，不是矩陣的反矩陣運算</p>
 <p>而且即使原本的元素都是整數，除法結果通常仍會是浮點數</p>
@@ -1833,7 +1834,7 @@ b.shape = (3,)
 </code></pre>
       </div>
 <p>計算效果相當於：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>+</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>10</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>20</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>30</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>10</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>20</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>30</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
@@ -1843,14 +1844,14 @@ b.shape = (3,)
 10&amp;20&amp;30\\
 10&amp;20&amp;30
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>11</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>22</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>33</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>14</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>25</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>36</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 11&amp;22&amp;33\\
 14&amp;25&amp;36
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>這種方式同樣適用於：</p>
 <div>
         <pre><code class="python hljs raw">np.subtract(a, b)
@@ -2033,37 +2034,37 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B=
 \begin{bmatrix}
 1&amp;1\\
 1&amp;1\\
 1&amp;1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因此：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 AB=
 \begin{bmatrix}
 1+2+3&amp;1+2+3\\
 4+5+6&amp;4+5+6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>15</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>15</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 AB=
 \begin{bmatrix}
 6&amp;6\\
 15&amp;15
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="2102-使用-reshape-配合-npdot">2.10.2. 使用 <code>reshape()</code> 配合 <code>np.dot()</code></h3>
 <p>有時兩個矩陣的形狀不符合矩陣乘法條件，因此需要先調整矩陣形狀</p>
 <p>例如圖片中的：</p>
@@ -2101,13 +2102,13 @@ print(result)
       </div>
 <p>將原本的 Python List 轉換成 NumPy 陣列</p>
 <p>原本：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B=
 \begin{bmatrix}
 1&amp;1&amp;1\\
 1&amp;1&amp;1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>形狀為：</p>
 <div>
         <pre><code class="text hljs raw">(2, 3)
@@ -2119,14 +2120,14 @@ B=
 </code></pre>
       </div>
 <p>將 2 × 3 的矩陣重新排列成 3 × 2</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>B</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 B'=
 \begin{bmatrix}
 1&amp;1\\
 1&amp;1\\
 1&amp;1
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>形狀變成：</p>
 <div>
         <pre><code class="text hljs raw">(3, 2)
@@ -2138,14 +2139,14 @@ B'=
 </code></pre>
       </div>
 <p>進行矩陣乘法</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
 (2\times3)(3\times2)
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>因為中間的維度相同，所以可以相乘</p>
 <p>結果矩陣形狀：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
 2\times2
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>注意：</p>
 <p><code>reshape()</code> 只是重新排列元素，不是矩陣轉置，也不保證重新排列後的資料仍具有原本的數學意義</p>
 <p>如果需要交換矩陣的列與行，通常應使用：</p>
@@ -2166,9 +2167,9 @@ B'=
 </code></pre>
       </div>
 <p>數學表示：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">
 \sqrt{x}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
 <div>
         <pre><code class="python hljs raw">import numpy as np
@@ -2190,27 +2191,27 @@ print(result)
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>16</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>25</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>36</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;4&amp;9\\
 16&amp;25&amp;36
 \end{bmatrix}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mi>A</mi></msqrt><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>1</mn></msqrt></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>4</mn></msqrt></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>9</mn></msqrt></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>16</mn></msqrt></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>25</mn></msqrt></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msqrt><mn>36</mn></msqrt></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 \sqrt{A}=
 \begin{bmatrix}
 \sqrt1&amp;\sqrt4&amp;\sqrt9\\
 \sqrt{16}&amp;\sqrt{25}&amp;\sqrt{36}
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p><code>np.sqrt()</code> 是逐元素運算，並不是線性代數中的矩陣平方根</p>
 <p>如果輸入負數且使用實數型別，通常會產生 <code>nan</code> 並顯示警告</p>
 <hr><h3 id="2104-sum-計算元素總和">2.10.4. <code>sum()</code> 計算元素總和</h3>
@@ -2243,9 +2244,9 @@ print(a.sum())
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">
 1+2+3+4+5+6=21
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>預設情況下，<code>sum()</code> 會將陣列中的所有元素相加</p>
 <hr><h3 id="2105-max-找出最大值">2.10.5. <code>max()</code> 找出最大值</h3>
 <p><code>max()</code> 用來找出陣列中的最大元素</p>
@@ -2277,9 +2278,9 @@ print(a.max())
 </code></pre>
       </div>
 <p>因為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
 \max(1,2,3,4,5,6)=6
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="2106-min-找出最小值">2.10.6. <code>min()</code> 找出最小值</h3>
 <p><code>min()</code> 用來找出陣列中的最小元素</p>
 <p>基本寫法：</p>
@@ -2310,9 +2311,9 @@ print(a.min())
 </code></pre>
       </div>
 <p>因為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
 \min(1,2,3,4,5,6)=1
-\]</span></p>
+</annotation></semantics></math></span></p>
 <hr><h3 id="2107-mean-計算平均值">2.10.7. <code>mean()</code> 計算平均值</h3>
 <p><code>mean()</code> 用來計算陣列的算術平均數</p>
 <p>基本寫法：</p>
@@ -2343,12 +2344,12 @@ print(a.mean())
 </code></pre>
       </div>
 <p>計算方式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">
 \bar{x}=\frac{1+2+3+4+5+6}{6}
-\]</span></p>
-<p><span class="mathjax raw">\[
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">
 \bar{x}=3.5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>平均值在機器學習中的資料分析與前處理非常常用</p>
 <hr><h3 id="2108-使用-axis-指定運算方向">2.10.8. 使用 <code>axis</code> 指定運算方向</h3>
 <p><code>sum()</code>、<code>max()</code>、<code>min()</code>、<code>mean()</code> 都可以透過 <code>axis</code> 指定運算方向</p>
@@ -2382,33 +2383,33 @@ print(a.sum(axis=1))
 </code></pre>
       </div>
 <p>相當於：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>將上下對應的元素相加：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo separator="true">,</mo><mtext>&nbsp;</mtext><mn>2</mn><mo>+</mo><mn>5</mn><mo separator="true">,</mo><mtext>&nbsp;</mtext><mn>3</mn><mo>+</mo><mn>6</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
 [1+4,\ 2+5,\ 3+6]
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>9</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
 [5,7,9]
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>第二個：</p>
 <div>
         <pre><code class="python hljs raw">a.sum(axis=1)
 </code></pre>
       </div>
 <p>將每一列的元素相加：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo separator="true">,</mo><mtext>&nbsp;</mtext><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
 [1+2+3,\ 4+5+6]
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>結果：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mn>6</mn><mo separator="true">,</mo><mn>15</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
 [6,15]
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>同樣的概念也可以用於：</p>
 <div>
         <pre><code class="python hljs raw">a.max(axis=0)
@@ -2805,13 +2806,13 @@ print(df)
 </code></pre>
       </div>
 <p>原本的 NumPy 陣列：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 1&amp;2&amp;3\\
 4&amp;5&amp;6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>轉換成具有欄位名稱的表格</p>
 <p>這也是 NumPy 與 Pandas 經常一起使用的原因</p>
 <hr><h2 id="34-查看-DataFrame-資料">3.4. 查看 DataFrame 資料</h2>
@@ -4178,14 +4179,14 @@ print(a)
 </tbody>
 </table></div>
 <p>轉換後：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>90</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>85</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>80</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>95</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>70</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>75</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A=
 \begin{bmatrix}
 90&amp;85\\
 80&amp;95\\
 70&amp;75
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>可以發現 <code>to_numpy()</code> 會將表格的數值轉換成 NumPy 陣列</p>
 <p><strong>注意：轉換後不會保留 DataFrame 的索引標籤與欄位名稱</strong></p>
 <hr><h4 id="2-查看轉換前後的資料型別">2. 查看轉換前後的資料型別</h4>
@@ -4460,9 +4461,9 @@ print(b.shape)
 </code></pre>
       </div>
 <p>因為原本：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
 3\times2=6
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>總共有 6 個元素</p>
 <p>所以可以重新排列成具有 6 個元素的一維陣列</p>
 <p>也可以使用：</p>
@@ -4547,7 +4548,7 @@ print(y.shape)
 </code></pre>
       </div>
 <p>其中：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>18</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>19</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>20</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>21</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 X=
 \begin{bmatrix}
 18&amp;2\\
@@ -4555,10 +4556,10 @@ X=
 20&amp;5\\
 21&amp;6
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代表 4 筆資料，每筆資料有 2 個特徵</p>
 <p>而：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>70</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>80</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>90</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>95</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 y=
 \begin{bmatrix}
 70\\
@@ -4566,7 +4567,7 @@ y=
 90\\
 95
 \end{bmatrix}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>代表 4 筆資料所對應的目標值</p>
 <p>注意：</p>
 <p>雖然數學上可以將 <code>y</code> 表示成列向量，但程式中的 <code>y.shape</code> 仍然是 <code>(4,)</code>，而不是 <code>(4, 1)</code></p>
@@ -5203,14 +5204,14 @@ print(df)
       </div>
 <p>代表預測誤差</p>
 <p>計算公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
 e_i=\hat{y}_i-y_i
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
-<li><span class="mathjax raw">\(e_i\)</span>：第 <span class="mathjax raw">\(i\)</span> 筆資料的預測誤差</li>
-<li><span class="mathjax raw">\(\hat{y}_i\)</span>：模型預測值</li>
-<li><span class="mathjax raw">\(y_i\)</span>：實際值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i</annotation></semantics></math></span>：第 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 筆資料的預測誤差</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y}_i</annotation></semantics></math></span>：模型預測值</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span>：實際值</li>
 </ul>
 <p>最後使用：</p>
 <div>
@@ -6110,9 +6111,9 @@ dtype: float64
 </code></pre>
       </div>
 <p>所以：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>≈</mo><mn>0.3333</mn></mrow><annotation encoding="application/x-tex">
 \frac{1}{3}\approx0.3333
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>也就是約：</p>
 <div>
         <pre><code class="text hljs raw">33.33%
@@ -7077,9 +7078,9 @@ print(X)
 </code></pre>
       </div>
 <p>其計算公式為：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>M</mi><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>體重</mtext><mo stretchy="false">(</mo><mi>k</mi><mi>g</mi><mo stretchy="false">)</mo></mrow><mrow><mtext>身高</mtext><mo stretchy="false">(</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 BMI=\frac{體重(kg)}{身高(m)^2}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <h3 id="641-使用-Pandas-建立新特徵">6.4.1. 使用 Pandas 建立新特徵</h3>
 <p>例如：</p>
 <div>
@@ -7314,9 +7315,9 @@ Fare 範圍較大
 <p>Min-Max Scaling 是將數值按照最小值與最大值縮放到指定範圍</p>
 <p 77099"="">Min-Max Scaling 是將數值按照最小值與最大值縮放到指定範圍</p>
 <p>常見公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>min</mi><mo>⁡</mo></mrow></msub></mrow><mrow><msub><mi>x</mi><mrow><mi>max</mi><mo>⁡</mo></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>min</mi><mo>⁡</mo></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
 x'=\frac{x-x_{\min}}{x_{\max}-x_{\min}}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
 <li><code>x</code>：原始數值</li>
@@ -7343,9 +7344,9 @@ x'=\frac{x-x_{\min}}{x_{\max}-x_{\min}}
 </code></pre>
       </div>
 <p>則：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow><mrow><mn>30</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">
 x'=\frac{20-10}{30-10}=0.5
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>最後：</p>
 <div>
         <pre><code class="text hljs raw">10 → 0
@@ -7383,9 +7384,9 @@ print(result)
 <hr><h3 id="662-Standardization-標準化">6.6.2. Standardization 標準化</h3>
 <p>標準化通常是將資料轉換成平均數約為 0、標準差約為 1 的形式</p>
 <p>公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">
 z=\frac{x-\mu}{\sigma}
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>其中：</p>
 <ul>
 <li><code>x</code>：原始數值</li>
@@ -7624,9 +7625,9 @@ print(result)
 </code></pre>
       </div>
 <p>代表：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
 \ln(1+x)
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>例如：</p>
 <div>
         <pre><code class="python hljs raw">import numpy as np
@@ -7668,9 +7669,9 @@ Width
 </code></pre>
       </div>
 <p>公式：</p>
-<p><span class="mathjax raw">\[
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>r</mi><mi>e</mi><mi>a</mi><mo>=</mo><mi>H</mi><mi>e</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mo>×</mo><mi>W</mi><mi>i</mi><mi>d</mi><mi>t</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">
 Area=Height\times Width
-\]</span></p>
+</annotation></semantics></math></span></p>
 <p>程式：</p>
 <div>
         <pre><code class="python hljs raw">import pandas as pd
@@ -7975,5 +7976,5 @@ from sklearn.linear_model import LogisticRegression
 <p>這種方法可以減少重複程式碼，也能降低資料前處理過程中發生資料洩漏的風險</p>
 <p>但仍須確保資料切分、特徵建立及交叉驗證流程本身沒有洩漏未來資訊</p>
 </code></pre></div>
-</div><footer>訪問次數 <img src="https://count.getloli.com/@1chblog-python-data-analysis?theme=3d-num&amp;padding=6&amp;scale=0.8" alt="訪問次數" referrerpolicy="no-referrer"></footer></article><aside class="rail toc"><button aria-controls="toc" aria-expanded="false">目錄</button><div id="toc"><h2>目錄</h2><!--[--><a class="level1" href="#1-%E7%9F%A9%E9%99%A3">1. 矩陣</a><a class="level2" href="#11-%E7%9F%A9%E9%99%A3%E7%9A%84%E6%84%8F%E7%BE%A9%E8%88%87%E7%9B%B8%E7%AD%89">1.1. 矩陣的意義與相等</a><a class="level2" href="#12-%E7%9F%A9%E9%99%A3%E7%9A%84%E5%8A%A0%E6%B8%9B%E6%B3%95">1.2. 矩陣的加減法</a><a class="level2" href="#13-%E7%9F%A9%E9%99%A3%E7%9A%84%E4%BF%82%E6%95%B8%E7%A9%8D">1.3. 矩陣的係數積</a><a class="level2" href="#14-%E7%9F%A9%E9%99%A3%E7%9A%84%E4%B9%98%E6%B3%95">1.4. 矩陣的乘法</a><a class="level1" href="#2-NumPy-%E5%A5%97%E4%BB%B6">2. NumPy 套件</a><a class="level2" href="#21-NumPy-%E6%98%AF%E4%BB%80%E9%BA%BC">2.1. NumPy 是什麼</a><a class="level2" href="#22-%E5%BB%BA%E7%AB%8B-NumPy-%E9%99%A3%E5%88%97">2.2. 建立 NumPy 陣列</a><a class="level3" href="#221-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97">2.2.1. 一維陣列</a><a class="level3" href="#222-%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97">2.2.2. 二維陣列</a><a class="level2" href="#23-npdot-%E7%94%A8%E6%B3%95">2.3. np.dot() 用法</a><a class="level3" href="#231-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97%E7%9A%84%E9%BB%9E%E7%A9%8D">2.3.1. 一維陣列的點積</a><a class="level3" href="#232-%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97%E7%9A%84-npdot">2.3.2. 二維陣列的 np.dot()</a><a class="level3" href="#233-%E8%A8%88%E7%AE%97%E9%81%8E%E7%A8%8B">2.3.3. 計算過程</a><a class="level2" href="#24-reshape-%E7%94%A8%E6%B3%95">2.4. reshape() 用法</a><a class="level3" href="#241-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97%E6%94%B9%E6%88%90%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97">2.4.1. 一維陣列改成二維陣列</a><a class="level3" href="#242-%E6%94%B9%E6%88%90%E4%B8%8D%E5%90%8C%E5%BD%A2%E7%8B%80">2.4.2. 改成不同形狀</a><a class="level3" href="#243-%E5%85%83%E7%B4%A0%E7%B8%BD%E6%95%B8%E5%BF%85%E9%A0%88%E7%9B%B8%E5%90%8C">2.4.3. 元素總數必須相同</a><a class="level2" href="#25-dtype-%E7%94%A8%E6%B3%95">2.5. dtype 用法</a><a class="level3" href="#251-%E6%9F%A5%E7%9C%8B%E9%99%A3%E5%88%97%E7%9A%84%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">2.5.1. 查看陣列的資料型別</a><a class="level3" href="#252-%E5%BB%BA%E7%AB%8B%E9%99%A3%E5%88%97%E6%99%82%E6%8C%87%E5%AE%9A-dtype">2.5.2. 建立陣列時指定 dtype</a><a class="level3" href="#253-%E4%BD%BF%E7%94%A8-astype-%E8%BD%89%E6%8F%9B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">2.5.3. 使用 astype() 轉換資料型別</a><a class="level3" href="#254-%E4%B8%8D%E5%90%8C-dtype-%E7%9A%84%E8%A8%98%E6%86%B6%E9%AB%94%E4%BD%BF%E7%94%A8%E9%87%8F">2.5.4. 不同 dtype 的記憶體使用量</a><a class="level3" href="#255-float32-%E8%88%87-float64-%E7%9A%84%E5%B7%AE%E7%95%B0">2.5.5. float32 與 float64 的差異</a><a class="level3" href="#256-dtype%E3%80%81shape%E3%80%81size%E3%80%81ndim-%E7%9A%84%E5%B7%AE%E7%95%B0">2.5.6. dtype、shape、size、ndim 的差異</a><a class="level2" href="#26-nprandomrand-%E7%94%A8%E6%B3%95">2.6. np.random.rand() 用法</a><a class="level3" href="#261-%E7%94%A2%E7%94%9F%E4%B8%80%E5%80%8B%E9%9A%A8%E6%A9%9F%E6%95%B8">2.6.1. 產生一個隨機數</a><a class="level3" href="#262-%E7%94%A2%E7%94%9F%E4%B8%80%E7%B6%AD%E9%9A%A8%E6%A9%9F%E9%99%A3%E5%88%97">2.6.2. 產生一維隨機陣列</a><a class="level3" href="#263-%E7%94%A2%E7%94%9F%E4%BA%8C%E7%B6%AD%E9%9A%A8%E6%A9%9F%E7%9F%A9%E9%99%A3">2.6.3. 產生二維隨機矩陣</a><a class="level3" href="#264-%E7%94%A2%E7%94%9F%E6%8C%87%E5%AE%9A%E7%AF%84%E5%9C%8D%E7%9A%84%E9%9A%A8%E6%A9%9F%E6%95%B8">2.6.4. 產生指定範圍的隨機數</a><a class="level3" href="#265-%E5%9B%BA%E5%AE%9A%E9%9A%A8%E6%A9%9F%E7%B5%90%E6%9E%9C">2.6.5. 固定隨機結果</a><a class="level2" href="#27-npzeros-%E7%94%A8%E6%B3%95">2.7. np.zeros() 用法</a><a class="level3" href="#271-%E5%BB%BA%E7%AB%8B%E4%B8%80%E7%B6%AD%E9%9B%B6%E9%99%A3%E5%88%97">2.7.1. 建立一維零陣列</a><a class="level3" href="#272-%E5%BB%BA%E7%AB%8B%E4%BA%8C%E7%B6%AD%E9%9B%B6%E7%9F%A9%E9%99%A3">2.7.2. 建立二維零矩陣</a><a class="level3" href="#273-%E6%8C%87%E5%AE%9A-dtype">2.7.3. 指定 dtype</a><a class="level3" href="#274-%E4%BF%AE%E6%94%B9%E9%9B%B6%E7%9F%A9%E9%99%A3%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0">2.7.4. 修改零矩陣中的元素</a><a class="level3" href="#275-npzeros_like-%E7%94%A8%E6%B3%95">2.7.5. np.zeros_like() 用法</a><a class="level3" href="#276-npzeros-%E5%9C%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E4%B8%AD%E7%9A%84%E7%94%A8%E9%80%94">2.7.6. np.zeros() 在機器學習中的用途</a><a class="level3" href="#277-nprandomrand-%E8%88%87-npzeros-%E7%9A%84%E5%B7%AE%E7%95%B0">2.7.7. np.random.rand() 與 np.zeros() 的差異</a><a class="level2" href="#28-%E5%9F%BA%E7%A4%8E%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97">2.8. 基礎矩陣運算</a><a class="level3" href="#281-%E7%9F%A9%E9%99%A3%E5%8A%A0%E6%B3%95">2.8.1. 矩陣加法</a><a class="level3" href="#282-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E5%8A%A0%E6%B3%95">2.8.2. 矩陣與純量加法</a><a class="level3" href="#283-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E6%B8%9B%E6%B3%95">2.8.3. 矩陣與純量減法</a><a class="level3" href="#284-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E4%B9%98%E6%B3%95">2.8.4. 矩陣與純量乘法</a><a class="level3" href="#285-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E9%99%A4%E6%B3%95">2.8.5. 矩陣與純量除法</a><a class="level3" href="#286-%E5%85%A9%E5%80%8B%E7%9F%A9%E9%99%A3%E7%9B%B8%E4%B9%98%EF%BC%9A-%E8%88%87--%E7%9A%84%E5%B7%AE%E7%95%B0">2.8.6. 兩個矩陣相乘：* 與 @ 的差異</a><a class="level3" href="#287-Python-List-%E8%88%87-NumPy-Array-%E7%9A%84%E5%B7%AE%E7%95%B0">2.8.7. Python List 與 NumPy Array 的差異</a><a class="level3" href="#288-%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E7%9A%84%E5%B8%B8%E7%94%A8%E9%81%8B%E7%AE%97%E5%AD%90">2.8.8. 矩陣運算的常用運算子</a><a class="level2" href="#29-NumPy-%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E5%87%BD%E5%BC%8F">2.9. NumPy 四則運算函式</a><a class="level3" href="#291-npadd-%E5%8A%A0%E6%B3%95">2.9.1. np.add() 加法</a><a class="level3" href="#292-npsubtract-%E6%B8%9B%E6%B3%95">2.9.2. np.subtract() 減法</a><a class="level3" href="#293-npmultiply-%E4%B9%98%E6%B3%95">2.9.3. np.multiply() 乘法</a><a class="level3" href="#294-npdivide-%E9%99%A4%E6%B3%95">2.9.4. np.divide() 除法</a><a class="level3" href="#295-%E9%99%A3%E5%88%97%E8%88%87%E7%B4%94%E9%87%8F%E7%9A%84%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97">2.9.5. 陣列與純量的四則運算</a><a class="level3" href="#296-%E4%B8%8D%E5%90%8C%E5%BD%A2%E7%8B%80%E7%9A%84%E9%99%A3%E5%88%97%E9%81%8B%E7%AE%97">2.9.6. 不同形狀的陣列運算</a><a class="level3" href="#297-%E4%BD%BF%E7%94%A8-out-%E5%84%B2%E5%AD%98%E9%81%8B%E7%AE%97%E7%B5%90%E6%9E%9C">2.9.7. 使用 out 儲存運算結果</a><a class="level3" href="#298-%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E5%87%BD%E5%BC%8F%E6%AF%94%E8%BC%83">2.9.8. 四則運算函式比較</a><a class="level2" href="#210-%E9%80%B2%E9%9A%8E%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E8%88%87%E5%B8%B8%E7%94%A8%E7%B5%B1%E8%A8%88%E6%93%8D%E4%BD%9C">2.10. 進階矩陣運算與常用統計操作</a><a class="level3" href="#2101-npdot-%E7%9F%A9%E9%99%A3%E4%B9%98%E6%B3%95">2.10.1. np.dot() 矩陣乘法</a><a class="level3" href="#2102-%E4%BD%BF%E7%94%A8-reshape-%E9%85%8D%E5%90%88-npdot">2.10.2. 使用 reshape() 配合 np.dot()</a><a class="level3" href="#2103-npsqrt-%E5%B9%B3%E6%96%B9%E6%A0%B9">2.10.3. np.sqrt() 平方根</a><a class="level3" href="#2104-sum-%E8%A8%88%E7%AE%97%E5%85%83%E7%B4%A0%E7%B8%BD%E5%92%8C">2.10.4. sum() 計算元素總和</a><a class="level3" href="#2105-max-%E6%89%BE%E5%87%BA%E6%9C%80%E5%A4%A7%E5%80%BC">2.10.5. max() 找出最大值</a><a class="level3" href="#2106-min-%E6%89%BE%E5%87%BA%E6%9C%80%E5%B0%8F%E5%80%BC">2.10.6. min() 找出最小值</a><a class="level3" href="#2107-mean-%E8%A8%88%E7%AE%97%E5%B9%B3%E5%9D%87%E5%80%BC">2.10.7. mean() 計算平均值</a><a class="level3" href="#2108-%E4%BD%BF%E7%94%A8-axis-%E6%8C%87%E5%AE%9A%E9%81%8B%E7%AE%97%E6%96%B9%E5%90%91">2.10.8. 使用 axis 指定運算方向</a><a class="level3" href="#2109-keepdims-%E4%BF%9D%E7%95%99%E7%B6%AD%E5%BA%A6">2.10.9. keepdims 保留維度</a><a class="level1" href="#3-Pandas-%E5%A5%97%E4%BB%B6">3. Pandas 套件</a><a class="level2" href="#31-Pandas-%E6%98%AF%E4%BB%80%E9%BA%BC">3.1. Pandas 是什麼</a><a class="level2" href="#32-Pandas-%E7%9A%84%E5%85%A9%E7%A8%AE%E4%B8%BB%E8%A6%81%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B">3.2. Pandas 的兩種主要資料結構</a><a class="level3" href="#321-Series-%E4%B8%80%E7%B6%AD%E8%B3%87%E6%96%99">3.2.1. Series 一維資料</a><a class="level3" href="#322-%E8%87%AA%E8%A8%82-Series-%E7%B4%A2%E5%BC%95">3.2.2. 自訂 Series 索引</a><a class="level3" href="#323-DataFrame-%E4%BA%8C%E7%B6%AD%E8%A1%A8%E6%A0%BC">3.2.3. DataFrame 二維表格</a><a class="level2" href="#33-%E5%BB%BA%E7%AB%8B-DataFrame">3.3. 建立 DataFrame</a><a class="level3" href="#331-%E4%BD%BF%E7%94%A8-Dictionary-%E5%BB%BA%E7%AB%8B">3.3.1. 使用 Dictionary 建立</a><a class="level3" href="#332-%E4%BD%BF%E7%94%A8%E4%BA%8C%E7%B6%AD-List-%E5%BB%BA%E7%AB%8B">3.3.2. 使用二維 List 建立</a><a class="level3" href="#333-%E4%BD%BF%E7%94%A8-NumPy-%E5%BB%BA%E7%AB%8B-DataFrame">3.3.3. 使用 NumPy 建立 DataFrame</a><a class="level2" href="#34-%E6%9F%A5%E7%9C%8B-DataFrame-%E8%B3%87%E6%96%99">3.4. 查看 DataFrame 資料</a><a class="level3" href="#341-head-%E6%9F%A5%E7%9C%8B%E5%89%8D%E5%B9%BE%E7%AD%86%E8%B3%87%E6%96%99">3.4.1. head() 查看前幾筆資料</a><a class="level3" href="#342-tail-%E6%9F%A5%E7%9C%8B%E6%9C%80%E5%BE%8C%E5%B9%BE%E7%AD%86%E8%B3%87%E6%96%99">3.4.2. tail() 查看最後幾筆資料</a><a class="level3" href="#343-shape-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">3.4.3. shape 查看資料形狀</a><a class="level3" href="#344-columns-%E6%9F%A5%E7%9C%8B%E6%AC%84%E4%BD%8D%E5%90%8D%E7%A8%B1">3.4.4. columns 查看欄位名稱</a><a class="level3" href="#345-dtypes-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">3.4.5. dtypes 查看資料型別</a><a class="level3" href="#346-info-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E8%B3%87%E8%A8%8A">3.4.6. info() 查看資料資訊</a><a class="level2" href="#35-%E8%AE%80%E5%8F%96-CSV-%E6%AA%94%E6%A1%88">3.5. 讀取 CSV 檔案</a><a class="level3" href="#351-read_csv-%E8%AE%80%E5%8F%96-CSV">3.5.1. read_csv() 讀取 CSV</a><a class="level3" href="#352-to_csv-%E5%84%B2%E5%AD%98-CSV">3.5.2. to_csv() 儲存 CSV</a><a class="level2" href="#36-%E9%81%B8%E5%8F%96-DataFrame-%E8%B3%87%E6%96%99">3.6. 選取 DataFrame 資料</a><a class="level3" href="#361-%E9%81%B8%E5%8F%96%E5%96%AE%E4%B8%80%E6%AC%84%E4%BD%8D">3.6.1. 選取單一欄位</a><a class="level3" href="#362-%E9%81%B8%E5%8F%96%E5%A4%9A%E5%80%8B%E6%AC%84%E4%BD%8D">3.6.2. 選取多個欄位</a><a class="level3" href="#363-loc-%E4%BE%9D%E7%B4%A2%E5%BC%95%E6%A8%99%E7%B1%A4%E9%81%B8%E5%8F%96%E8%B3%87%E6%96%99">3.6.3. loc[] 依索引標籤選取資料</a><a class="level3" href="#364-iloc-%E4%BE%9D%E4%BD%8D%E7%BD%AE%E9%81%B8%E5%8F%96%E8%B3%87%E6%96%99">3.6.4. iloc[] 依位置選取資料</a><a class="level3" href="#365-drop-%E5%88%AA%E9%99%A4%E8%B3%87%E6%96%99">3.6.5. drop() 刪除資料</a><a class="level3" href="#366-%E9%87%8D%E6%96%B0%E5%AE%9A%E7%BE%A9-Index">3.6.6. 重新定義 Index</a><a class="level3" href="#367-to_numpy-%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F%E8%BD%89%E6%8F%9B">3.6.7. to_numpy() 資料格式轉換</a><a class="level3" href="#368-to_excel-%E5%84%B2%E5%AD%98-Excel-%E6%AA%94%E6%A1%88">3.6.8. to_excel() 儲存 Excel 檔案</a><a class="level1" href="#4-%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%E8%88%87%E8%B3%87%E6%96%99%E6%B8%85%E7%90%86">4. 資料前處理與資料清理</a><a class="level2" href="#41-%E8%B3%87%E6%96%99%E6%95%B4%E4%BD%B5-pdconcat">4.1. 資料整併 pd.concat()</a><a class="level3" href="#411-%E4%B8%8A%E4%B8%8B%E5%90%88%E4%BD%B5%E8%B3%87%E6%96%99">4.1.1. 上下合併資料</a><a class="level3" href="#412-ignore_indexTrue">4.1.2. ignore_index=True</a><a class="level3" href="#413-axis-%E5%8F%83%E6%95%B8">4.1.3. axis 參數</a><a class="level3" href="#414-axis0-%E4%B8%8A%E4%B8%8B%E5%90%88%E4%BD%B5">4.1.4. axis=0 上下合併</a><a class="level3" href="#415-axis1-%E5%B7%A6%E5%8F%B3%E5%90%88%E4%BD%B5">4.1.5. axis=1 左右合併</a><a class="level3" href="#416-%E6%AC%84%E4%BD%8D%E4%B8%8D%E5%90%8C%E6%99%82%E7%9A%84%E6%83%85%E6%B3%81">4.1.6. 欄位不同時的情況</a><a class="level3" href="#417-joininner">4.1.7. join=&quot;inner&quot;</a><a class="level3" href="#418-joinouter">4.1.8. join=&quot;outer&quot;</a><a class="level3" href="#419-%E5%90%88%E4%BD%B5%E5%A4%9A%E5%80%8B-DataFrame">4.1.9. 合併多個 DataFrame</a><a class="level3" href="#4110-keys-%E6%A8%99%E8%A8%98%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90">4.1.10. keys 標記資料來源</a><a class="level3" href="#4111-%E5%AF%A6%E9%9A%9B%E8%B3%87%E6%96%99%E6%B8%85%E7%90%86%E4%B8%AD%E7%9A%84%E4%BE%8B%E5%AD%90">4.1.11. 實際資料清理中的例子</a><a class="level3" href="#4112-pdconcat-%E5%92%8C-merge-%E7%9A%84%E5%B7%AE%E5%88%A5">4.1.12. pd.concat() 和 merge() 的差別</a><a class="level3" href="#4113-%E5%B8%B8%E7%94%A8%E5%AF%AB%E6%B3%95%E9%80%9F%E6%9F%A5">4.1.13. 常用寫法速查</a><a class="level2" href="#42-%E6%AA%A2%E8%A6%96%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2. 檢視遺漏值數量</a><a class="level3" href="#421-%E6%AA%A2%E6%9F%A5%E8%B3%87%E6%96%99%E6%98%AF%E5%90%A6%E7%82%BA%E9%81%BA%E6%BC%8F%E5%80%BC">4.2.1. 檢查資料是否為遺漏值</a><a class="level3" href="#422-isna-%E7%94%A8%E6%B3%95">4.2.2. isna() 用法</a><a class="level3" href="#423-%E8%A8%88%E7%AE%97%E6%AF%8F%E5%80%8B%E6%AC%84%E4%BD%8D%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2.3. 計算每個欄位的遺漏值數量</a><a class="level3" href="#424-%E7%82%BA%E4%BB%80%E9%BA%BC%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8-sum">4.2.4. 為什麼可以使用 .sum()</a><a class="level3" href="#425-%E8%A8%88%E7%AE%97%E6%95%B4%E4%BB%BD%E8%B3%87%E6%96%99%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E7%B8%BD%E6%95%B8">4.2.5. 計算整份資料的遺漏值總數</a><a class="level3" href="#426-%E8%A8%88%E7%AE%97%E6%AF%8F%E4%B8%80%E5%88%97%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2.6. 計算每一列的遺漏值數量</a><a class="level3" href="#427-%E6%89%BE%E5%87%BA%E6%9C%89%E9%81%BA%E6%BC%8F%E5%80%BC%E7%9A%84%E6%AC%84%E4%BD%8D">4.2.7. 找出有遺漏值的欄位</a><a class="level3" href="#428-%E6%89%BE%E5%87%BA%E6%9C%89%E9%81%BA%E6%BC%8F%E5%80%BC%E7%9A%84%E8%B3%87%E6%96%99%E5%88%97">4.2.8. 找出有遺漏值的資料列</a><a class="level3" href="#429-%E6%AA%A2%E6%9F%A5%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E4%BB%BB%E4%BD%95%E9%81%BA%E6%BC%8F%E5%80%BC">4.2.9. 檢查是否存在任何遺漏值</a><a class="level3" href="#4210-%E8%A8%88%E7%AE%97%E9%81%BA%E6%BC%8F%E5%80%BC%E6%AF%94%E4%BE%8B">4.2.10. 計算遺漏值比例</a><a class="level3" href="#4211-%E5%90%8C%E6%99%82%E6%9F%A5%E7%9C%8B%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F%E5%92%8C%E6%AF%94%E4%BE%8B">4.2.11. 同時查看遺漏值數量和比例</a><a class="level3" href="#4212-%E5%B8%B8%E7%94%A8%E5%AF%AB%E6%B3%95%E9%80%9F%E6%9F%A5">4.2.12. 常用寫法速查</a><a class="level2" href="#51-Matplotlib-%E5%A5%97%E4%BB%B6">5.1. Matplotlib 套件</a><a class="level2" href="#52-%E5%9C%93%E9%A4%85%E5%9C%96-pltpie">5.2. 圓餅圖 plt.pie()</a><a class="level3" href="#521-%E5%BB%BA%E7%AB%8B%E5%9C%93%E9%A4%85%E5%9C%96">5.2.1. 建立圓餅圖</a><a class="level3" href="#522-%E9%A1%AF%E7%A4%BA%E7%99%BE%E5%88%86%E6%AF%94-autopct">5.2.2. 顯示百分比 autopct</a><a class="level3" href="#523-%E8%A8%AD%E5%AE%9A%E8%B5%B7%E5%A7%8B%E8%A7%92%E5%BA%A6-startangle">5.2.3. 設定起始角度 startangle</a><a class="level3" href="#524-%E8%A8%AD%E5%AE%9A%E9%99%B0%E5%BD%B1-shadow">5.2.4. 設定陰影 shadow</a><a class="level3" href="#525-%E4%BD%BF%E7%94%A8-pltsubplots">5.2.5. 使用 plt.subplots()</a><a class="level3" href="#526-Titanic-%E7%94%9F%E5%AD%98%E6%AF%94%E4%BE%8B%E8%A6%96%E8%A6%BA%E5%8C%96">5.2.6. Titanic 生存比例視覺化</a><a class="level2" href="#53-%E9%95%B7%E6%A2%9D%E5%9C%96-pltbar">5.3. 長條圖 plt.bar()</a><a class="level3" href="#531-%E5%BB%BA%E7%AB%8B%E9%95%B7%E6%A2%9D%E5%9C%96">5.3.1. 建立長條圖</a><a class="level3" href="#532-%E8%A8%AD%E5%AE%9A-X-%E8%BB%B8%E8%88%87-Y-%E8%BB%B8%E5%90%8D%E7%A8%B1">5.3.2. 設定 X 軸與 Y 軸名稱</a><a class="level3" href="#533-%E8%A8%AD%E5%AE%9A%E5%9C%96%E8%A1%A8%E6%A8%99%E9%A1%8C">5.3.3. 設定圖表標題</a><a class="level2" href="#54-%E6%8A%98%E7%B7%9A%E5%9C%96-pltplot">5.4. 折線圖 plt.plot()</a><a class="level3" href="#541-%E5%BB%BA%E7%AB%8B%E6%8A%98%E7%B7%9A%E5%9C%96">5.4.1. 建立折線圖</a><a class="level3" href="#542-%E8%A8%AD%E5%AE%9A%E6%A8%99%E8%A8%98-marker">5.4.2. 設定標記 marker</a><a class="level3" href="#543-%E9%A1%AF%E7%A4%BA%E6%A0%BC%E7%B7%9A-grid">5.4.3. 顯示格線 grid</a><a class="level2" href="#55-%E6%95%A3%E4%BD%88%E5%9C%96-pltscatter">5.5. 散佈圖 plt.scatter()</a><a class="level3" href="#551-%E5%BB%BA%E7%AB%8B%E6%95%A3%E4%BD%88%E5%9C%96">5.5.1. 建立散佈圖</a><a class="level2" href="#56-%E7%9B%B4%E6%96%B9%E5%9C%96-plthist">5.6. 直方圖 plt.hist()</a><a class="level3" href="#561-%E5%BB%BA%E7%AB%8B%E7%9B%B4%E6%96%B9%E5%9C%96">5.6.1. 建立直方圖</a><a class="level3" href="#562-%E6%94%B9%E8%AE%8A%E5%8D%80%E9%96%93%E6%95%B8%E9%87%8F">5.6.2. 改變區間數量</a><a class="level2" href="#57-%E5%9C%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E4%B8%AD%E7%B9%AA%E8%A3%BD%E8%A8%93%E7%B7%B4%E6%90%8D%E5%A4%B1%E6%9B%B2%E7%B7%9A">5.7. 在機器學習中繪製訓練損失曲線</a><a class="level1" href="#6-%E8%B3%87%E6%96%99%E7%89%B9%E5%BE%B5%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95%E8%88%87%E6%A6%82%E5%BF%B5">6. 資料特徵工程方法與概念</a><a class="level2" href="#61-%E7%89%B9%E5%BE%B5%EF%BC%88Feature%EF%BC%89%E8%88%87%E6%A8%99%E7%B1%A4%EF%BC%88Label%EF%BC%89">6.1. 特徵（Feature）與標籤（Label）</a><a class="level2" href="#62-%E7%89%B9%E5%BE%B5%E5%B7%A5%E7%A8%8B%E7%9A%84%E4%B8%BB%E8%A6%81%E9%A1%9E%E5%9E%8B">6.2. 特徵工程的主要類型</a><a class="level2" href="#63-%E7%89%B9%E5%BE%B5%E9%81%B8%E6%93%87%EF%BC%88Feature-Selection%EF%BC%89">6.3. 特徵選擇（Feature Selection）</a><a class="level3" href="#631-%E6%89%8B%E5%8B%95%E9%81%B8%E6%93%87%E7%89%B9%E5%BE%B5">6.3.1. 手動選擇特徵</a><a class="level3" href="#632-%E4%BD%BF%E7%94%A8-drop-%E6%8E%92%E9%99%A4%E6%AC%84%E4%BD%8D">6.3.2. 使用 drop() 排除欄位</a><a class="level2" href="#64-%E7%89%B9%E5%BE%B5%E5%BB%BA%E7%AB%8B%EF%BC%88Feature-Creation%EF%BC%89">6.4. 特徵建立（Feature Creation）</a><a class="level3" href="#641-%E4%BD%BF%E7%94%A8-Pandas-%E5%BB%BA%E7%AB%8B%E6%96%B0%E7%89%B9%E5%BE%B5">6.4.1. 使用 Pandas 建立新特徵</a><a class="level2" href="#65-%E9%A1%9E%E5%88%A5%E7%89%B9%E5%BE%B5%E7%B7%A8%E7%A2%BC%EF%BC%88Categorical-Encoding%EF%BC%89">6.5. 類別特徵編碼（Categorical Encoding）</a><a class="level3" href="#651-Label-Encoding">6.5.1. Label Encoding</a><a class="level3" href="#652-One-Hot-Encoding">6.5.2. One-Hot Encoding</a><a class="level3" href="#653-Ordinal-Encoding">6.5.3. Ordinal Encoding</a><a class="level2" href="#66-%E7%89%B9%E5%BE%B5%E7%B8%AE%E6%94%BE%EF%BC%88Feature-Scaling%EF%BC%89">6.6. 特徵縮放（Feature Scaling）</a><a class="level3" href="#661-Min-Max-Scaling">6.6.1. Min-Max Scaling</a><a class="level3" href="#662-Standardization-%E6%A8%99%E6%BA%96%E5%8C%96">6.6.2. Standardization 標準化</a><a class="level3" href="#663-fit%E3%80%81transform-%E8%88%87-fit_transform">6.6.3. fit()、transform() 與 fit_transform()</a><a class="level2" href="#67-%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A1%AB%E8%A3%9C%EF%BC%88Missing-Value-Imputation%EF%BC%89">6.7. 缺失值填補（Missing Value Imputation）</a><a class="level3" href="#671-%E4%BD%BF%E7%94%A8%E5%B9%B3%E5%9D%87%E6%95%B8%E5%A1%AB%E8%A3%9C">6.7.1. 使用平均數填補</a><a class="level3" href="#672-%E4%BD%BF%E7%94%A8%E4%B8%AD%E4%BD%8D%E6%95%B8%E5%A1%AB%E8%A3%9C">6.7.2. 使用中位數填補</a><a class="level3" href="#673-%E4%BD%BF%E7%94%A8-SimpleImputer">6.7.3. 使用 SimpleImputer</a><a class="level2" href="#68-%E7%89%B9%E5%BE%B5%E8%BD%89%E6%8F%9B%EF%BC%88Feature-Transformation%EF%BC%89">6.8. 特徵轉換（Feature Transformation）</a><a class="level3" href="#681-%E5%B0%8D%E6%95%B8%E8%BD%89%E6%8F%9B-nplog1p">6.8.1. 對數轉換 np.log1p()</a><a class="level2" href="#69-%E7%89%B9%E5%BE%B5%E4%BA%A4%E4%BA%92%E4%BD%9C%E7%94%A8%EF%BC%88Feature-Interaction%EF%BC%89">6.9. 特徵交互作用（Feature Interaction）</a><a class="level2" href="#610-%E5%A4%9A%E9%A0%85%E5%BC%8F%E7%89%B9%E5%BE%B5%EF%BC%88Polynomial-Features%EF%BC%89">6.10. 多項式特徵（Polynomial Features）</a><a class="level2" href="#611-%E7%89%B9%E5%BE%B5%E9%99%8D%E7%B6%AD%EF%BC%88Dimensionality-Reduction%EF%BC%89">6.11. 特徵降維（Dimensionality Reduction）</a><a class="level3" href="#6111-PCA-%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90">6.11.1. PCA 主成分分析</a><a class="level2" href="#612-%E9%81%BF%E5%85%8D%E8%B3%87%E6%96%99%E6%B4%A9%E6%BC%8F%EF%BC%88Data-Leakage%EF%BC%89">6.12. 避免資料洩漏（Data Leakage）</a><a class="level3" href="#6121-%E9%8C%AF%E8%AA%A4%E5%81%9A%E6%B3%95">6.12.1. 錯誤做法</a><a class="level3" href="#6122-%E6%AD%A3%E7%A2%BA%E5%81%9A%E6%B3%95">6.12.2. 正確做法</a><a class="level2" href="#613-%E4%BD%BF%E7%94%A8-Pipeline-%E5%BB%BA%E7%AB%8B%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%E6%B5%81%E7%A8%8B">6.13. 使用 Pipeline 建立資料前處理流程</a><!--]--></div></aside></main><!--]--></body>
+</div><footer>訪問次數 <img src="https://count.getloli.com/@1chblog-python-data-analysis?theme=3d-num&amp;padding=6&amp;scale=0.8" width="86" height="20" alt="訪問次數" referrerpolicy="no-referrer"></footer></article><aside class="rail toc"><button aria-controls="toc" aria-expanded="false">目錄</button><div id="toc"><h2>目錄</h2><!--[--><a class="level1" href="#1-%E7%9F%A9%E9%99%A3">1. 矩陣</a><a class="level2" href="#11-%E7%9F%A9%E9%99%A3%E7%9A%84%E6%84%8F%E7%BE%A9%E8%88%87%E7%9B%B8%E7%AD%89">1.1. 矩陣的意義與相等</a><a class="level2" href="#12-%E7%9F%A9%E9%99%A3%E7%9A%84%E5%8A%A0%E6%B8%9B%E6%B3%95">1.2. 矩陣的加減法</a><a class="level2" href="#13-%E7%9F%A9%E9%99%A3%E7%9A%84%E4%BF%82%E6%95%B8%E7%A9%8D">1.3. 矩陣的係數積</a><a class="level2" href="#14-%E7%9F%A9%E9%99%A3%E7%9A%84%E4%B9%98%E6%B3%95">1.4. 矩陣的乘法</a><a class="level1" href="#2-NumPy-%E5%A5%97%E4%BB%B6">2. NumPy 套件</a><a class="level2" href="#21-NumPy-%E6%98%AF%E4%BB%80%E9%BA%BC">2.1. NumPy 是什麼</a><a class="level2" href="#22-%E5%BB%BA%E7%AB%8B-NumPy-%E9%99%A3%E5%88%97">2.2. 建立 NumPy 陣列</a><a class="level3" href="#221-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97">2.2.1. 一維陣列</a><a class="level3" href="#222-%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97">2.2.2. 二維陣列</a><a class="level2" href="#23-npdot-%E7%94%A8%E6%B3%95">2.3. np.dot() 用法</a><a class="level3" href="#231-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97%E7%9A%84%E9%BB%9E%E7%A9%8D">2.3.1. 一維陣列的點積</a><a class="level3" href="#232-%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97%E7%9A%84-npdot">2.3.2. 二維陣列的 np.dot()</a><a class="level3" href="#233-%E8%A8%88%E7%AE%97%E9%81%8E%E7%A8%8B">2.3.3. 計算過程</a><a class="level2" href="#24-reshape-%E7%94%A8%E6%B3%95">2.4. reshape() 用法</a><a class="level3" href="#241-%E4%B8%80%E7%B6%AD%E9%99%A3%E5%88%97%E6%94%B9%E6%88%90%E4%BA%8C%E7%B6%AD%E9%99%A3%E5%88%97">2.4.1. 一維陣列改成二維陣列</a><a class="level3" href="#242-%E6%94%B9%E6%88%90%E4%B8%8D%E5%90%8C%E5%BD%A2%E7%8B%80">2.4.2. 改成不同形狀</a><a class="level3" href="#243-%E5%85%83%E7%B4%A0%E7%B8%BD%E6%95%B8%E5%BF%85%E9%A0%88%E7%9B%B8%E5%90%8C">2.4.3. 元素總數必須相同</a><a class="level2" href="#25-dtype-%E7%94%A8%E6%B3%95">2.5. dtype 用法</a><a class="level3" href="#251-%E6%9F%A5%E7%9C%8B%E9%99%A3%E5%88%97%E7%9A%84%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">2.5.1. 查看陣列的資料型別</a><a class="level3" href="#252-%E5%BB%BA%E7%AB%8B%E9%99%A3%E5%88%97%E6%99%82%E6%8C%87%E5%AE%9A-dtype">2.5.2. 建立陣列時指定 dtype</a><a class="level3" href="#253-%E4%BD%BF%E7%94%A8-astype-%E8%BD%89%E6%8F%9B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">2.5.3. 使用 astype() 轉換資料型別</a><a class="level3" href="#254-%E4%B8%8D%E5%90%8C-dtype-%E7%9A%84%E8%A8%98%E6%86%B6%E9%AB%94%E4%BD%BF%E7%94%A8%E9%87%8F">2.5.4. 不同 dtype 的記憶體使用量</a><a class="level3" href="#255-float32-%E8%88%87-float64-%E7%9A%84%E5%B7%AE%E7%95%B0">2.5.5. float32 與 float64 的差異</a><a class="level3" href="#256-dtype%E3%80%81shape%E3%80%81size%E3%80%81ndim-%E7%9A%84%E5%B7%AE%E7%95%B0">2.5.6. dtype、shape、size、ndim 的差異</a><a class="level2" href="#26-nprandomrand-%E7%94%A8%E6%B3%95">2.6. np.random.rand() 用法</a><a class="level3" href="#261-%E7%94%A2%E7%94%9F%E4%B8%80%E5%80%8B%E9%9A%A8%E6%A9%9F%E6%95%B8">2.6.1. 產生一個隨機數</a><a class="level3" href="#262-%E7%94%A2%E7%94%9F%E4%B8%80%E7%B6%AD%E9%9A%A8%E6%A9%9F%E9%99%A3%E5%88%97">2.6.2. 產生一維隨機陣列</a><a class="level3" href="#263-%E7%94%A2%E7%94%9F%E4%BA%8C%E7%B6%AD%E9%9A%A8%E6%A9%9F%E7%9F%A9%E9%99%A3">2.6.3. 產生二維隨機矩陣</a><a class="level3" href="#264-%E7%94%A2%E7%94%9F%E6%8C%87%E5%AE%9A%E7%AF%84%E5%9C%8D%E7%9A%84%E9%9A%A8%E6%A9%9F%E6%95%B8">2.6.4. 產生指定範圍的隨機數</a><a class="level3" href="#265-%E5%9B%BA%E5%AE%9A%E9%9A%A8%E6%A9%9F%E7%B5%90%E6%9E%9C">2.6.5. 固定隨機結果</a><a class="level2" href="#27-npzeros-%E7%94%A8%E6%B3%95">2.7. np.zeros() 用法</a><a class="level3" href="#271-%E5%BB%BA%E7%AB%8B%E4%B8%80%E7%B6%AD%E9%9B%B6%E9%99%A3%E5%88%97">2.7.1. 建立一維零陣列</a><a class="level3" href="#272-%E5%BB%BA%E7%AB%8B%E4%BA%8C%E7%B6%AD%E9%9B%B6%E7%9F%A9%E9%99%A3">2.7.2. 建立二維零矩陣</a><a class="level3" href="#273-%E6%8C%87%E5%AE%9A-dtype">2.7.3. 指定 dtype</a><a class="level3" href="#274-%E4%BF%AE%E6%94%B9%E9%9B%B6%E7%9F%A9%E9%99%A3%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0">2.7.4. 修改零矩陣中的元素</a><a class="level3" href="#275-npzeros_like-%E7%94%A8%E6%B3%95">2.7.5. np.zeros_like() 用法</a><a class="level3" href="#276-npzeros-%E5%9C%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E4%B8%AD%E7%9A%84%E7%94%A8%E9%80%94">2.7.6. np.zeros() 在機器學習中的用途</a><a class="level3" href="#277-nprandomrand-%E8%88%87-npzeros-%E7%9A%84%E5%B7%AE%E7%95%B0">2.7.7. np.random.rand() 與 np.zeros() 的差異</a><a class="level2" href="#28-%E5%9F%BA%E7%A4%8E%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97">2.8. 基礎矩陣運算</a><a class="level3" href="#281-%E7%9F%A9%E9%99%A3%E5%8A%A0%E6%B3%95">2.8.1. 矩陣加法</a><a class="level3" href="#282-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E5%8A%A0%E6%B3%95">2.8.2. 矩陣與純量加法</a><a class="level3" href="#283-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E6%B8%9B%E6%B3%95">2.8.3. 矩陣與純量減法</a><a class="level3" href="#284-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E4%B9%98%E6%B3%95">2.8.4. 矩陣與純量乘法</a><a class="level3" href="#285-%E7%9F%A9%E9%99%A3%E8%88%87%E7%B4%94%E9%87%8F%E9%99%A4%E6%B3%95">2.8.5. 矩陣與純量除法</a><a class="level3" href="#286-%E5%85%A9%E5%80%8B%E7%9F%A9%E9%99%A3%E7%9B%B8%E4%B9%98%EF%BC%9A-%E8%88%87--%E7%9A%84%E5%B7%AE%E7%95%B0">2.8.6. 兩個矩陣相乘：* 與 @ 的差異</a><a class="level3" href="#287-Python-List-%E8%88%87-NumPy-Array-%E7%9A%84%E5%B7%AE%E7%95%B0">2.8.7. Python List 與 NumPy Array 的差異</a><a class="level3" href="#288-%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E7%9A%84%E5%B8%B8%E7%94%A8%E9%81%8B%E7%AE%97%E5%AD%90">2.8.8. 矩陣運算的常用運算子</a><a class="level2" href="#29-NumPy-%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E5%87%BD%E5%BC%8F">2.9. NumPy 四則運算函式</a><a class="level3" href="#291-npadd-%E5%8A%A0%E6%B3%95">2.9.1. np.add() 加法</a><a class="level3" href="#292-npsubtract-%E6%B8%9B%E6%B3%95">2.9.2. np.subtract() 減法</a><a class="level3" href="#293-npmultiply-%E4%B9%98%E6%B3%95">2.9.3. np.multiply() 乘法</a><a class="level3" href="#294-npdivide-%E9%99%A4%E6%B3%95">2.9.4. np.divide() 除法</a><a class="level3" href="#295-%E9%99%A3%E5%88%97%E8%88%87%E7%B4%94%E9%87%8F%E7%9A%84%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97">2.9.5. 陣列與純量的四則運算</a><a class="level3" href="#296-%E4%B8%8D%E5%90%8C%E5%BD%A2%E7%8B%80%E7%9A%84%E9%99%A3%E5%88%97%E9%81%8B%E7%AE%97">2.9.6. 不同形狀的陣列運算</a><a class="level3" href="#297-%E4%BD%BF%E7%94%A8-out-%E5%84%B2%E5%AD%98%E9%81%8B%E7%AE%97%E7%B5%90%E6%9E%9C">2.9.7. 使用 out 儲存運算結果</a><a class="level3" href="#298-%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E5%87%BD%E5%BC%8F%E6%AF%94%E8%BC%83">2.9.8. 四則運算函式比較</a><a class="level2" href="#210-%E9%80%B2%E9%9A%8E%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E8%88%87%E5%B8%B8%E7%94%A8%E7%B5%B1%E8%A8%88%E6%93%8D%E4%BD%9C">2.10. 進階矩陣運算與常用統計操作</a><a class="level3" href="#2101-npdot-%E7%9F%A9%E9%99%A3%E4%B9%98%E6%B3%95">2.10.1. np.dot() 矩陣乘法</a><a class="level3" href="#2102-%E4%BD%BF%E7%94%A8-reshape-%E9%85%8D%E5%90%88-npdot">2.10.2. 使用 reshape() 配合 np.dot()</a><a class="level3" href="#2103-npsqrt-%E5%B9%B3%E6%96%B9%E6%A0%B9">2.10.3. np.sqrt() 平方根</a><a class="level3" href="#2104-sum-%E8%A8%88%E7%AE%97%E5%85%83%E7%B4%A0%E7%B8%BD%E5%92%8C">2.10.4. sum() 計算元素總和</a><a class="level3" href="#2105-max-%E6%89%BE%E5%87%BA%E6%9C%80%E5%A4%A7%E5%80%BC">2.10.5. max() 找出最大值</a><a class="level3" href="#2106-min-%E6%89%BE%E5%87%BA%E6%9C%80%E5%B0%8F%E5%80%BC">2.10.6. min() 找出最小值</a><a class="level3" href="#2107-mean-%E8%A8%88%E7%AE%97%E5%B9%B3%E5%9D%87%E5%80%BC">2.10.7. mean() 計算平均值</a><a class="level3" href="#2108-%E4%BD%BF%E7%94%A8-axis-%E6%8C%87%E5%AE%9A%E9%81%8B%E7%AE%97%E6%96%B9%E5%90%91">2.10.8. 使用 axis 指定運算方向</a><a class="level3" href="#2109-keepdims-%E4%BF%9D%E7%95%99%E7%B6%AD%E5%BA%A6">2.10.9. keepdims 保留維度</a><a class="level1" href="#3-Pandas-%E5%A5%97%E4%BB%B6">3. Pandas 套件</a><a class="level2" href="#31-Pandas-%E6%98%AF%E4%BB%80%E9%BA%BC">3.1. Pandas 是什麼</a><a class="level2" href="#32-Pandas-%E7%9A%84%E5%85%A9%E7%A8%AE%E4%B8%BB%E8%A6%81%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B">3.2. Pandas 的兩種主要資料結構</a><a class="level3" href="#321-Series-%E4%B8%80%E7%B6%AD%E8%B3%87%E6%96%99">3.2.1. Series 一維資料</a><a class="level3" href="#322-%E8%87%AA%E8%A8%82-Series-%E7%B4%A2%E5%BC%95">3.2.2. 自訂 Series 索引</a><a class="level3" href="#323-DataFrame-%E4%BA%8C%E7%B6%AD%E8%A1%A8%E6%A0%BC">3.2.3. DataFrame 二維表格</a><a class="level2" href="#33-%E5%BB%BA%E7%AB%8B-DataFrame">3.3. 建立 DataFrame</a><a class="level3" href="#331-%E4%BD%BF%E7%94%A8-Dictionary-%E5%BB%BA%E7%AB%8B">3.3.1. 使用 Dictionary 建立</a><a class="level3" href="#332-%E4%BD%BF%E7%94%A8%E4%BA%8C%E7%B6%AD-List-%E5%BB%BA%E7%AB%8B">3.3.2. 使用二維 List 建立</a><a class="level3" href="#333-%E4%BD%BF%E7%94%A8-NumPy-%E5%BB%BA%E7%AB%8B-DataFrame">3.3.3. 使用 NumPy 建立 DataFrame</a><a class="level2" href="#34-%E6%9F%A5%E7%9C%8B-DataFrame-%E8%B3%87%E6%96%99">3.4. 查看 DataFrame 資料</a><a class="level3" href="#341-head-%E6%9F%A5%E7%9C%8B%E5%89%8D%E5%B9%BE%E7%AD%86%E8%B3%87%E6%96%99">3.4.1. head() 查看前幾筆資料</a><a class="level3" href="#342-tail-%E6%9F%A5%E7%9C%8B%E6%9C%80%E5%BE%8C%E5%B9%BE%E7%AD%86%E8%B3%87%E6%96%99">3.4.2. tail() 查看最後幾筆資料</a><a class="level3" href="#343-shape-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E5%BD%A2%E7%8B%80">3.4.3. shape 查看資料形狀</a><a class="level3" href="#344-columns-%E6%9F%A5%E7%9C%8B%E6%AC%84%E4%BD%8D%E5%90%8D%E7%A8%B1">3.4.4. columns 查看欄位名稱</a><a class="level3" href="#345-dtypes-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5">3.4.5. dtypes 查看資料型別</a><a class="level3" href="#346-info-%E6%9F%A5%E7%9C%8B%E8%B3%87%E6%96%99%E8%B3%87%E8%A8%8A">3.4.6. info() 查看資料資訊</a><a class="level2" href="#35-%E8%AE%80%E5%8F%96-CSV-%E6%AA%94%E6%A1%88">3.5. 讀取 CSV 檔案</a><a class="level3" href="#351-read_csv-%E8%AE%80%E5%8F%96-CSV">3.5.1. read_csv() 讀取 CSV</a><a class="level3" href="#352-to_csv-%E5%84%B2%E5%AD%98-CSV">3.5.2. to_csv() 儲存 CSV</a><a class="level2" href="#36-%E9%81%B8%E5%8F%96-DataFrame-%E8%B3%87%E6%96%99">3.6. 選取 DataFrame 資料</a><a class="level3" href="#361-%E9%81%B8%E5%8F%96%E5%96%AE%E4%B8%80%E6%AC%84%E4%BD%8D">3.6.1. 選取單一欄位</a><a class="level3" href="#362-%E9%81%B8%E5%8F%96%E5%A4%9A%E5%80%8B%E6%AC%84%E4%BD%8D">3.6.2. 選取多個欄位</a><a class="level3" href="#363-loc-%E4%BE%9D%E7%B4%A2%E5%BC%95%E6%A8%99%E7%B1%A4%E9%81%B8%E5%8F%96%E8%B3%87%E6%96%99">3.6.3. loc[] 依索引標籤選取資料</a><a class="level3" href="#364-iloc-%E4%BE%9D%E4%BD%8D%E7%BD%AE%E9%81%B8%E5%8F%96%E8%B3%87%E6%96%99">3.6.4. iloc[] 依位置選取資料</a><a class="level3" href="#365-drop-%E5%88%AA%E9%99%A4%E8%B3%87%E6%96%99">3.6.5. drop() 刪除資料</a><a class="level3" href="#366-%E9%87%8D%E6%96%B0%E5%AE%9A%E7%BE%A9-Index">3.6.6. 重新定義 Index</a><a class="level3" href="#367-to_numpy-%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F%E8%BD%89%E6%8F%9B">3.6.7. to_numpy() 資料格式轉換</a><a class="level3" href="#368-to_excel-%E5%84%B2%E5%AD%98-Excel-%E6%AA%94%E6%A1%88">3.6.8. to_excel() 儲存 Excel 檔案</a><a class="level1" href="#4-%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%E8%88%87%E8%B3%87%E6%96%99%E6%B8%85%E7%90%86">4. 資料前處理與資料清理</a><a class="level2" href="#41-%E8%B3%87%E6%96%99%E6%95%B4%E4%BD%B5-pdconcat">4.1. 資料整併 pd.concat()</a><a class="level3" href="#411-%E4%B8%8A%E4%B8%8B%E5%90%88%E4%BD%B5%E8%B3%87%E6%96%99">4.1.1. 上下合併資料</a><a class="level3" href="#412-ignore_indexTrue">4.1.2. ignore_index=True</a><a class="level3" href="#413-axis-%E5%8F%83%E6%95%B8">4.1.3. axis 參數</a><a class="level3" href="#414-axis0-%E4%B8%8A%E4%B8%8B%E5%90%88%E4%BD%B5">4.1.4. axis=0 上下合併</a><a class="level3" href="#415-axis1-%E5%B7%A6%E5%8F%B3%E5%90%88%E4%BD%B5">4.1.5. axis=1 左右合併</a><a class="level3" href="#416-%E6%AC%84%E4%BD%8D%E4%B8%8D%E5%90%8C%E6%99%82%E7%9A%84%E6%83%85%E6%B3%81">4.1.6. 欄位不同時的情況</a><a class="level3" href="#417-joininner">4.1.7. join=&quot;inner&quot;</a><a class="level3" href="#418-joinouter">4.1.8. join=&quot;outer&quot;</a><a class="level3" href="#419-%E5%90%88%E4%BD%B5%E5%A4%9A%E5%80%8B-DataFrame">4.1.9. 合併多個 DataFrame</a><a class="level3" href="#4110-keys-%E6%A8%99%E8%A8%98%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90">4.1.10. keys 標記資料來源</a><a class="level3" href="#4111-%E5%AF%A6%E9%9A%9B%E8%B3%87%E6%96%99%E6%B8%85%E7%90%86%E4%B8%AD%E7%9A%84%E4%BE%8B%E5%AD%90">4.1.11. 實際資料清理中的例子</a><a class="level3" href="#4112-pdconcat-%E5%92%8C-merge-%E7%9A%84%E5%B7%AE%E5%88%A5">4.1.12. pd.concat() 和 merge() 的差別</a><a class="level3" href="#4113-%E5%B8%B8%E7%94%A8%E5%AF%AB%E6%B3%95%E9%80%9F%E6%9F%A5">4.1.13. 常用寫法速查</a><a class="level2" href="#42-%E6%AA%A2%E8%A6%96%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2. 檢視遺漏值數量</a><a class="level3" href="#421-%E6%AA%A2%E6%9F%A5%E8%B3%87%E6%96%99%E6%98%AF%E5%90%A6%E7%82%BA%E9%81%BA%E6%BC%8F%E5%80%BC">4.2.1. 檢查資料是否為遺漏值</a><a class="level3" href="#422-isna-%E7%94%A8%E6%B3%95">4.2.2. isna() 用法</a><a class="level3" href="#423-%E8%A8%88%E7%AE%97%E6%AF%8F%E5%80%8B%E6%AC%84%E4%BD%8D%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2.3. 計算每個欄位的遺漏值數量</a><a class="level3" href="#424-%E7%82%BA%E4%BB%80%E9%BA%BC%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8-sum">4.2.4. 為什麼可以使用 .sum()</a><a class="level3" href="#425-%E8%A8%88%E7%AE%97%E6%95%B4%E4%BB%BD%E8%B3%87%E6%96%99%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E7%B8%BD%E6%95%B8">4.2.5. 計算整份資料的遺漏值總數</a><a class="level3" href="#426-%E8%A8%88%E7%AE%97%E6%AF%8F%E4%B8%80%E5%88%97%E7%9A%84%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F">4.2.6. 計算每一列的遺漏值數量</a><a class="level3" href="#427-%E6%89%BE%E5%87%BA%E6%9C%89%E9%81%BA%E6%BC%8F%E5%80%BC%E7%9A%84%E6%AC%84%E4%BD%8D">4.2.7. 找出有遺漏值的欄位</a><a class="level3" href="#428-%E6%89%BE%E5%87%BA%E6%9C%89%E9%81%BA%E6%BC%8F%E5%80%BC%E7%9A%84%E8%B3%87%E6%96%99%E5%88%97">4.2.8. 找出有遺漏值的資料列</a><a class="level3" href="#429-%E6%AA%A2%E6%9F%A5%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E4%BB%BB%E4%BD%95%E9%81%BA%E6%BC%8F%E5%80%BC">4.2.9. 檢查是否存在任何遺漏值</a><a class="level3" href="#4210-%E8%A8%88%E7%AE%97%E9%81%BA%E6%BC%8F%E5%80%BC%E6%AF%94%E4%BE%8B">4.2.10. 計算遺漏值比例</a><a class="level3" href="#4211-%E5%90%8C%E6%99%82%E6%9F%A5%E7%9C%8B%E9%81%BA%E6%BC%8F%E5%80%BC%E6%95%B8%E9%87%8F%E5%92%8C%E6%AF%94%E4%BE%8B">4.2.11. 同時查看遺漏值數量和比例</a><a class="level3" href="#4212-%E5%B8%B8%E7%94%A8%E5%AF%AB%E6%B3%95%E9%80%9F%E6%9F%A5">4.2.12. 常用寫法速查</a><a class="level2" href="#51-Matplotlib-%E5%A5%97%E4%BB%B6">5.1. Matplotlib 套件</a><a class="level2" href="#52-%E5%9C%93%E9%A4%85%E5%9C%96-pltpie">5.2. 圓餅圖 plt.pie()</a><a class="level3" href="#521-%E5%BB%BA%E7%AB%8B%E5%9C%93%E9%A4%85%E5%9C%96">5.2.1. 建立圓餅圖</a><a class="level3" href="#522-%E9%A1%AF%E7%A4%BA%E7%99%BE%E5%88%86%E6%AF%94-autopct">5.2.2. 顯示百分比 autopct</a><a class="level3" href="#523-%E8%A8%AD%E5%AE%9A%E8%B5%B7%E5%A7%8B%E8%A7%92%E5%BA%A6-startangle">5.2.3. 設定起始角度 startangle</a><a class="level3" href="#524-%E8%A8%AD%E5%AE%9A%E9%99%B0%E5%BD%B1-shadow">5.2.4. 設定陰影 shadow</a><a class="level3" href="#525-%E4%BD%BF%E7%94%A8-pltsubplots">5.2.5. 使用 plt.subplots()</a><a class="level3" href="#526-Titanic-%E7%94%9F%E5%AD%98%E6%AF%94%E4%BE%8B%E8%A6%96%E8%A6%BA%E5%8C%96">5.2.6. Titanic 生存比例視覺化</a><a class="level2" href="#53-%E9%95%B7%E6%A2%9D%E5%9C%96-pltbar">5.3. 長條圖 plt.bar()</a><a class="level3" href="#531-%E5%BB%BA%E7%AB%8B%E9%95%B7%E6%A2%9D%E5%9C%96">5.3.1. 建立長條圖</a><a class="level3" href="#532-%E8%A8%AD%E5%AE%9A-X-%E8%BB%B8%E8%88%87-Y-%E8%BB%B8%E5%90%8D%E7%A8%B1">5.3.2. 設定 X 軸與 Y 軸名稱</a><a class="level3" href="#533-%E8%A8%AD%E5%AE%9A%E5%9C%96%E8%A1%A8%E6%A8%99%E9%A1%8C">5.3.3. 設定圖表標題</a><a class="level2" href="#54-%E6%8A%98%E7%B7%9A%E5%9C%96-pltplot">5.4. 折線圖 plt.plot()</a><a class="level3" href="#541-%E5%BB%BA%E7%AB%8B%E6%8A%98%E7%B7%9A%E5%9C%96">5.4.1. 建立折線圖</a><a class="level3" href="#542-%E8%A8%AD%E5%AE%9A%E6%A8%99%E8%A8%98-marker">5.4.2. 設定標記 marker</a><a class="level3" href="#543-%E9%A1%AF%E7%A4%BA%E6%A0%BC%E7%B7%9A-grid">5.4.3. 顯示格線 grid</a><a class="level2" href="#55-%E6%95%A3%E4%BD%88%E5%9C%96-pltscatter">5.5. 散佈圖 plt.scatter()</a><a class="level3" href="#551-%E5%BB%BA%E7%AB%8B%E6%95%A3%E4%BD%88%E5%9C%96">5.5.1. 建立散佈圖</a><a class="level2" href="#56-%E7%9B%B4%E6%96%B9%E5%9C%96-plthist">5.6. 直方圖 plt.hist()</a><a class="level3" href="#561-%E5%BB%BA%E7%AB%8B%E7%9B%B4%E6%96%B9%E5%9C%96">5.6.1. 建立直方圖</a><a class="level3" href="#562-%E6%94%B9%E8%AE%8A%E5%8D%80%E9%96%93%E6%95%B8%E9%87%8F">5.6.2. 改變區間數量</a><a class="level2" href="#57-%E5%9C%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E4%B8%AD%E7%B9%AA%E8%A3%BD%E8%A8%93%E7%B7%B4%E6%90%8D%E5%A4%B1%E6%9B%B2%E7%B7%9A">5.7. 在機器學習中繪製訓練損失曲線</a><a class="level1" href="#6-%E8%B3%87%E6%96%99%E7%89%B9%E5%BE%B5%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95%E8%88%87%E6%A6%82%E5%BF%B5">6. 資料特徵工程方法與概念</a><a class="level2" href="#61-%E7%89%B9%E5%BE%B5%EF%BC%88Feature%EF%BC%89%E8%88%87%E6%A8%99%E7%B1%A4%EF%BC%88Label%EF%BC%89">6.1. 特徵（Feature）與標籤（Label）</a><a class="level2" href="#62-%E7%89%B9%E5%BE%B5%E5%B7%A5%E7%A8%8B%E7%9A%84%E4%B8%BB%E8%A6%81%E9%A1%9E%E5%9E%8B">6.2. 特徵工程的主要類型</a><a class="level2" href="#63-%E7%89%B9%E5%BE%B5%E9%81%B8%E6%93%87%EF%BC%88Feature-Selection%EF%BC%89">6.3. 特徵選擇（Feature Selection）</a><a class="level3" href="#631-%E6%89%8B%E5%8B%95%E9%81%B8%E6%93%87%E7%89%B9%E5%BE%B5">6.3.1. 手動選擇特徵</a><a class="level3" href="#632-%E4%BD%BF%E7%94%A8-drop-%E6%8E%92%E9%99%A4%E6%AC%84%E4%BD%8D">6.3.2. 使用 drop() 排除欄位</a><a class="level2" href="#64-%E7%89%B9%E5%BE%B5%E5%BB%BA%E7%AB%8B%EF%BC%88Feature-Creation%EF%BC%89">6.4. 特徵建立（Feature Creation）</a><a class="level3" href="#641-%E4%BD%BF%E7%94%A8-Pandas-%E5%BB%BA%E7%AB%8B%E6%96%B0%E7%89%B9%E5%BE%B5">6.4.1. 使用 Pandas 建立新特徵</a><a class="level2" href="#65-%E9%A1%9E%E5%88%A5%E7%89%B9%E5%BE%B5%E7%B7%A8%E7%A2%BC%EF%BC%88Categorical-Encoding%EF%BC%89">6.5. 類別特徵編碼（Categorical Encoding）</a><a class="level3" href="#651-Label-Encoding">6.5.1. Label Encoding</a><a class="level3" href="#652-One-Hot-Encoding">6.5.2. One-Hot Encoding</a><a class="level3" href="#653-Ordinal-Encoding">6.5.3. Ordinal Encoding</a><a class="level2" href="#66-%E7%89%B9%E5%BE%B5%E7%B8%AE%E6%94%BE%EF%BC%88Feature-Scaling%EF%BC%89">6.6. 特徵縮放（Feature Scaling）</a><a class="level3" href="#661-Min-Max-Scaling">6.6.1. Min-Max Scaling</a><a class="level3" href="#662-Standardization-%E6%A8%99%E6%BA%96%E5%8C%96">6.6.2. Standardization 標準化</a><a class="level3" href="#663-fit%E3%80%81transform-%E8%88%87-fit_transform">6.6.3. fit()、transform() 與 fit_transform()</a><a class="level2" href="#67-%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A1%AB%E8%A3%9C%EF%BC%88Missing-Value-Imputation%EF%BC%89">6.7. 缺失值填補（Missing Value Imputation）</a><a class="level3" href="#671-%E4%BD%BF%E7%94%A8%E5%B9%B3%E5%9D%87%E6%95%B8%E5%A1%AB%E8%A3%9C">6.7.1. 使用平均數填補</a><a class="level3" href="#672-%E4%BD%BF%E7%94%A8%E4%B8%AD%E4%BD%8D%E6%95%B8%E5%A1%AB%E8%A3%9C">6.7.2. 使用中位數填補</a><a class="level3" href="#673-%E4%BD%BF%E7%94%A8-SimpleImputer">6.7.3. 使用 SimpleImputer</a><a class="level2" href="#68-%E7%89%B9%E5%BE%B5%E8%BD%89%E6%8F%9B%EF%BC%88Feature-Transformation%EF%BC%89">6.8. 特徵轉換（Feature Transformation）</a><a class="level3" href="#681-%E5%B0%8D%E6%95%B8%E8%BD%89%E6%8F%9B-nplog1p">6.8.1. 對數轉換 np.log1p()</a><a class="level2" href="#69-%E7%89%B9%E5%BE%B5%E4%BA%A4%E4%BA%92%E4%BD%9C%E7%94%A8%EF%BC%88Feature-Interaction%EF%BC%89">6.9. 特徵交互作用（Feature Interaction）</a><a class="level2" href="#610-%E5%A4%9A%E9%A0%85%E5%BC%8F%E7%89%B9%E5%BE%B5%EF%BC%88Polynomial-Features%EF%BC%89">6.10. 多項式特徵（Polynomial Features）</a><a class="level2" href="#611-%E7%89%B9%E5%BE%B5%E9%99%8D%E7%B6%AD%EF%BC%88Dimensionality-Reduction%EF%BC%89">6.11. 特徵降維（Dimensionality Reduction）</a><a class="level3" href="#6111-PCA-%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90">6.11.1. PCA 主成分分析</a><a class="level2" href="#612-%E9%81%BF%E5%85%8D%E8%B3%87%E6%96%99%E6%B4%A9%E6%BC%8F%EF%BC%88Data-Leakage%EF%BC%89">6.12. 避免資料洩漏（Data Leakage）</a><a class="level3" href="#6121-%E9%8C%AF%E8%AA%A4%E5%81%9A%E6%B3%95">6.12.1. 錯誤做法</a><a class="level3" href="#6122-%E6%AD%A3%E7%A2%BA%E5%81%9A%E6%B3%95">6.12.2. 正確做法</a><a class="level2" href="#613-%E4%BD%BF%E7%94%A8-Pipeline-%E5%BB%BA%E7%AB%8B%E8%B3%87%E6%96%99%E5%89%8D%E8%99%95%E7%90%86%E6%B5%81%E7%A8%8B">6.13. 使用 Pipeline 建立資料前處理流程</a><!--]--></div></aside></main><!--]--></body>
 </html>

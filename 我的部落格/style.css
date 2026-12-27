@@ -193,7 +193,7 @@ i,
   letter-spacing: 1.5px;
 }
 .hero h1 {
-  font-size: clamp(38px, 4vw, 58px);
+  font-size: clamp(32px, 3.6vw, 54px);
   line-height: 1.35;
   margin: 10px 0;
   letter-spacing: -2px;
@@ -274,27 +274,39 @@ footer {
   color: var(--muted);
 }
 footer img {
+  object-fit: contain;
   height: 20px;
 }
-.intro {
+body:has(.intro[open]) { overflow: hidden; }
+.intro[open] {
   position: fixed;
   inset: 0;
+  border: none;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
   background: white;
   display: grid;
   place-items: center;
-  z-index: 10;
+  color: inherit;
 }
 .intro b {
   font-size: min(7vw, 76px);
-  animation: type 1.3s steps(11);
+  border-right: .1em solid var(--blue);
 }
-@keyframes type {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
+.intro b span {
+  animation: reveal 1ms steps(1) calc(var(--i) * 110ms + 100ms) both;
+}
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+.hero.play em {
+  display: inline-block;
+  animation: drop .48s ease-out calc(var(--i) * 120ms) both;
+}
+@keyframes drop {
+  from { opacity: 0; transform: translate(24px,-36px) rotate(-45deg); }
+  65% { transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 .intro button {
   position: absolute;
@@ -413,7 +425,7 @@ pre {
 }
 pre,
 .table-scroll,
-mjx-container[display] {
+math[display="block"] {
   overflow-x: auto;
   max-width: 100%;
 }
@@ -488,7 +500,7 @@ th {
     background-position: right 0;
   }
   .hero h1 {
-    font-size: clamp(26px, 7vw, 40px);
+    font-size: clamp(23px, 6.5vw, 40px);
   }
   .hero p {
     margin-top: 22px;

@@ -12,12 +12,13 @@ addEventListener(
 
 const intro = document.querySelector(".intro");
 if (intro && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const close = () => {
-    intro.hidden = true;
-  };
-  intro.querySelector("button").onclick = close;
-  setTimeout(close, 1750);
-  intro.hidden = false;
+  intro.showModal();
+  const timer = setTimeout(() => intro.close(), 1750);
+  intro.querySelector("button").onclick = () => intro.close();
+  intro.addEventListener("close", () => {
+    clearTimeout(timer);
+    document.querySelector(".hero").classList.add("play");
+  }, { once: true });
 }
 
 const search = document.querySelector("input[type=search]");
