@@ -1,8 +1,31 @@
 const header = document.querySelector("header");
+const progress = document.querySelector(".reading-tools progress");
+function updateProgress() {
+  if (!progress) return;
+  const range = document.documentElement.scrollHeight - innerHeight;
+  progress.value = range > 0 ? 100 * scrollY / range : 100;
+}
+if (progress) {
+  document.querySelector(".reading-tools button").onclick = () => scrollTo(0, 0);
+  new ResizeObserver(updateProgress).observe(document.body);
+  addEventListener("resize", updateProgress);
+  updateProgress();
+}
+const crumbs = document.querySelector(".crumbs");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function updateCrumbs() {
+  if (!crumbs) return;
+  const fraction = Math.min(1, Math.max(0, scrollY / 44));
+  crumbs.style.opacity = 1 - fraction;
+  crumbs.style.transform = reducedMotion.matches ? "none" : "translateY(" + (-10 * fraction) + "px)";
+}
+updateCrumbs();
 let previous = scrollY;
 addEventListener(
   "scroll",
   () => {
+    updateProgress();
+    if (previous <= 44 || scrollY <= 44) updateCrumbs();
     if (Math.abs(scrollY - previous) < 4 && scrollY > 80) return;
     header.classList.toggle("away", scrollY > 80 && scrollY > previous);
     previous = scrollY;
@@ -58,9 +81,13 @@ function setPanel(active) {
   }
 }
 document.addEventListener("click", (event) => {
+  if (event.target.closest(".rail > div") && !event.target.closest("a")) return;
   const button = event.target.closest(".rail button");
   setPanel(button?.getAttribute("aria-expanded") === "false" ? button : null);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setPanel(null);
+  if (event.key === "Escape") {
+    document.querySelector('.rail button[aria-expanded="true"]')?.focus();
+    setPanel(null);
+  }
 });

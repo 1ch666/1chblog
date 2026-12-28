@@ -3,7 +3,7 @@ import { book, chapters, contacts } from "./data.js";
 
 export default {
   components,
-  props: ["page", "post", "html", "items", "root"],
+  props: ["page", "post", "html", "items", "root", "title"],
   data: () => ({ book, chapters, contacts }),
   computed: {
     home() {
@@ -19,6 +19,12 @@ export default {
   },
   template: `
  <Navigation :root="root" :active="post?'posts/index':page"/>
+ <nav v-if="!home" class="crumbs" aria-label="麵包屑">
+   <a :href="root+'index.html'">首頁</a>
+   <a v-if="post" href="index.html">文章</a>
+   <a v-if="post && books.some(b=>b.active) && post.slug!==book.slug" :href="book.slug+'.html'">書本總覽</a>
+   <span aria-current="page">{{title}}</span>
+ </nav>
  <main v-if="post" class="reader" :class="{book:books.some(b=>b.active)}">
    <Rail v-if="books.some(b=>b.active)" name="books" label="書籍" :links="books"/>
    <article class="panel"><time>{{post.date}}</time><h1>{{post.title}}</h1>
@@ -29,9 +35,13 @@ export default {
     <div v-else id="doc" v-html="html"></div>
     <Counter :slug="post.slug===book.slug?'python-book':post.slug"/>
    </article>
+   <div class="reading-tools">
+     <progress aria-label="閱讀進度" max="100" value="0"></progress>
+     <button type="button" aria-label="回到頁首">↑</button>
+   </div>
    <Rail name="toc" label="目錄" :links="items"/>
  </main>
- <main v-else class="hub" :class="{single:root}">
+ <main v-else class="hub" :class="{single:root, biography:page==='about'}">
    <Profile v-if="!root"/>
    <div class="column">
     <template v-if="home">
@@ -41,7 +51,7 @@ export default {
      </dialog>
      <section class="hero"><small>HELLO, WORLD!</small>
        <h1 aria-label="1ch的部落格"><em v-for="(letter,i) in '1ch的部落格'" :style="{'--i':i}">{{letter}}</em><span>_</span></h1>
-       <p>喜歡寫程式，正在探索 LLM 和網頁前後端。<br>這裡收錄我的自學筆記。</p>
+       <p>喜歡寫程式，探索 LLM 和網頁前後端。<br>這裡收錄我的自學筆記。</p>
        <a class="primary" href="about.html">關於我 →</a><a href="contact.html">聯絡我 ↗</a>
      </section>
     </template>

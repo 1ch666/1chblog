@@ -60,7 +60,7 @@ for (const [page, title] of Object.entries(pages)) {
     html = $.html();
   }
   const body = await renderToString(
-    createSSRApp(App, { page, root, post, items, html }),
+    createSSRApp(App, { page, root, post, items, html, title }),
   );
   writeFileSync(
     out + page + ".html",

@@ -10,7 +10,7 @@ export const Navigation = {
       ["聯絡", "contact"],
     ],
   }),
-  template: `<header><nav><a class="logo" :href="root+'index.html'"><b>1ch</b> 的部落格</a>
+  template: `<header><nav><a class="logo" aria-label="1ch的部落格首頁" :href="root+'index.html'"><b>1ch</b><span> 的部落格</span></a>
  <a v-for="[name,path] in links" :href="root+path+'.html'" :aria-current="active===path?'page':null">{{name}}</a></nav></header>`,
 };
 
@@ -28,12 +28,12 @@ export const Profile = {
 export const Archive = {
   props: ["home"],
   data: () => ({ posts, book, chapters }),
-  template: `<a class="feature" :href="(home?'posts/':'')+book.slug+'.html'"><span>▤</span><div><small>系列書本 · {{chapters.length}} 章</small><strong>{{book.title}}</strong></div><i>→</i></a>
+  template: `<a class="feature" :href="(home?'posts/':'')+book.slug+'.html'"><span aria-hidden="true">▤</span><div><small>系列書本 · {{chapters.length}} 章</small><strong>{{book.title}}</strong></div><i>→</i></a>
  <section class="archive panel">
  <div class="heading"><h2>{{home?'最新文章':'所有文章'}}</h2><a v-if="home" href="posts/index.html">全部文章 →</a>
  <input v-else type="search" aria-label="搜尋文章" placeholder="搜尋文章…"></div>
  <a class="row" v-for="p in posts" :href="(home?'posts/':'')+p.slug+'.html'">
- <time>{{p.date.replaceAll('-','/')}}</time><strong>{{p.title}}</strong><span>{{p.tag}}</span><i>↗</i></a>
+ <time>{{p.date.replaceAll('-','/')}}</time><strong>{{p.title}}</strong><span>{{p.tag}}</span><i aria-hidden="true">↗</i></a>
  <p hidden id="empty">找不到符合的文章</p></section>`,
 };
 
