@@ -1,4 +1,12 @@
 const header = document.querySelector("header");
+const home = header.querySelector(".logo");
+if (location.protocol === "file:") {
+  for (const link of document.querySelectorAll(".logo, .crumbs a:first-child")) {
+    link.href = new URL("index.html", link.href).href;
+  }
+} else if (home.matches("[aria-current]") && location.pathname.endsWith("/index.html")) {
+  history.replaceState(history.state, "", "./" + location.search + location.hash);
+}
 const progress = document.querySelector(".reading-tools progress");
 function updateProgress() {
   if (!progress) return;

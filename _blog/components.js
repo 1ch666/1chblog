@@ -4,13 +4,12 @@ export const Navigation = {
   props: ["root", "active"],
   data: () => ({
     links: [
-      ["首頁", "index"],
       ["文章", "posts/index"],
       ["關於", "about"],
       ["聯絡", "contact"],
     ],
   }),
-  template: `<header><nav><a class="logo" aria-label="1ch的部落格首頁" :href="root+'index.html'"><b>1ch</b><span> 的部落格</span></a>
+  template: `<header><nav><a class="logo" aria-label="1ch的部落格首頁" :aria-current="active==='index'?'page':null" :href="root||'./'"><b>1ch</b><span> 的部落格</span></a>
  <a v-for="[name,path] in links" :href="root+path+'.html'" :aria-current="active===path?'page':null">{{name}}</a></nav></header>`,
 };
 

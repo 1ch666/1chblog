@@ -20,7 +20,7 @@ export default {
   template: `
  <Navigation :root="root" :active="post?'posts/index':page"/>
  <nav v-if="!home" class="crumbs" aria-label="麵包屑">
-   <a :href="root+'index.html'">首頁</a>
+   <a :href="root||'./'">首頁</a>
    <a v-if="post" href="index.html">文章</a>
    <a v-if="post && books.some(b=>b.active) && post.slug!==book.slug" :href="book.slug+'.html'">書本總覽</a>
    <span aria-current="page">{{title}}</span>

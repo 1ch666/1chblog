@@ -65,7 +65,7 @@ nav {
   font-weight: 600;
   font-size: 15px;
 }
-header nav [aria-current] {
+header nav [aria-current]:not(.logo) {
   box-shadow: 0 3px var(--blue);
   line-height: 65px;
 }
@@ -649,7 +649,6 @@ th {
   .row:active, .social:active, .chapter:active { background: #edf4ff; }
 }
 @media (max-width: 370px) {
-  .logo span { display: none; }
   .feature span { display: none; }
   .hero h1 { font-size: 24px; }
 }
