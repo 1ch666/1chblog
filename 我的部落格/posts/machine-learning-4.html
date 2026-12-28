@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://count.getloli.com data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>機器學習4 | 1ch的部落格</title>
+<link rel="icon" href="../1ch.png">
+<link rel="stylesheet" href="../style.css?v=23ddc50147">
+<script defer src="../site.js?v=303d0de432"></script>
+
+</head>
+<body><!--[--><header><nav><a class="logo" aria-label="1ch的部落格首頁" href="../"><b>1ch</b><span> 的部落格</span></a><!--[--><a href="../posts/index.html" aria-current="page">文章</a><a href="../about.html">關於</a><a href="../contact.html">聯絡</a><!--]--></nav></header><nav class="crumbs" aria-label="麵包屑"><a href="../">首頁</a><a href="index.html">文章</a><a href="python-ml-dl-web.html">書本總覽</a><span aria-current="page">機器學習4</span></nav><main class="book reader"><aside class="rail books"><button aria-controls="books" aria-expanded="false">書籍</button><div id="books"><h2>書籍</h2><!--[--><a class="levelundefined" href="python-ml-dl-web.html">書本總覽</a><a class="levelundefined" href="python-basics.html">01　Python 基礎語法</a><a class="levelundefined" href="python-algorithms.html">02　Python 演算法基礎</a><a class="levelundefined" href="flask-web.html">03　Flask 網站開發</a><a class="levelundefined" href="python-data-analysis.html">04　Python 資料處理與分析</a><a class="levelundefined" href="machine-learning.html">5.1　機器學習1</a><a class="levelundefined" href="machine-learning-2.html">5.2　機器學習2</a><a class="levelundefined" href="machine-learning-3.html">5.3　機器學習3</a><a class="levelundefined" href="machine-learning-4.html" aria-current="page">5.4　機器學習4</a><a class="levelundefined" href="machine-learning-5.html">5.5　機器學習5</a><a class="levelundefined" href="machine-learning-6.html">5.6　機器學習6</a><!--]--></div></aside><article class="panel"><time>2026-12-28</time><h1>機器學習4</h1><div id="doc"><h1 id="4-機器學習套件-Scikit-learn">4. 機器學習套件 Scikit-learn</h1>
+<p>Scikit-learn（又稱 sklearn）是 Python 常用的開源機器學習套件</p>
+<p>提供多種機器學習演算法與資料處理工具，讓開發者不需要從零實作所有機器學習演算法，就能建立、訓練及使用模型</p>
+<p>Scikit-learn 主要提供：</p>
+<ul>
+<li>回歸（Regression）</li>
+<li>分類（Classification）</li>
+<li>分群（Clustering）</li>
+<li>資料前處理（Preprocessing）</li>
+<li>特徵選擇（Feature Selection）</li>
+<li>降維（Dimensionality Reduction）</li>
+<li>模型選擇（Model Selection）</li>
+<li>模型評估（Model Evaluation）</li>
+</ul>
+<p>Scikit-learn 主要用於傳統機器學習</p>
+<p>深度學習通常會使用 PyTorch、TensorFlow 等框架</p>
+<hr>
+<h2 id="41-Scikit-learn-的安裝與匯入">4.1. Scikit-learn 的安裝與匯入</h2>
+<p>安裝：</p>
+<pre><code class="language-bash">pip install scikit-learn
+</code></pre>
+<p>也可以使用：</p>
+<pre><code class="language-bash">python -m pip install scikit-learn
+</code></pre>
+<p>安裝完成後：</p>
+<pre><code class="language-python">import sklearn
+</code></pre>
+<p>查看版本：</p>
+<pre><code class="language-python">print(sklearn.__version__)
+</code></pre>
+<p>注意：</p>
+<p>安裝名稱：</p>
+<pre><code class="language-text">scikit-learn
+</code></pre>
+<p>匯入名稱：</p>
+<pre><code class="language-text">sklearn
+</code></pre>
+<p>Scikit-learn 通常會根據所需功能，從對應模組匯入類別</p>
+<p>例如：</p>
+<pre><code class="language-python">from sklearn.linear_model import LinearRegression
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>sklearn</code>：套件名稱</li>
+<li><code>linear_model</code>：線性模型模組</li>
+<li><code>LinearRegression</code>：線性回歸模型類別</li>
+</ul>
+<hr>
+<h2 id="42-Scikit-learn-的回歸與分類模型">4.2. Scikit-learn 的回歸與分類模型</h2>
+<p>Scikit-learn 提供多種回歸模型與分類模型</p>
+<p>雖然這些模型使用不同的數學原理，但通常都能透過相似的 API 進行訓練與預測</p>
+<p>最常見的是：</p>
+<pre><code class="language-python">fit()
+</code></pre>
+<p>和：</p>
+<pre><code class="language-python">predict()
+</code></pre>
+<p>但在選擇模型之前，必須先確認任務屬於回歸還是分類</p>
+<h3 id="421-回歸模型（Regressor）">4.2.1. 回歸模型（Regressor）</h3>
+<p>回歸模型用來預測連續數值</p>
+<p>例如：</p>
+<pre><code class="language-text">房價
+收入金額
+銷售額
+溫度
+</code></pre>
+<p>常見的 Scikit-learn 回歸模型：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>英文名稱</th>
+<th>Scikit-learn 類別</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>線性回歸</td>
+<td>Linear Regression</td>
+<td><code>LinearRegression</code></td>
+</tr>
+<tr>
+<td>支援向量回歸</td>
+<td>Support Vector Regression</td>
+<td><code>SVR</code></td>
+</tr>
+<tr>
+<td>決策樹回歸</td>
+<td>Decision Tree Regression</td>
+<td><code>DecisionTreeRegressor</code></td>
+</tr>
+<tr>
+<td>隨機森林回歸</td>
+<td>Random Forest Regression</td>
+<td><code>RandomForestRegressor</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>例如：</p>
+<pre><code class="language-python">from sklearn.linear_model import LinearRegression
+</code></pre>
+<p>代表匯入線性回歸模型</p>
+<pre><code class="language-python">from sklearn.svm import SVR
+</code></pre>
+<p>代表匯入支援向量回歸模型</p>
+<pre><code class="language-python">from sklearn.ensemble import RandomForestRegressor
+</code></pre>
+<p>代表匯入隨機森林回歸模型</p>
+<p>這些模型都屬於回歸模型</p>
+<p>它們的共同特性是：</p>
+<p><strong>預測結果主要是連續數值，而不是類別標籤</strong></p>
+<p>例如：</p>
+<pre><code class="language-text">輸入：
+
+房屋面積 = 35 坪
+
+        ↓
+
+回歸模型
+
+        ↓
+
+輸出：
+
+1050.5 萬元
+</code></pre>
+<p>模型預測的是房屋價格，而不是房屋的價格類別</p>
+<hr>
+<h3 id="422-分類模型（Classifier）">4.2.2. 分類模型（Classifier）</h3>
+<p>分類模型用來預測資料所屬的類別</p>
+<p>例如：</p>
+<pre><code class="language-text">垃圾郵件或正常郵件
+
+高收入或低收入
+
+患病或未患病
+</code></pre>
+<p>常見的 Scikit-learn 分類模型：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>英文名稱</th>
+<th>Scikit-learn 類別</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邏輯斯回歸</td>
+<td>Logistic Regression</td>
+<td><code>LogisticRegression</code></td>
+</tr>
+<tr>
+<td>支援向量分類</td>
+<td>Support Vector Classification</td>
+<td><code>SVC</code></td>
+</tr>
+<tr>
+<td>決策樹分類</td>
+<td>Decision Tree Classification</td>
+<td><code>DecisionTreeClassifier</code></td>
+</tr>
+<tr>
+<td>隨機森林分類</td>
+<td>Random Forest Classification</td>
+<td><code>RandomForestClassifier</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>例如：</p>
+<pre><code class="language-python">from sklearn.linear_model import LogisticRegression
+</code></pre>
+<p>代表匯入邏輯斯回歸分類模型</p>
+<pre><code class="language-python">from sklearn.svm import SVC
+</code></pre>
+<p>代表匯入支援向量分類器</p>
+<pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+</code></pre>
+<p>代表匯入隨機森林分類器</p>
+<p>這些模型都屬於分類模型</p>
+<p>例如：</p>
+<pre><code class="language-text">輸入：
+
+年齡 = 35
+每週工作時數 = 50
+
+        ↓
+
+分類模型
+
+        ↓
+
+輸出：
+
+1
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-text">0 = 低收入
+1 = 高收入
+</code></pre>
+<p>模型輸出的是類別標籤，而不是實際收入金額</p>
+<hr>
+<h3 id="423-模型名稱中的-Regressor-與-Classifier">4.2.3. 模型名稱中的 <code>Regressor</code> 與 <code>Classifier</code></h3>
+<p>Scikit-learn 許多模型會使用類別名稱區分任務</p>
+<p>例如：</p>
+<pre><code class="language-python">RandomForestRegressor
+</code></pre>
+<p>代表：</p>
+<pre><code class="language-text">隨機森林回歸
+</code></pre>
+<p>而：</p>
+<pre><code class="language-python">RandomForestClassifier
+</code></pre>
+<p>代表：</p>
+<pre><code class="language-text">隨機森林分類
+</code></pre>
+<p>兩者都屬於隨機森林模型，但解決的任務不同</p>
+<p>例如：</p>
+<pre><code class="language-text">RandomForest
+│
+├── RandomForestRegressor
+│   └── 預測連續數值
+│
+└── RandomForestClassifier
+    └── 預測類別
+</code></pre>
+<p>同樣地：</p>
+<pre><code class="language-python">SVR
+</code></pre>
+<p>代表支援向量回歸</p>
+<p>而：</p>
+<pre><code class="language-python">SVC
+</code></pre>
+<p>代表支援向量分類</p>
+<p>需要注意：</p>
+<p>不是所有模型都直接在名稱後面加入 <code>Regressor</code> 或 <code>Classifier</code></p>
+<p>例如：</p>
+<pre><code class="language-python">LinearRegression
+</code></pre>
+<p>是回歸模型</p>
+<p>但：</p>
+<pre><code class="language-python">LogisticRegression
+</code></pre>
+<p>雖然名稱包含 <code>Regression</code>，實際上卻是分類模型</p>
+<p>因此不能只靠模型名稱中的 <code>Regression</code> 判斷模型用途</p>
+<hr>
+<h2 id="43-Scikit-learn-的模組架構">4.3. Scikit-learn 的模組架構</h2>
+<p>Scikit-learn 將不同功能分類到不同模組中</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模組</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sklearn.linear_model</code></td>
+<td>線性模型</td>
+</tr>
+<tr>
+<td><code>sklearn.svm</code></td>
+<td>支援向量回歸與分類</td>
+</tr>
+<tr>
+<td><code>sklearn.ensemble</code></td>
+<td>隨機森林等集成學習模型</td>
+</tr>
+<tr>
+<td><code>sklearn.tree</code></td>
+<td>決策樹</td>
+</tr>
+<tr>
+<td><code>sklearn.neighbors</code></td>
+<td>K 最近鄰</td>
+</tr>
+<tr>
+<td><code>sklearn.cluster</code></td>
+<td>分群演算法</td>
+</tr>
+<tr>
+<td><code>sklearn.preprocessing</code></td>
+<td>資料前處理</td>
+</tr>
+<tr>
+<td><code>sklearn.model_selection</code></td>
+<td>模型選擇與資料切分</td>
+</tr>
+<tr>
+<td><code>sklearn.metrics</code></td>
+<td>模型表現評估</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如：</p>
+<pre><code class="language-python">from sklearn.svm import SVR
+</code></pre>
+<p>代表從：</p>
+<pre><code class="language-text">sklearn.svm
+</code></pre>
+<p>模組匯入：</p>
+<pre><code class="language-text">SVR
+</code></pre>
+<p>模型</p>
+<p>而：</p>
+<pre><code class="language-python">from sklearn.svm import SVC
+</code></pre>
+<p>代表匯入分類模型</p>
+<p>同一個模組中可能包含不同用途的模型</p>
+<p>因此必須根據實際任務選擇適合的類別</p>
+<hr>
+<h2 id="44-Estimator-估計器">4.4. Estimator 估計器</h2>
+<p>Estimator（估計器）是 Scikit-learn 的核心概念之一</p>
+<p>它通常是一個可以根據資料學習參數的物件</p>
+<p>例如：</p>
+<pre><code class="language-python">from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-python">LinearRegression()
+</code></pre>
+<p>負責建立線性回歸模型物件</p>
+<p>而：</p>
+<pre><code class="language-python">model
+</code></pre>
+<p>是儲存模型物件的變數</p>
+<p>此時模型只是被建立，還沒有使用訓練資料進行學習</p>
+<p>基本流程：</p>
+<pre><code class="language-text">選擇模型
+    ↓
+建立模型物件
+    ↓
+準備訓練資料
+    ↓
+fit()
+    ↓
+模型完成訓練
+    ↓
+predict()
+    ↓
+預測結果
+</code></pre>
+<p>Scikit-learn 不同模型通常具有一致的操作介面</p>
+<p>但不是所有 Estimator 都具有 <code>predict()</code>，例如部分資料轉換器主要使用 <code>transform()</code></p>
+<hr>
+<h2 id="45-fit()-模型訓練">4.5. <code>fit()</code> 模型訓練</h2>
+<p><code>fit()</code> 是 Scikit-learn 中常見的模型訓練方法</p>
+<p>對於監督式學習，基本寫法通常為：</p>
+<pre><code class="language-python">model.fit(X, y)
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>model</code>：模型物件</li>
+<li><code>X</code>：輸入特徵</li>
+<li><code>y</code>：真實標籤或目標值</li>
+</ul>
+<p>例如：</p>
+<pre><code class="language-python">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5]
+])
+
+y = np.array([10, 20, 30, 40, 50])
+
+model = LinearRegression()
+
+model.fit(X, y)
+</code></pre>
+<p>這段程式會使用訓練資料建立線性回歸模型</p>
+<p>其中：</p>
+<pre><code class="language-python">model.fit(X, y)
+</code></pre>
+<p>代表讓模型根據資料學習適當的參數</p>
+<p>不同演算法的 <code>fit()</code> 內部實作不同，不一定使用相同的訓練方式</p>
+<hr>
+<h2 id="46-predict()-模型預測">4.6. <code>predict()</code> 模型預測</h2>
+<p><code>predict()</code> 用來讓已經訓練完成的模型，根據新的輸入資料進行預測</p>
+<p>基本寫法：</p>
+<pre><code class="language-python">model.predict(X_new)
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-python">X_new
+</code></pre>
+<p>代表新的輸入資料</p>
+<p>例如：</p>
+<pre><code class="language-python">prediction = model.predict([[6]])
+
+print(prediction)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">[60.]
+</code></pre>
+<p>因為訓練資料具有：</p>
+<pre><code class="language-text">輸入 1 → 10
+輸入 2 → 20
+輸入 3 → 30
+輸入 4 → 40
+輸入 5 → 50
+</code></pre>
+<p>模型學習到這個數值關係後，對輸入 6 進行預測</p>
+<p>也可以一次預測多筆資料：</p>
+<pre><code class="language-python">prediction = model.predict([
+    [6],
+    [7],
+    [8]
+])
+
+print(prediction)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">[60. 70. 80.]
+</code></pre>
+<p>需要注意：</p>
+<pre><code class="language-python">model.predict([[6]])
+</code></pre>
+<p>使用兩層中括號，是因為一般 Scikit-learn 表格模型通常要求輸入資料為二維結構</p>
+<p>例如：</p>
+<pre><code class="language-python">[[6]]
+</code></pre>
+<p>代表：</p>
+<pre><code class="language-text">1 筆資料
+1 個特徵
+</code></pre>
+<p>其形狀為：</p>
+<pre><code class="language-text">(1, 1)
+</code></pre>
+<hr>
+<h2 id="47-回歸模型與分類模型的-predict()-差異">4.7. 回歸模型與分類模型的 <code>predict()</code> 差異</h2>
+<p>雖然回歸模型與分類模型都可以使用：</p>
+<pre><code class="language-python">fit()
+</code></pre>
+<p>以及：</p>
+<pre><code class="language-python">predict()
+</code></pre>
+<p>但它們的輸出結果不同</p>
+<h3 id="471-回歸模型實作">4.7.1. 回歸模型實作</h3>
+<p>使用線性回歸：</p>
+<pre><code class="language-python">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+
+X = np.array([
+    [20],
+    [30],
+    [40],
+    [50]
+])
+
+y = np.array([
+    600,
+    900,
+    1200,
+    1500
+])
+
+model = LinearRegression()
+
+model.fit(X, y)
+
+prediction = model.predict([[35]])
+
+print(prediction)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">[1050.]
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-python">X
+</code></pre>
+<p>代表房屋面積</p>
+<pre><code class="language-python">y
+</code></pre>
+<p>代表房屋價格</p>
+<p>而：</p>
+<pre><code class="language-python">model.predict([[35]])
+</code></pre>
+<p>代表預測 35 坪房屋的價格</p>
+<p>最後輸出：</p>
+<pre><code class="language-text">1050 萬元
+</code></pre>
+<p>這是一個連續數值，因此屬於回歸任務</p>
+<hr>
+<h3 id="472-分類模型實作">4.7.2. 分類模型實作</h3>
+<p>使用邏輯斯回歸建立簡單的二元分類模型</p>
+<p>例如：</p>
+<pre><code class="language-python">import numpy as np
+
+from sklearn.linear_model import LogisticRegression
+
+X = np.array([
+    [10],
+    [20],
+    [30],
+    [40],
+    [50],
+    [60]
+])
+
+y = np.array([
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+])
+
+model = LogisticRegression()
+
+model.fit(X, y)
+
+prediction = model.predict([[45]])
+
+print(prediction)
+</code></pre>
+<p>預測結果：</p>
+<pre><code class="language-text">[1]
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-python">X
+</code></pre>
+<p>代表輸入數值</p>
+<pre><code class="language-python">y
+</code></pre>
+<p>代表對應的分類標籤</p>
+<p>例如：</p>
+<pre><code class="language-text">0 = 第一種類別
+1 = 第二種類別
+</code></pre>
+<p>因此：</p>
+<pre><code class="language-python">model.predict([[45]])
+</code></pre>
+<p>不是預測具體數值 45 對應多少金額</p>
+<p>而是判斷這筆資料屬於哪個類別</p>
+<p>這就是分類模型與回歸模型在輸出上的主要差異</p>
+<hr>
+<h2 id="48-Scikit-learn-的資料格式">4.8. Scikit-learn 的資料格式</h2>
+<p>Scikit-learn 中大部分傳統機器學習模型使用：</p>
+<pre><code class="language-python">X
+</code></pre>
+<p>表示特徵矩陣</p>
+<p>通常形狀為：</p>
+<pre><code class="language-text">(樣本數量, 特徵數量)
+</code></pre>
+<p>例如：</p>
+<pre><code class="language-python">import numpy as np
+
+X = np.array([
+    [170, 60],
+    [180, 80],
+    [160, 50]
+])
+
+print(X.shape)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">(3, 2)
+</code></pre>
+<p>代表：</p>
+<pre><code class="language-text">3 筆資料
+2 個特徵
+</code></pre>
+<p>每一列代表一筆資料</p>
+<p>每一欄代表一個特徵</p>
+<p>而：</p>
+<pre><code class="language-python">y
+</code></pre>
+<p>通常代表目標值</p>
+<p>例如：</p>
+<pre><code class="language-python">y = np.array([0, 1, 0])
+
+print(y.shape)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">(3,)
+</code></pre>
+<p>代表 3 筆資料對應的標籤</p>
+<p>一般單一目標的監督式學習常使用：</p>
+<pre><code class="language-text">X.shape = (n_samples, n_features)
+
+y.shape = (n_samples,)
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>n_samples</code>：樣本數量</li>
+<li><code>n_features</code>：每筆資料的特徵數量</li>
+</ul>
+<p>回歸與分類模型通常都可以使用這種資料形式</p>
+<p>不同之處是：</p>
+<pre><code class="language-text">回歸：
+
+y = [600, 900, 1200]
+</code></pre>
+<p>代表連續數值</p>
+<p>而：</p>
+<pre><code class="language-text">分類：
+
+y = [0, 1, 0]
+</code></pre>
+<p>代表類別標籤</p>
+<hr>
+<h2 id="49-train_test_split()-資料切分">4.9. <code>train_test_split()</code> 資料切分</h2>
+<p>Scikit-learn 提供：</p>
+<pre><code class="language-python">train_test_split()
+</code></pre>
+<p>可以將資料切分成訓練集與測試集</p>
+<p>基本寫法：</p>
+<pre><code class="language-python">from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>X_train</code>：訓練特徵</li>
+<li><code>X_test</code>：測試特徵</li>
+<li><code>y_train</code>：訓練標籤</li>
+<li><code>y_test</code>：測試標籤</li>
+</ul>
+<p>參數：</p>
+<pre><code class="language-python">test_size=0.2
+</code></pre>
+<p>代表將 20% 的資料分配給測試集</p>
+<pre><code class="language-python">random_state=42
+</code></pre>
+<p>代表設定隨機種子，讓切分結果可以重現</p>
+<p>例如：</p>
+<pre><code class="language-python">import numpy as np
+
+from sklearn.model_selection import train_test_split
+
+X = np.arange(1, 11).reshape(-1, 1)
+
+y = np.arange(10, 110, 10)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+print(X_train.shape)
+print(X_test.shape)
+</code></pre>
+<p>輸出：</p>
+<pre><code class="language-text">(8, 1)
+(2, 1)
+</code></pre>
+<p>因為原本有 10 筆資料</p>
+<p>切分後：</p>
+<pre><code class="language-text">訓練集：8 筆
+測試集：2 筆
+</code></pre>
+<p>需要注意，隨機切分不一定適合時間序列資料</p>
+<p>例如股票價格預測，通常需要保留時間先後順序，以免訓練時取得未來資訊</p>
+<hr>
+<h2 id="410-Scikit-learn-的模型建立流程">4.10. Scikit-learn 的模型建立流程</h2>
+<p>以下使用線性回歸示範建立、訓練及預測的完整流程</p>
+<pre><code class="language-python">import numpy as np
+
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = np.array([
+    [1],
+    [2],
+    [3],
+    [4],
+    [5],
+    [6],
+    [7],
+    [8],
+    [9],
+    [10]
+])
+
+y = np.array([
+    10, 20, 30, 40, 50,
+    60, 70, 80, 90, 100
+])
+
+# 切分資料
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# 建立回歸模型
+model = LinearRegression()
+
+# 訓練模型
+model.fit(X_train, y_train)
+
+# 預測
+predictions = model.predict(X_test)
+
+print("測試資料：", X_test.flatten())
+print("真實答案：", y_test)
+print("預測結果：", predictions)
+</code></pre>
+<p>其中：</p>
+<pre><code class="language-python">LinearRegression()
+</code></pre>
+<p>建立回歸模型物件</p>
+<pre><code class="language-python">model.fit(X_train, y_train)
+</code></pre>
+<p>使用訓練集進行模型訓練</p>
+<pre><code class="language-python">model.predict(X_test)
+</code></pre>
+<p>使用測試資料產生預測結果</p>
+<p>而：</p>
+<pre><code class="language-python">X_test.flatten()
+</code></pre>
+<p>只是將二維測試資料展平成一維，方便列印</p>
+<p>這個範例使用人工建立的線性資料，主要目的是熟悉 Scikit-learn 的基本操作</p>
+<p>不同的回歸模型與分類模型雖然採用不同的演算法，但通常都可以依照這種基本介面建立模型、訓練及預測</p>
+</div><footer>訪問次數 <img src="https://count.getloli.com/@1chblog-machine-learning-4?theme=3d-num&amp;padding=6&amp;scale=0.8" width="86" height="20" alt="訪問次數" referrerpolicy="no-referrer"></footer></article><div class="reading-tools"><progress aria-label="閱讀進度" max="100" value="0"></progress><button type="button" aria-label="回到頁首">↑</button></div><aside class="rail toc"><button aria-controls="toc" aria-expanded="false">目錄</button><div id="toc"><h2>目錄</h2><!--[--><a class="level1" href="#4-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%A5%97%E4%BB%B6-Scikit-learn">4. 機器學習套件 Scikit-learn</a><a class="level2" href="#41-Scikit-learn-%E7%9A%84%E5%AE%89%E8%A3%9D%E8%88%87%E5%8C%AF%E5%85%A5">4.1. Scikit-learn 的安裝與匯入</a><a class="level2" href="#42-Scikit-learn-%E7%9A%84%E5%9B%9E%E6%AD%B8%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B">4.2. Scikit-learn 的回歸與分類模型</a><a class="level3" href="#421-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%EF%BC%88Regressor%EF%BC%89">4.2.1. 回歸模型（Regressor）</a><a class="level3" href="#422-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%EF%BC%88Classifier%EF%BC%89">4.2.2. 分類模型（Classifier）</a><a class="level3" href="#423-%E6%A8%A1%E5%9E%8B%E5%90%8D%E7%A8%B1%E4%B8%AD%E7%9A%84-Regressor-%E8%88%87-Classifier">4.2.3. 模型名稱中的 Regressor 與 Classifier</a><a class="level2" href="#43-Scikit-learn-%E7%9A%84%E6%A8%A1%E7%B5%84%E6%9E%B6%E6%A7%8B">4.3. Scikit-learn 的模組架構</a><a class="level2" href="#44-Estimator-%E4%BC%B0%E8%A8%88%E5%99%A8">4.4. Estimator 估計器</a><a class="level2" href="#45-fit()-%E6%A8%A1%E5%9E%8B%E8%A8%93%E7%B7%B4">4.5. fit() 模型訓練</a><a class="level2" href="#46-predict()-%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC">4.6. predict() 模型預測</a><a class="level2" href="#47-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E8%88%87%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E7%9A%84-predict()-%E5%B7%AE%E7%95%B0">4.7. 回歸模型與分類模型的 predict() 差異</a><a class="level3" href="#471-%E5%9B%9E%E6%AD%B8%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.1. 回歸模型實作</a><a class="level3" href="#472-%E5%88%86%E9%A1%9E%E6%A8%A1%E5%9E%8B%E5%AF%A6%E4%BD%9C">4.7.2. 分類模型實作</a><a class="level2" href="#48-Scikit-learn-%E7%9A%84%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F">4.8. Scikit-learn 的資料格式</a><a class="level2" href="#49-train_test_split()-%E8%B3%87%E6%96%99%E5%88%87%E5%88%86">4.9. train_test_split() 資料切分</a><a class="level2" href="#410-Scikit-learn-%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%BB%BA%E7%AB%8B%E6%B5%81%E7%A8%8B">4.10. Scikit-learn 的模型建立流程</a><!--]--></div></aside></main><!--]--></body>
+</html>

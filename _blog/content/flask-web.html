@@ -1,28 +1,26 @@
 <h2 id="目錄">目錄</h2>
 <ul>
-<li><a href="https://hackmd.io/@1ch/rJyCmUSGGx" target="_blank" rel="noopener noreferrer">總入口</a>
+<li><a href="python-ml-dl-web.html">總入口</a>
 <ul>
-<li><a href="#%E5%89%8D%E8%A8%80:%E7%B6%B2%E7%AB%99%E6%98%AF%E6%80%8E%E9%BA%BC%E9%81%8B%E4%BD%9C%E7%9A%84">前言:網站怎麼運作的</a></li>
-<li><a href="#%E5%BF%AB%E9%80%9F%E9%96%8B%E5%A7%8B%E5%AE%89%E8%A3%9D%E7%92%B0%E5%A2%83">快速開始，安裝環境</a></li>
-<li><a href="#%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC">範例程式碼</a></li>
-<li><a href="#%E7%94%A8Render%E9%83%A8%E7%BD%B2">用Render部署</a></li>
-<li><a href="#%E5%89%8D%E5%BE%8C%E7%AB%AF%E5%B7%AE%E7%95%B0">前後端差異</a></li>
+<li><a href="#前言網站是怎麼運作的">前言:網站怎麼運作的</a></li>
+<li><a href="#快速開始安裝環境">快速開始，安裝環境</a></li>
+<li><a href="#範例程式碼">範例程式碼</a></li>
+<li><a href="#用Render部署">用Render部署</a></li>
+<li><a href="#前後端差異">前後端差異</a></li>
 </ul>
-
 </li>
 </ul>
-<h1 id="–––––Flask網站開發–––––">–––––Flask網站開發–––––</h1>
+<h1 id="----------Flask網站開發----------">----------Flask網站開發----------</h1>
 <h2 id="前言網站是怎麼運作的">前言:網站是怎麼運作的</h2>
 <p><img src="assets/flask-web/H151i-FEzl.png" alt="image" loading="lazy"></p>
-<h2 id="快速開始，安裝環境">快速開始，安裝環境</h2>
+<h2 id="快速開始安裝環境">快速開始，安裝環境</h2>
 <p>1.建立資料夾<br>
 2.打開vs code<br>
 3.打開終端機<br>
 4.輸入<code>pip install Flask</code>安裝好Flask<br>
 5.在資料夾建立一個名叫app.py的檔案(理論上你換其他名稱都是可以的)</p>
 <h2 id="範例程式碼">範例程式碼</h2>
-<div>
-        <pre><code class="python hljs raw">from flask import Flask#載入Flask
+<pre><code class="language-python">from flask import Flask#載入Flask
 app=Flask(__name__)#建立application物件
 #建立網站首頁的回應方式
 @app.route("/")#裡面的 `route` 是 `app` 這個 Flask 物件裡面已經定義好的方法
@@ -31,10 +29,8 @@ def index():#用來回應網站首頁的函式
 #啟動網站伺服器
 app.run()#會啟動 Flask 內建的開發伺服器，主要用於本機開發與測試
 </code></pre>
-      </div>
 <h3 id="套件裡程式碼概念上像這樣">套件裡程式碼概念上像這樣</h3>
-<div>
-        <pre><code class="python hljs raw">class Flask:
+<pre><code class="language-python">class Flask:
 
     def route(self, url):
 
@@ -44,50 +40,36 @@ app.run()#會啟動 Flask 內建的開發伺服器，主要用於本機開發與
 
         return decorator
 </code></pre>
-      </div>
 <p>所以這裡有兩層</p>
-<div>
-        <pre><code class="text hljs raw">Flask class
+<pre><code class="language-text">Flask class
 ↓
 route() 方法
 ↓
 decorator() 裝飾器函式
 </code></pre>
-      </div>
 <p>然後你建立物件</p>
-<div>
-        <pre><code class="python hljs raw">app = Flask(__name__)
+<pre><code class="language-python">app = Flask(__name__)
 </code></pre>
-      </div>
 <p>之後呼叫</p>
-<div>
-        <pre><code class="python hljs raw">app.route("/")
+<pre><code class="language-python">app.route("/")
 </code></pre>
-      </div>
 <p>就是在呼叫 <code>Flask</code> class 裡的 <code>route()</code> 方法</p>
 <p>而 <code>route()</code> 又會：</p>
-<div>
-        <pre><code class="text hljs raw">建立 decorator
+<pre><code class="language-text">建立 decorator
 ↓
 return decorator
 </code></pre>
-      </div>
 <p>所以</p>
-<div>
-        <pre><code class="python hljs raw">app.route("/")
+<pre><code class="language-python">app.route("/")
 </code></pre>
-      </div>
 <p>最後拿到的是一個裝飾器</p>
 <p>因此才能寫</p>
-<div>
-        <pre><code class="python hljs raw">@app.route("/")
+<pre><code class="language-python">@app.route("/")
 def index():
     return "hello flask"
 </code></pre>
-      </div>
 <p>可以拆成</p>
-<div>
-        <pre><code class="text hljs raw">app.route("/")
+<pre><code class="language-text">app.route("/")
 ↓
 呼叫 route 方法
 
@@ -99,52 +81,39 @@ decorator
 ↓
 裝飾 index
 </code></pre>
-      </div>
 <p>所以最準確的說法是</p>
-<div>
-        <pre><code class="text hljs raw">Flask 把 route() 定義在 class 裡
+<pre><code class="language-text">Flask 把 route() 定義在 class 裡
 
 而 route() 裡面又建立並回傳一個裝飾器
 </code></pre>
-      </div>
 <p>不是單純</p>
-<div>
-        <pre><code class="text hljs raw">把裝飾器寫在 class 裡
+<pre><code class="language-text">把裝飾器寫在 class 裡
 </code></pre>
-      </div>
 <p>而是</p>
-<div>
-        <pre><code class="text hljs raw">class 裡有 route 方法
+<pre><code class="language-text">class 裡有 route 方法
 route 方法會產生裝飾器
 </code></pre>
-      </div>
 <p>這個結構其實就是你之前學的「函式裡面再定義函式」</p>
 <p>只是現在外面再多一層 class</p>
 <h3 id="__name__-在-Flask-裡怎麼理解"><code>__name__</code> 在 Flask 裡怎麼理解</h3>
-<div>
-        <pre><code class="python hljs raw">app = Flask(__name__)
+<pre><code class="language-python">app = Flask(__name__)
 </code></pre>
-      </div>
 <p>這裡的 <code>__name__</code> <strong>不是 Flask 套件裡面定義的東西</strong></p>
 <p><code>__name__</code> 是 Python 自動幫「每一個模組」建立的特殊變數</p>
 <p>也就是只要是一個 Python 檔案，就會有自己的 <code>__name__</code></p>
-<hr><p>假設你的檔案叫</p>
-<div>
-        <pre><code class="text hljs raw">app.py
+<hr>
+<p>假設你的檔案叫</p>
+<pre><code class="language-text">app.py
 </code></pre>
-      </div>
 <p>裡面寫</p>
-<div>
-        <pre><code class="python hljs raw">from flask import Flask
+<pre><code class="language-python">from flask import Flask
 
 app = Flask(__name__)
 </code></pre>
-      </div>
 <p>這時 <code>__name__</code> 是屬於你自己的 <code>app.py</code></p>
 <p>不是屬於 Flask</p>
 <p>可以理解成</p>
-<div>
-        <pre><code class="text hljs raw">app.py
+<pre><code class="language-text">app.py
 │
 ├── Python 自動提供 __name__
 │
@@ -152,31 +121,24 @@ app = Flask(__name__)
         ↑
         把 app.py 的 __name__ 傳進 Flask
 </code></pre>
-      </div>
-<hr><h3 id="為什麼可以把-__name__-傳進-Flask">為什麼可以把 <code>__name__</code> 傳進 Flask</h3>
+<hr>
+<h3 id="為什麼可以把-__name__-傳進-Flask">為什麼可以把 <code>__name__</code> 傳進 Flask</h3>
 <p>因為 <code>Flask()</code> 建立物件時需要一個參數</p>
 <p>概念上 Flask 套件裡面有一個類似這樣的類別</p>
-<div>
-        <pre><code class="python hljs raw">class Flask:
+<pre><code class="language-python">class Flask:
 
     def __init__(self, import_name):
         self.import_name = import_name
 </code></pre>
-      </div>
 <p>所以我們寫</p>
-<div>
-        <pre><code class="python hljs raw">app = Flask(__name__)
+<pre><code class="language-python">app = Flask(__name__)
 </code></pre>
-      </div>
 <p>就相當於把</p>
-<div>
-        <pre><code class="python hljs raw">__name__
+<pre><code class="language-python">__name__
 </code></pre>
-      </div>
 <p>當成參數傳進去</p>
 <p>也就是</p>
-<div>
-        <pre><code class="text hljs raw">你的程式
+<pre><code class="language-text">你的程式
 
 __name__
    ↓
@@ -188,82 +150,58 @@ Flask 類別的 __init__()
    ↓
 import_name 接收到 __name__
 </code></pre>
-      </div>
-<hr><h3 id="假設直接執行-apppy">假設直接執行 <code>app.py</code></h3>
+<hr>
+<h3 id="假設直接執行-apppy">假設直接執行 <code>app.py</code></h3>
 <p>如果你執行</p>
-<div>
-        <pre><code class="bash hljs raw">python app.py
+<pre><code class="language-bash">python app.py
 </code></pre>
-      </div>
 <p>那麼 <code>app.py</code> 裡的</p>
-<div>
-        <pre><code class="python hljs raw">__name__
+<pre><code class="language-python">__name__
 </code></pre>
-      </div>
 <p>會是</p>
-<div>
-        <pre><code class="text hljs raw">__main__
+<pre><code class="language-text">__main__
 </code></pre>
-      </div>
 <p>因此</p>
-<div>
-        <pre><code class="python hljs raw">app = Flask(__name__)
+<pre><code class="language-python">app = Flask(__name__)
 </code></pre>
-      </div>
 <p>實際效果可以想成</p>
-<div>
-        <pre><code class="python hljs raw">app = Flask("__main__")
+<pre><code class="language-python">app = Flask("__main__")
 </code></pre>
-      </div>
-<hr><h3 id="如果-apppy-被其他檔案-import">如果 <code>app.py</code> 被其他檔案 import</h3>
+<hr>
+<h3 id="如果-apppy-被其他檔案-import">如果 <code>app.py</code> 被其他檔案 import</h3>
 <p>假設有</p>
-<div>
-        <pre><code class="text hljs raw">main.py
+<pre><code class="language-text">main.py
 app.py
 </code></pre>
-      </div>
 <p><code>main.py</code> 裡面匯入</p>
-<div>
-        <pre><code class="python hljs raw">import app
+<pre><code class="language-python">import app
 </code></pre>
-      </div>
 <p>這時 <code>app.py</code> 裡面的</p>
-<div>
-        <pre><code class="python hljs raw">__name__
+<pre><code class="language-python">__name__
 </code></pre>
-      </div>
 <p>會是</p>
-<div>
-        <pre><code class="text hljs raw">app
+<pre><code class="language-text">app
 </code></pre>
-      </div>
 <p>所以</p>
-<div>
-        <pre><code class="python hljs raw">Flask(__name__)
+<pre><code class="language-python">Flask(__name__)
 </code></pre>
-      </div>
 <p>可以想成變成</p>
-<div>
-        <pre><code class="python hljs raw">Flask("app")
+<pre><code class="language-python">Flask("app")
 </code></pre>
-      </div>
-<hr><h3 id="Flask-為什麼需要知道這個名稱">Flask 為什麼需要知道這個名稱</h3>
+<hr>
+<h3 id="Flask-為什麼需要知道這個名稱">Flask 為什麼需要知道這個名稱</h3>
 <p>Flask 需要知道</p>
-<div>
-        <pre><code class="text hljs raw">這個 Flask application 是從哪個 Python 模組建立的
+<pre><code class="language-text">這個 Flask application 是從哪個 Python 模組建立的
 </code></pre>
-      </div>
 <p>之後 Flask 才能根據這個資訊判斷程式資源的位置</p>
 <p>例如之後會學到</p>
-<div>
-        <pre><code class="text hljs raw">templates
+<pre><code class="language-text">templates
 static
 </code></pre>
-      </div>
 <p>Flask 需要知道去哪裡尋找這些資源</p>
-<hr><h3 id="整個關係">整個關係</h3>
-<div>
-        <pre><code class="text hljs raw">Python
+<hr>
+<h3 id="整個關係">整個關係</h3>
+<pre><code class="language-text">Python
 ↓
 自動幫每個模組建立 __name__
 
@@ -283,17 +221,16 @@ app
 ↓
 建立完成的 Flask 物件
 </code></pre>
-      </div>
 <p>所以這句最適合寫進筆記</p>
 <blockquote>
 <p><code>__name__</code> 是 Python 自動提供的特殊變數，用來表示目前模組的名稱，<code>Flask(__name__)</code> 會把目前模組名稱傳給 Flask，讓 Flask 知道 application 所在的模組並尋找相關資源</p>
-
-</blockquote><hr><h2 id="用Render部署">用Render部署</h2>
+</blockquote>
+<hr>
+<h2 id="用Render部署">用Render部署</h2>
 <p><mark>先建立好一個倉庫，透過vscode用下面這些檔案，使用git指令等寫好程式後再推上去github repo</mark><br>
 建立一個app.py程式碼如下<br>
 範例:</p>
-<div>
-        <pre><code class="python hljs raw">from flask import Flask  # 載入 Flask
+<pre><code class="language-python">from flask import Flask  # 載入 Flask
 
 app = Flask(__name__)  # 建立 application 物件
 
@@ -306,10 +243,8 @@ def index():
 if __name__ == "__main__":#如果「現在是直接執行 app.py」，就執行 app.run()
     app.run()
 </code></pre>
-      </div>
 <h3 id="跟原本在本機跑的比較">跟原本在本機跑的比較</h3>
-<div>
-        <pre><code class="python hljs raw">from flask import Flask#載入Flask
+<pre><code class="language-python">from flask import Flask#載入Flask
 app=Flask(__name__)#建立application物件
 #建立網站首頁的回應方式
 @app.route("/")#裡面的 `route` 是 `app` 這個 Flask 物件裡面已經定義好的方法
@@ -318,54 +253,38 @@ def index():#用來回應網站首頁的函式
 #啟動網站伺服器
 app.run()
 </code></pre>
-      </div>
 <p>當你直接執行：</p>
-<div>
-        <pre><code class="python hljs raw">python app.py
+<pre><code class="language-python">python app.py
 </code></pre>
-      </div>
 <p>Python 會自動讓：</p>
-<div>
-        <pre><code class="python hljs raw">__name__ == "__main__"
+<pre><code class="language-python">__name__ == "__main__"
 </code></pre>
-      </div>
 <p>所以：</p>
-<div>
-        <pre><code class="python hljs raw">if __name__ == "__main__":
+<pre><code class="language-python">if __name__ == "__main__":
     app.run()
 </code></pre>
-      </div>
 <p>就可以理解成：</p>
 <p>如果這個 <code>app.py</code> 是被 雲端主機的Python 直接執行的，就執行 <code>app.run()</code><br>
 也可以說:</p>
-<p>如果這個 <a href="http://app.py" target="_blank" rel="noopener ugc nofollow">app.py</a> 是被 Python「直接執行」的，就執行 app.run()</p>
+<p>如果這個 app.py 是被 Python「直接執行」的，就執行 app.run()</p>
 <h3 id="建立一個requirementstxt">建立一個requirements.txt</h3>
-<div>
-        <pre><code>requirements.txt
+<pre><code>requirements.txt
 → 紀錄這個 Python 專案需要安裝的第三方套件
 </code></pre>
-      </div>
 <p>所以：</p>
-<div>
-        <pre><code>pip install -r requirements.txt
+<pre><code>pip install -r requirements.txt
 </code></pre>
-      </div>
 <p>就是：</p>
-<div>
-        <pre><code>讀取 requirements.txt
+<pre><code>讀取 requirements.txt
 ↓
 安裝裡面列出的所有套件
 </code></pre>
-      </div>
 <p>寫:</p>
-<div>
-        <pre><code>Flask
+<pre><code>Flask
 gunicorn
 </code></pre>
-      </div>
 <h3 id="在Start-Command填gunicorn-appapp">在Start Command填gunicorn app:app</h3>
-<div>
-        <pre><code>Language:
+<pre><code>Language:
 Python 3
 
 Branch:
@@ -383,28 +302,22 @@ pip install -r requirements.txt
 Start Command:
 gunicorn app:app
 </code></pre>
-      </div>
-<div>
-        <pre><code>gunicorn  app : app
+<pre><code>gunicorn  app : app
           ↑     ↑
           │     └── app.py 裡的 app = Flask(__name__)
           │
           └── app.py 的檔名，不寫 .py，如果檔名是其他，ex:1ch.py，那就是gunicorn 1ch:app
 </code></pre>
-      </div>
 <p><img src="assets/flask-web/H1DSDquUGg.png" alt="image" loading="lazy"></p>
 <h2 id="前後端差異">前後端差異</h2>
 <p>像 GitHub Pages 這種靜態部署，只要有：</p>
-<div>
-        <pre><code>index.html
+<pre><code>index.html
 style.css
 script.js
 </code></pre>
-      </div>
 <p>GitHub Pages 就能直接把這些檔案送給瀏覽器。</p>
 <p>流程是：</p>
-<div>
-        <pre><code>GitHub Pages
+<pre><code>GitHub Pages
 ↓
 把 HTML / CSS / JavaScript 傳給使用者
 ↓
@@ -416,17 +329,13 @@ script.js
 ↓
 顯示網站
 </code></pre>
-      </div>
 <p>所以你部署完就能直接用了，因為 JavaScript 是在使用者瀏覽器裡跑，不是在 GitHub 伺服器跑。</p>
 <p>但 Python 不一樣。</p>
 <p>瀏覽器一般不會直接執行：</p>
-<div>
-        <pre><code>print("hello")
+<pre><code>print("hello")
 </code></pre>
-      </div>
 <p>所以 Flask 網站要變成：</p>
-<div>
-        <pre><code>GitHub
+<pre><code>GitHub
 ↓
 存 Python + HTML/CSS/JS
 
@@ -440,10 +349,8 @@ Render
 ↓
 顯示前端
 </code></pre>
-      </div>
 <p>你可以直接記：</p>
-<div>
-        <pre><code>純前端網站
+<pre><code>純前端網站
 HTML/CSS/JS
 → GitHub Pages 就能部署
 
@@ -451,20 +358,16 @@ Python Flask 網站
 Python 需要伺服器執行
 → GitHub + Render
 </code></pre>
-      </div>
 <p>關鍵差別就是：</p>
-<div>
-        <pre><code>JavaScript
+<pre><code>JavaScript
 → 瀏覽器能直接執行
 
 Python
 → 一般瀏覽器不能直接執行
 → 要有 Python 執行環境
 </code></pre>
-      </div>
 <h3 id="雲端主機跑Flask的運作方式">雲端主機跑Flask的運作方式</h3>
-<div>
-        <pre><code>你本機寫程式
+<pre><code>你本機寫程式
 ↓
 git push
 ↓
@@ -492,21 +395,17 @@ Flask 回傳 HTML / JSON / 文字
 ↓
 瀏覽器顯示結果
 </code></pre>
-      </div>
 <p>所以 GitHub 和雲端主機之間的關係是：</p>
-<div>
-        <pre><code>GitHub
+<pre><code>GitHub
 = 原始碼儲存區
 
 Render
 = 真正執行程式的雲端主機
 </code></pre>
-      </div>
 <h3 id="全端">全端</h3>
 <p>前端也可以一起放在 同一個 GitHub repo，然後由 Render 上的 Flask 提供出去。</p>
 <p>例如專案：</p>
-<div>
-        <pre><code>project/
+<pre><code>project/
 ├── app.py
 ├── requirements.txt
 ├── templates/
@@ -515,10 +414,8 @@ Render
     ├── style.css
     └── script.js
 </code></pre>
-      </div>
 <p>流程是：</p>
-<div>
-        <pre><code>你本機
+<pre><code>你本機
 ↓
 寫 Python + HTML + CSS + JS
 ↓
@@ -538,10 +435,8 @@ Flask 回傳 index.html
 ↓
 前端顯示與互動
 </code></pre>
-      </div>
 <p>所以分工是：</p>
-<div>
-        <pre><code>GitHub
+<pre><code>GitHub
 → 存 Python + 前端檔案
 
 Render
@@ -552,10 +447,8 @@ Render
 → 顯示 HTML/CSS
 → 執行 JavaScript
 </code></pre>
-      </div>
 <p>例如 Flask：</p>
-<div>
-        <pre><code class="python hljs raw">from flask import Flask, render_template
+<pre><code class="language-python">from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -563,25 +456,19 @@ app = Flask(__name__)
 def index():
     return render_template("index.html")
 </code></pre>
-      </div>
 <p>index.html：</p>
-<div>
-        <pre><code class="html hljs raw">&lt;h1&gt;Hello Flask&lt;/h1&gt;
+<pre><code class="language-html">&lt;h1&gt;Hello Flask&lt;/h1&gt;
 &lt;button onclick="hello()"&gt;按我&lt;/button&gt;
 
 &lt;script src="/static/script.js"&gt;&lt;/script&gt;
 </code></pre>
-      </div>
 <p>script.js：</p>
-<div>
-        <pre><code class="javascript hljs raw">function hello() {
+<pre><code class="language-javascript">function hello() {
     alert("hello")
 }
 </code></pre>
-      </div>
 <p>這時：</p>
-<div>
-        <pre><code>Python
+<pre><code>Python
 → Render 上執行
 
 HTML/CSS
@@ -592,26 +479,20 @@ JavaScript
 
 所以不是「Render 只跑後端，GitHub 跑前端」，而是 GitHub 只負責存檔；Render 提供整個網站；瀏覽器負責真正顯示與執行前端。
 </code></pre>
-      </div>
 <h3 id="純前端網站的運作方式">純前端網站的運作方式</h3>
 <p>純前端網站通常只有：</p>
-<div>
-        <pre><code class="text hljs raw">HTML
+<pre><code class="language-text">HTML
 CSS
 JavaScript
 </code></pre>
-      </div>
 <p>例如專案：</p>
-<div>
-        <pre><code class="text hljs raw">project/
+<pre><code class="language-text">project/
 ├── index.html
 ├── style.css
 └── script.js
 </code></pre>
-      </div>
 <p>其中：</p>
-<div>
-        <pre><code class="text hljs raw">HTML
+<pre><code class="language-text">HTML
 → 網頁結構
 
 CSS
@@ -620,11 +501,10 @@ CSS
 JavaScript
 → 網頁互動
 </code></pre>
-      </div>
-<hr><h4 id="部署到-GitHub-Pages">部署到 GitHub Pages</h4>
+<hr>
+<h4 id="部署到-GitHub-Pages">部署到 GitHub Pages</h4>
 <p>流程：</p>
-<div>
-        <pre><code class="text hljs raw">你本機寫 HTML / CSS / JavaScript
+<pre><code class="language-text">你本機寫 HTML / CSS / JavaScript
 ↓
 git push
 ↓
@@ -646,10 +526,9 @@ GitHub Pages 提供網站檔案
 ↓
 網站開始運作
 </code></pre>
-      </div>
-<hr><h4 id="各自負責什麼">各自負責什麼</h4>
-<div>
-        <pre><code class="text hljs raw">GitHub
+<hr>
+<h4 id="各自負責什麼">各自負責什麼</h4>
+<pre><code class="language-text">GitHub
 → 儲存原始碼
 
 GitHub Pages
@@ -658,11 +537,10 @@ GitHub Pages
 瀏覽器
 → 真正執行前端
 </code></pre>
-      </div>
-<hr><h4 id="JavaScript-是誰執行的">JavaScript 是誰執行的</h4>
+<hr>
+<h4 id="JavaScript-是誰執行的">JavaScript 是誰執行的</h4>
 <p>例如：</p>
-<div>
-        <pre><code class="html hljs raw">&lt;button onclick="hello()"&gt;按我&lt;/button&gt;
+<pre><code class="language-html">&lt;button onclick="hello()"&gt;按我&lt;/button&gt;
 
 &lt;script&gt;
 function hello() {
@@ -670,10 +548,8 @@ function hello() {
 }
 &lt;/script&gt;
 </code></pre>
-      </div>
 <p>網站部署後：</p>
-<div>
-        <pre><code class="text hljs raw">使用者打開網站
+<pre><code class="language-text">使用者打開網站
 ↓
 GitHub Pages 傳送 HTML / JavaScript
 ↓
@@ -685,25 +561,20 @@ GitHub Pages 傳送 HTML / JavaScript
 ↓
 跳出 Hello
 </code></pre>
-      </div>
 <p>所以：</p>
-<div>
-        <pre><code class="javascript hljs raw">hello()
+<pre><code class="language-javascript">hello()
 </code></pre>
-      </div>
 <p>不是 GitHub 在執行</p>
 <p>而是使用者的：</p>
-<div>
-        <pre><code class="text hljs raw">Chrome
+<pre><code class="language-text">Chrome
 Edge
 Safari
 Firefox
 </code></pre>
-      </div>
 <p>等瀏覽器在執行</p>
-<hr><h4 id="純前端網站架構">純前端網站架構</h4>
-<div>
-        <pre><code class="text hljs raw">GitHub Repository
+<hr>
+<h4 id="純前端網站架構">純前端網站架構</h4>
+<pre><code class="language-text">GitHub Repository
 ↓
 GitHub Pages
 ↓
@@ -713,34 +584,28 @@ HTML / CSS / JavaScript
 ↓
 顯示網站與執行 JavaScript
 </code></pre>
-      </div>
-<hr><h4 id="為什麼不需要雲端主機執行程式">為什麼不需要雲端主機執行程式</h4>
+<hr>
+<h4 id="為什麼不需要雲端主機執行程式">為什麼不需要雲端主機執行程式</h4>
 <p>因為瀏覽器本身就能處理：</p>
-<div>
-        <pre><code class="text hljs raw">HTML
+<pre><code class="language-text">HTML
 CSS
 JavaScript
 </code></pre>
-      </div>
 <p>所以不需要像 Python Flask 一樣另外準備：</p>
-<div>
-        <pre><code class="text hljs raw">Python 執行環境
+<pre><code class="language-text">Python 執行環境
 Flask
 Gunicorn
 Render
 </code></pre>
-      </div>
 <p>純前端只需要：</p>
-<div>
-        <pre><code class="text hljs raw">GitHub Pages
+<pre><code class="language-text">GitHub Pages
 +
 瀏覽器
 </code></pre>
-      </div>
 <p>就能運作</p>
-<hr><h4 id="最簡單的理解">最簡單的理解</h4>
-<div>
-        <pre><code class="text hljs raw">你寫前端
+<hr>
+<h4 id="最簡單的理解">最簡單的理解</h4>
+<pre><code class="language-text">你寫前端
 ↓
 推上 GitHub
 ↓
@@ -750,7 +615,10 @@ GitHub Pages 把前端檔案公開
 ↓
 瀏覽器自己執行前端
 </code></pre>
-      </div>
 <p>所以純前端可以記成：</p>
-<div>
-        <pre></pre></div>
+<pre><code class="language-text">GitHub Pages
+→ 負責提供檔案
+
+瀏覽器
+→ 負責執行前端
+</code></pre>

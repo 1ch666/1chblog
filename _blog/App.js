@@ -11,7 +11,7 @@ export default {
     },
     books() {
       return [book, ...chapters].map((p, i) => ({
-        text: i ? "0" + i + "　" + p.title : "書本總覽",
+        text: i ? (i > 4 ? "5." + (i - 4) : "0" + i) + "　" + p.title : "書本總覽",
         href: p.slug + ".html",
         active: p.slug === this.post.slug,
       }));
@@ -29,8 +29,11 @@ export default {
    <Rail v-if="books.some(b=>b.active)" name="books" label="書籍" :links="books"/>
    <article class="panel"><time>{{post.date}}</time><h1>{{post.title}}</h1>
     <section v-if="post.slug===book.slug">
-      <h2>課程章節</h2>
-      <a v-for="(chapter,i) in chapters" class="chapter" :id="chapter.slug" :href="chapter.slug+'.html'">0{{i+1}}　{{chapter.title}} →</a>
+      <h2>基礎語法／基本概念章節</h2>
+      <template v-for="(chapter,i) in chapters">
+        <h2 v-if="i===4">第五部分：機器學習</h2>
+        <a class="chapter" :id="chapter.slug" :href="chapter.slug+'.html'">{{books[i+1].text}} →</a>
+      </template>
     </section>
     <div v-else id="doc" v-html="html"></div>
     <Counter :slug="post.slug===book.slug?'python-book':post.slug"/>
